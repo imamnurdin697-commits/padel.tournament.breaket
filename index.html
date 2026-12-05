@@ -1411,10 +1411,14 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
   function printBracket(st){
     const W = Math.ceil(Math.max(st.area.scrollWidth, st.area.offsetWidth, 1));
     const H = Math.ceil(Math.max(st.area.scrollHeight, st.area.offsetHeight, 1));
-    const z = Math.min(1, 1000 / W, 680 / H);
-    st.area.style.zoom = String(z);
+    // Ukuran kertas mengikuti ukuran bagan (1 px = 0.2646 mm), jadi bagan tercetak penuh dan tidak mengecil.
+    const pageStyle = document.createElement("style");
+    pageStyle.id = "printPageSize";
+    const mmW = (W * 0.2646 + 20).toFixed(1), mmH = (H * 0.2646 + 20).toFixed(1);
+    pageStyle.textContent = "@page{size:" + mmW + "mm " + mmH + "mm;margin:10mm}";
+    document.head.appendChild(pageStyle);
     document.body.classList.add("printing");
-    const done = () => { window.removeEventListener("afterprint", done); restoreAfterExport(st); };
+    const done = () => { window.removeEventListener("afterprint", done); pageStyle.remove(); restoreAfterExport(st); };
     window.addEventListener("afterprint", done);
     setTimeout(() => window.print(), 250);
   }
