@@ -346,6 +346,15 @@ body.view-full .third-area{margin-top:30px}
 .stage-lbl{font:800 15px var(--display);text-transform:uppercase;margin-right:auto}
 .stage-row .tool-btn[aria-pressed="true"]{background:var(--ok);color:#03100e;border-color:var(--ok)}
 .stage-badge{display:inline-block;font:800 16px/1 var(--display);text-transform:uppercase;padding:6px 14px;border-radius:999px;background:var(--ok);color:#03100e;margin:0 0 10px}
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  body.printing *{visibility:hidden !important}
+  body.printing #exportArea,body.printing #exportArea *{visibility:visible !important}
+  body.printing #exportArea{position:absolute;left:0;top:0;width:max-content !important;max-width:none !important;overflow:visible !important}
+  body.printing .bracket-wrap{overflow:visible !important}
+  body.printing .mi-date-sel,body.printing .mi select{-webkit-appearance:none;appearance:none}
+  #exportArea{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 #spinOpen{}
 .spin-dlg{max-width:520px}
 .spin-body{display:flex;flex-direction:column;gap:12px}
@@ -1385,30 +1394,59 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
   (async () => {
     try { downloads = window.claude ? await window.claude.use("downloads") : null; } catch(err) { downloads = null; }
   })();
+  // Pulihkan tampilan setelah export atau cetak.
+  function restoreAfterExport(st){
+    st.wrapEl.style.overflow = st.prev.wrapOverflow;
+    st.area.style.width = st.prev.areaWidth;
+    st.area.style.maxWidth = st.prev.areaMax;
+    st.area.style.overflow = st.prev.areaOverflow;
+    st.area.style.zoom = "";
+    document.body.classList.remove("printing");
+    applyZoom(st.savedZoom);
+    if (st.wasList){ document.body.classList.remove("view-full"); document.body.classList.add("view-list"); }
+    pdfBtn.textContent = tr().pdf;
+    pdfBtn.disabled = false;
+  }
+  // Cadangan: hanya bagan yang dicetak, dipas ke kertas A4 landscape (tanpa tombol dan judul halaman).
+  function printBracket(st){
+    const W = Math.ceil(Math.max(st.area.scrollWidth, st.area.offsetWidth, 1));
+    const H = Math.ceil(Math.max(st.area.scrollHeight, st.area.offsetHeight, 1));
+    const z = Math.min(1, 1000 / W, 680 / H);
+    st.area.style.zoom = String(z);
+    document.body.classList.add("printing");
+    const done = () => { window.removeEventListener("afterprint", done); restoreAfterExport(st); };
+    window.addEventListener("afterprint", done);
+    setTimeout(() => window.print(), 250);
+  }
   pdfBtn.addEventListener("click", async () => {
     const t = tr();
-    const savedZoom = zoomLevel;
-    // Saat tampilan Daftar pemain aktif, bagan disembunyikan. Tampilkan bagan lengkap dulu supaya PDF tidak kosong.
-    const wasList = document.body.classList.contains("view-list");
-    if (wasList){ document.body.classList.remove("view-list"); document.body.classList.add("view-full"); }
+    const st = {
+      savedZoom: zoomLevel,
+      wasList: document.body.classList.contains("view-list"),
+      area: document.getElementById("exportArea"),
+      wrapEl: document.querySelector(".bracket-wrap")
+    };
+    st.prev = { wrapOverflow: st.wrapEl.style.overflow, areaWidth: st.area.style.width, areaMax: st.area.style.maxWidth, areaOverflow: st.area.style.overflow };
+    // Saat Daftar pemain terbuka, bagan disembunyikan. Tampilkan bagan lengkap dulu.
+    if (st.wasList){ document.body.classList.remove("view-list"); document.body.classList.add("view-full"); }
     applyZoom(1);
+    // Bagan ada di area yang bisa digulir. Buka penuh supaya semua babak ikut terambil.
+    st.wrapEl.style.overflow = "visible";
+    st.area.style.width = "max-content";
+    st.area.style.maxWidth = "none";
+    st.area.style.overflow = "visible";
     pdfBtn.disabled = true;
     pdfBtn.textContent = t.pdfPrep;
-    // Bagan ada di area yang bisa digulir. Buka dulu seluruh area supaya PDF memuat semua babak, bukan hanya yang terlihat.
-    const area = document.getElementById("exportArea");
-    const wrapEl = document.querySelector(".bracket-wrap");
-    const prev = { wrapOverflow: wrapEl.style.overflow, areaWidth: area.style.width, areaMax: area.style.maxWidth, areaOverflow: area.style.overflow };
-    wrapEl.style.overflow = "visible";
-    area.style.width = "max-content";
-    area.style.maxWidth = "none";
-    area.style.overflow = "visible";
+    let printing = false;
     try {
       if (!window.jspdf || !window.html2canvas) throw new Error("library belum siap");
       await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-      const fullW = Math.ceil(Math.max(area.scrollWidth, area.offsetWidth, wrapEl.scrollWidth + wrapEl.getBoundingClientRect().left - area.getBoundingClientRect().left));
-      const fullH = Math.ceil(Math.max(area.scrollHeight, area.offsetHeight));
-      const canvas = await window.html2canvas(area, {
-        backgroundColor: "#E6FBF6", scale: 2, useCORS: true,
+      const fullW = Math.ceil(Math.max(st.area.scrollWidth, st.area.offsetWidth, st.wrapEl.scrollWidth + st.wrapEl.getBoundingClientRect().left - st.area.getBoundingClientRect().left));
+      const fullH = Math.ceil(Math.max(st.area.scrollHeight, st.area.offsetHeight));
+      // Skala menyesuaikan ukuran bagan. Canvas yang terlalu besar (terutama di HP) bisa terpotong atau kosong.
+      const scale = Math.max(1, Math.min(2, Math.sqrt(12000000 / (fullW * fullH))));
+      const canvas = await window.html2canvas(st.area, {
+        backgroundColor: "#E6FBF6", scale, useCORS: true,
         width: fullW, height: fullH,
         windowWidth: Math.max(fullW + 40, 1100), windowHeight: Math.max(fullH + 40, 900),
         scrollX: 0, scrollY: -window.scrollY
@@ -1416,7 +1454,7 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
       const { jsPDF } = window.jspdf;
       // Ukuran halaman mengikuti ukuran bagan (satu halaman, tanpa A4).
       const margin = 10;
-      const pxToMm = 25.4 / 96 / 2; // html2canvas memakai scale 2
+      const pxToMm = 25.4 / 96 / scale;
       const contentW = canvas.width * pxToMm;
       const contentH = canvas.height * pxToMm;
       const pageW = contentW + margin * 2;
@@ -1431,17 +1469,14 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
       }
       pdfBtn.textContent = t.pdfDone;
     } catch (err) {
-      // Cadangan jika library PDF tidak termuat atau export gagal: cetak lewat browser (pilih Simpan sebagai PDF).
+      printing = true;
       pdfBtn.textContent = t.pdfFallback;
-      setTimeout(() => window.print(), 200);
+      printBracket(st);
     } finally {
-      wrapEl.style.overflow = prev.wrapOverflow;
-      area.style.width = prev.areaWidth;
-      area.style.maxWidth = prev.areaMax;
-      area.style.overflow = prev.areaOverflow;
-      applyZoom(savedZoom);
-      if (wasList){ document.body.classList.remove("view-full"); document.body.classList.add("view-list"); }
-      setTimeout(() => { pdfBtn.textContent = tr().pdf; pdfBtn.disabled = false; }, 1500);
+      if (!printing){
+        restoreAfterExport(st);
+        setTimeout(() => { pdfBtn.textContent = tr().pdf; pdfBtn.disabled = false; }, 1500);
+      }
     }
   });
 
