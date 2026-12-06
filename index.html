@@ -467,7 +467,12 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
 body.viewmode > :not(main){display:none !important}
 body.viewmode main > :not(#exportArea){display:none !important}
 body.viewmode #exportArea > :not(#boardSection){display:none !important}
-body.viewmode #boardSection > :not(.bracket-wrap):not(#viewScore){display:none !important}
+body.viewmode #boardSection > :not(.bracket-wrap):not(#viewScore):not(#liveDlg){display:none !important}
+body.viewmode > :not(main):not(#liveDlg){display:none !important}
+#liveDlg{display:none}
+body.vw-skor.live-on #liveDlg{display:flex;justify-content:center;padding:16px 12px 24px}
+body.vw-skor.live-on .bracket-wrap{display:none !important}
+#liveDlg *{pointer-events:none !important}
 body.viewmode .scroll-hint{display:none !important}
 body.viewmode .bracket-wrap .match{pointer-events:none}
 body.viewmode .bracket-wrap .mi{display:none !important}
@@ -607,6 +612,7 @@ body.viewmode.vw-klasemen #viewScore, body.viewmode.vw-pemain #viewScore{display
         <div class="bracket" id="bracket"></div>
       </div>
       <div id="viewScore" aria-live="polite"></div>
+      <div id="liveDlg" aria-live="polite"></div>
       <div class="player-list" id="playerList"></div>
       <div class="third-area" id="thirdArea">
         <div class="third-box">
@@ -1728,6 +1734,7 @@ body.viewmode.vw-klasemen #viewScore, body.viewmode.vw-pemain #viewScore{display
 
   // Perluas: buka tab baru hanya-baca. Skor diambil dari halaman utama lewat event storage (real time).
   function paintViewScore(){
+    paintLiveDlg();
     const box = document.getElementById("viewScore");
     const mode = ["klasemen", "pemain"].find(m => document.body.classList.contains("vw-" + m));
     if (!box || !mode) return;
@@ -1769,10 +1776,39 @@ body.viewmode.vw-klasemen #viewScore, body.viewmode.vw-pemain #viewScore{display
   document.getElementById("expBracket").addEventListener("click", e => openExpanded("bagan", e.currentTarget));
   document.getElementById("expStand").addEventListener("click", e => openExpanded("klasemen", e.currentTarget));
   document.getElementById("expPlayers").addEventListener("click", e => openExpanded("pemain", e.currentTarget));
+  // Papan skor yang sedang diisi di halaman utama dikirim ke tab "Perluas skor" lewat localStorage.
+  function publishLiveDlg(){
+    if (VIEW_MODE) return;
+    let html = null;
+    for (const id of ["scrim", "amScrim"]){
+      const el = document.getElementById(id);
+      if (el && !el.hidden){ html = el.innerHTML; break; }
+    }
+    try {
+      if (html !== null) localStorage.setItem("padelLiveDlg", JSON.stringify({ html }));
+      else localStorage.removeItem("padelLiveDlg");
+    } catch (e) {}
+  }
+  if (!VIEW_MODE){
+    const liveObs = new MutationObserver(publishLiveDlg);
+    ["scrim", "amScrim"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) liveObs.observe(el, { subtree: true, childList: true, characterData: true, attributes: true });
+    });
+  }
+  function paintLiveDlg(){
+    const box = document.getElementById("liveDlg");
+    if (!box || !document.body.classList.contains("vw-skor")) return;
+    let live = null;
+    try { live = JSON.parse(localStorage.getItem("padelLiveDlg") || "null"); } catch (e) { live = null; }
+    document.body.classList.toggle("live-on", !!(live && live.html));
+    box.innerHTML = live && live.html ? live.html : "";
+  }
   // Tab perluas memuat ulang saat halaman utama menyimpan perubahan (debounce singkat).
   let viewSyncT = null;
   window.addEventListener("storage", e => {
     if (!document.body.classList.contains("viewmode") || !e.key || !e.key.startsWith("padel")) return;
+    if (e.key === "padelLiveDlg"){ paintLiveDlg(); return; }
     clearTimeout(viewSyncT);
     viewSyncT = setTimeout(() => location.reload(), 150);
   });
