@@ -471,10 +471,11 @@ body.viewmode #boardSection > :not(.bracket-wrap):not(#viewScore){display:none !
 body.viewmode .scroll-hint{display:none !important}
 body.viewmode .bracket-wrap .match{pointer-events:none}
 body.viewmode .bracket-wrap .mi{display:none !important}
-body.vw-skor .bracket-wrap{display:none !important}
-body.vw-bagan #viewScore{display:none !important}
+body.vw-klasemen .bracket-wrap, body.vw-pemain .bracket-wrap{display:none !important}
+body.vw-skor #viewScore, body.vw-bagan #viewScore{display:none !important}
 #viewScore{display:none;padding:12px 16px 24px}
-body.vw-skor #viewScore{display:block}
+body.viewmode.vw-klasemen #viewScore, body.viewmode.vw-pemain #viewScore{display:block}
+#viewScore *{pointer-events:none}
 .vs-round{margin:0 0 18px}
 .vs-round h3{font-family:var(--display);font-size:20px;margin:0 0 8px;opacity:.75}
 .vs-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:var(--surface,rgba(127,127,127,.12));margin:0 0 6px;font-size:17px}
@@ -589,6 +590,8 @@ body.vw-skor #viewScore{display:block}
     <button class="zoom-btn zoom-reset" id="spinOpen" type="button"></button>
     <button class="zoom-btn zoom-reset" id="expScore" type="button">Perluas skor</button>
     <button class="zoom-btn zoom-reset" id="expBracket" type="button">Perluas bagan</button>
+    <button class="zoom-btn zoom-reset" id="expStand" type="button">Perluas klasemen</button>
+    <button class="zoom-btn zoom-reset" id="expPlayers" type="button">Perluas daftar pemain</button>
   </div>
   <div id="exportArea">
     <div class="export-head" id="exportTitle"></div>
@@ -852,7 +855,16 @@ body.vw-skor #viewScore{display:block}
 
 <script>
   const VIEW_MODE = new URLSearchParams(location.search).get("view");
-  if (VIEW_MODE === "skor" || VIEW_MODE === "bagan"){ document.body.classList.add("viewmode", "vw-" + VIEW_MODE); }
+  const VIEW_TITLE = new URLSearchParams(location.search).get("t");
+  if (["skor", "bagan", "klasemen", "pemain"].includes(VIEW_MODE)){
+    document.body.classList.add("viewmode", "vw-" + VIEW_MODE);
+    if (VIEW_TITLE){
+      // Aplikasi menimpa judul tab saat berjalan; judul dikunci ke nama tombol yang ditekan.
+      const fixTitle = () => { if (document.title !== VIEW_TITLE) document.title = VIEW_TITLE; };
+      new MutationObserver(fixTitle).observe(document.querySelector("title"), { childList: true, characterData: true, subtree: true });
+      fixTitle();
+    }
+  }
 (function(){
   var setup = (function(){
     try { return JSON.parse(localStorage.getItem("padelSetup")) || null; } catch (e) { return null; }
@@ -1717,10 +1729,17 @@ body.vw-skor #viewScore{display:block}
   // Perluas: buka tab baru hanya-baca. Skor diambil dari halaman utama lewat event storage (real time).
   function paintViewScore(){
     const box = document.getElementById("viewScore");
-    if (!box || !document.body.classList.contains("vw-skor")) return;
+    const mode = ["klasemen", "pemain"].find(m => document.body.classList.contains("vw-" + m));
+    if (!box || !mode) return;
     const en = lang === "en";
     let html = "";
-    document.querySelectorAll("#bracket .round").forEach(col => {
+    if (mode === "pemain"){
+      const pl = document.getElementById("playerList");
+      html = pl ? pl.innerHTML : "";
+    } else if (mode === "klasemen"){
+      const st = document.querySelector("#bracket .am-side");
+      html = st ? st.outerHTML : "";
+    } else document.querySelectorAll("#bracket .round").forEach(col => {
       const title = (col.querySelector(".round-title") || {}).textContent || "";
       let rows = "";
       col.querySelectorAll(".match").forEach(m => {
@@ -1734,16 +1753,22 @@ body.vw-skor #viewScore{display:block}
       });
       if (rows) html += `<section class="vs-round"><h3>${esc(title.trim())}</h3>${rows}</section>`;
     });
-    const stand = document.querySelector("#bracket .am-side");
-    if (stand) html += stand.outerHTML;
-    if (!html) html = `<p>${en ? "No matches yet." : "Belum ada laga."}</p>`;
+    if (mode === "skor"){
+      const stand = document.querySelector("#bracket .am-side");
+      if (stand) html += stand.outerHTML;
+    }
+    if (!html) html = `<p>${en ? "Nothing to show yet." : "Belum ada data."}</p>`;
     box.innerHTML = html;
   }
-  function openExpanded(view){
-    window.open(location.pathname + "?view=" + view, "_blank", "noopener");
+  // Tab baru diberi nama sama dengan tombol yang ditekan (judul tab).
+  function openExpanded(view, btn){
+    const label = btn.textContent.trim();
+    window.open(location.pathname + "?view=" + view + "&t=" + encodeURIComponent(label), "_blank", "noopener");
   }
-  document.getElementById("expScore").addEventListener("click", () => openExpanded("skor"));
-  document.getElementById("expBracket").addEventListener("click", () => openExpanded("bagan"));
+  document.getElementById("expScore").addEventListener("click", e => openExpanded("skor", e.currentTarget));
+  document.getElementById("expBracket").addEventListener("click", e => openExpanded("bagan", e.currentTarget));
+  document.getElementById("expStand").addEventListener("click", e => openExpanded("klasemen", e.currentTarget));
+  document.getElementById("expPlayers").addEventListener("click", e => openExpanded("pemain", e.currentTarget));
   // Tab perluas memuat ulang saat halaman utama menyimpan perubahan (debounce singkat).
   let viewSyncT = null;
   window.addEventListener("storage", e => {
