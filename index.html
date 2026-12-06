@@ -221,7 +221,14 @@ footer{margin:28px 0 0;font-size:14px;color:var(--ink-soft);max-width:72ch}
 .seg-opt[aria-pressed="true"]{background:var(--white);color:var(--night)}
 .mi-timer{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:6px;margin-top:8px;min-height:38px;min-width:0}
 .mi-timer>*{flex:0 0 auto}
-.am-wrap{display:grid;gap:18px;padding:8px 4px}
+.am-kingr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px}
+.am-kingr span{font-family:var(--display);font-weight:800;margin-right:4px}
+.am-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:24px;align-items:start;padding:8px 4px;width:100%;min-width:0}
+.am-main{display:grid;gap:22px;min-width:0}
+.am-side{position:sticky;top:12px;min-width:0}
+.am-side h3{font-family:var(--display);font-weight:800;margin:0 0 8px;font-size:18px}
+.am-side .am-table{max-width:100%}
+@media (max-width:760px){.am-wrap{grid-template-columns:minmax(0,1fr)}.am-side{position:static}}
 .am-round h3{font-family:var(--display);font-weight:800;margin:0 0 8px;font-size:18px}
 .am-match{display:grid;grid-template-columns:1fr auto 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--white);color:var(--night);margin-bottom:8px}
 .am-team{font-weight:700;font-size:15px;overflow-wrap:anywhere}
@@ -388,6 +395,7 @@ body.view-full .third-area{margin-top:30px}
 .mi-date-sel{font:800 12px/1 var(--display);text-transform:uppercase;color:var(--text-custom,var(--white));background:transparent;border:0;padding:2px 0;min-width:0;cursor:pointer}
 .mi-date-sel option{color:#03100e;background:#ffffff}
 .mi-d,.mi-m{flex:1}
+.am-main .mi-date-sel{font:800 var(--mi-size,15px)/1 var(--display);text-transform:uppercase}
 .mi-y{flex:1.1}
 .alpha-row{display:grid;grid-template-columns:1fr 2fr 40px;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--ink)}
 .alpha-row input{width:100%;accent-color:var(--ok)}
@@ -454,6 +462,26 @@ body.view-full .split-mid .split-slot{justify-content:center}
 body.view-full .split-mid .match-cell::before{width:24px}
 body.view-full .split-mid .match-cell::after{content:"";position:absolute;right:0;top:50%;width:24px;height:2px;margin-top:-1px;background:var(--line)}
 body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
+
+/* Tampilan perluas: tab baru, hanya baca, mengikuti skor real time dari halaman utama */
+body.viewmode > :not(main){display:none !important}
+body.viewmode main > :not(#exportArea){display:none !important}
+body.viewmode #exportArea > :not(#boardSection){display:none !important}
+body.viewmode #boardSection > :not(.bracket-wrap):not(#viewScore){display:none !important}
+body.viewmode .scroll-hint{display:none !important}
+body.viewmode .bracket-wrap .match{pointer-events:none}
+body.viewmode .bracket-wrap .mi{display:none !important}
+body.vw-skor .bracket-wrap{display:none !important}
+body.vw-bagan #viewScore{display:none !important}
+#viewScore{display:none;padding:12px 16px 24px}
+body.vw-skor #viewScore{display:block}
+.vs-round{margin:0 0 18px}
+.vs-round h3{font-family:var(--display);font-size:20px;margin:0 0 8px;opacity:.75}
+.vs-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:var(--surface,rgba(127,127,127,.12));margin:0 0 6px;font-size:17px}
+.vs-row .vs-n{flex:1;min-width:0;overflow-wrap:break-word}
+.vs-row .vs-n.vs-w{font-weight:700}
+.vs-row .vs-sc{font-variant-numeric:tabular-nums;font-weight:700;min-width:2.5em;text-align:center}
+.vs-row .vs-sep{opacity:.5}
 </style>
 </head>
 <body class="view-full">
@@ -559,6 +587,8 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
     <button class="zoom-btn zoom-reset" id="redoBtn" type="button"></button>
     <button class="zoom-btn zoom-reset" id="rosterOpen" type="button"></button>
     <button class="zoom-btn zoom-reset" id="spinOpen" type="button"></button>
+    <button class="zoom-btn zoom-reset" id="expScore" type="button">Perluas skor</button>
+    <button class="zoom-btn zoom-reset" id="expBracket" type="button">Perluas bagan</button>
   </div>
   <div id="exportArea">
     <div class="export-head" id="exportTitle"></div>
@@ -573,6 +603,7 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
         <p class="scroll-hint" id="scrollHint"></p>
         <div class="bracket" id="bracket"></div>
       </div>
+      <div id="viewScore" aria-live="polite"></div>
       <div class="player-list" id="playerList"></div>
       <div class="third-area" id="thirdArea">
         <div class="third-box">
@@ -770,8 +801,25 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
     <div class="dlg-head"><h2 id="modeTitle"></h2></div>
     <div class="auth-form">
       <div class="field-row" id="modeTimeRow" hidden>
-        <label class="auth-lbl" for="modeMin">Lama waktu (menit)</label>
+        <label class="auth-lbl" for="modeMin" id="modeMinLbl">Lama waktu (menit)</label>
         <input class="auth-input" id="modeMin" type="number" min="1" max="600" inputmode="numeric">
+        <button class="seg-opt" type="button" id="modeTimerOn" aria-pressed="true">Timer: On</button>
+      </div>
+      <div id="modeRrBlock" hidden>
+        <p class="auth-lbl">Sistem skoring</p>
+        <div class="seg" role="radiogroup" aria-label="Sistem skoring">
+          <button class="seg-opt" type="button" data-rrs="A">Opsi A: Set / game</button>
+          <button class="seg-opt" type="button" data-rrs="B">Opsi B: Total poin</button>
+        </div>
+      </div>
+      <div id="modePtsBlock" hidden>
+        <p class="auth-lbl">Poin per match</p>
+        <div class="seg" role="radiogroup" aria-label="Poin per match">
+          <button class="seg-opt" type="button" data-pts="16">16</button>
+          <button class="seg-opt" type="button" data-pts="21">21</button>
+          <button class="seg-opt" type="button" data-pts="24">24</button>
+          <button class="seg-opt" type="button" data-pts="32">32</button>
+        </div>
       </div>
       <div id="modeFmtBlock">
         <p class="auth-lbl">Format pertandingan</p>
@@ -803,6 +851,8 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
 </div>
 
 <script>
+  const VIEW_MODE = new URLSearchParams(location.search).get("view");
+  if (VIEW_MODE === "skor" || VIEW_MODE === "bagan"){ document.body.classList.add("viewmode", "vw-" + VIEW_MODE); }
 (function(){
   var setup = (function(){
     try { return JSON.parse(localStorage.getItem("padelSetup")) || null; } catch (e) { return null; }
@@ -1298,6 +1348,15 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
   function amSave(o){ try { localStorage.setItem("padelAmericano", JSON.stringify(o)); } catch (e) {} }
   function amName(i){ return S.names[i] || (lang === "en" ? "Player " : "Pemain ") + (i + 1); }
   function amTeamName(arr){ return arr.map(amName).join(" / "); }
+  // Nama pemain dengan ikon rank dan gender (hanya jika daftar dalam mode Solo, sehingga indeks pemain cocok).
+  function amTeamHtml(arr){
+    const solo = roster.mode === "solo";
+    return arr.map(i => {
+      const sl = solo ? (roster.slots[i] || {}) : {};
+      const icons = solo ? `${sl.rank ? medalSvg(sl.rank) : ""}${genderSvg(sl.gender) || ""}` : "";
+      return `${icons ? `<span class="tp-icons">${icons}</span>` : ""}${esc(amName(i))}`;
+    }).join(" / ");
+  }
   function amShuffle(n){
     const a = Array.from({ length: n }, (_, i) => i);
     for (let i = n - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
@@ -1318,11 +1377,16 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
   function amGen(type, n, st, rank, gender){
     const rounds = [];
     const score = (r, m) => st[`${curPage}|${r}|${m}`] || [null, null];
-    const complete = rd => rd.matches.every((_, m) => { const s = score(rd.r, m); return s[0] !== null && s[1] !== null; });
+    const sets = amSetsMode(), need = amNeed();
+    const sumMode = amSumMode(type), tgt = amTarget();
+    const sumDone = s => s[0] !== null && s[1] !== null && s[0] + s[1] >= tgt;
+    const rrMode = amRR(type);
+    const complete = rd => rd.matches.every((_, m) => { const s = score(rd.r, m); if (rrMode) return s[0] !== null && s[1] !== null && Math.max(s[0], s[1]) >= tgt; return sets ? (s[0] !== null && s[1] !== null && Math.max(s[0], s[1]) >= need) : sumMode ? sumDone(s) : (s[0] !== null && s[1] !== null); });
     const tallyP = () => {
       const tl = Array.from({ length: n }, () => ({ pts: 0, played: 0 }));
       rounds.forEach(rd => rd.matches.forEach((mt, m) => {
         const s = score(rd.r, m);
+        if (sumMode && !sumDone(s)) return;
         if (s[0] !== null) for (const i of mt[0]) { tl[i].pts += s[0]; tl[i].played++; }
         if (s[1] !== null) for (const i of mt[1]) { tl[i].pts += s[1]; tl[i].played++; }
       }));
@@ -1335,6 +1399,7 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
     const teamSort = (list, tl0) => {
       const w = new Map(list.map(t => [t.join(","), { wins: 0, diff: 0 }]));
       rounds.forEach(rd => rd.matches.forEach((mt, m) => {
+        if (rd.ko) return;
         const s = score(rd.r, m);
         if (s[0] === null || s[1] === null) return;
         const A = w.get(mt[0].join(",")), B = w.get(mt[1].join(","));
@@ -1344,7 +1409,8 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
       }));
       return [...list].sort((x, y) => { const a = w.get(x.join(",")), b = w.get(y.join(",")); return b.wins - a.wins || b.diff - a.diff || rank[x[0]] - rank[y[0]]; });
     };
-    const R = (type === "americano" || type === "mexicano" || type === "mixicano" || type === "king") ? n - 1 : P - 1;
+    const kingR = [6, 10, 15, 20].includes(st[`${curPage}|kingR`]) ? st[`${curPage}|kingR`] : 6;
+    const R = type === "king" ? kingR : (type === "americano" || type === "mexicano" || type === "mixicano") ? n - 1 : P - 1;
     let lock = false;
     for (let r = 0; r < R; r++){
       if (r > 0 && !complete(rounds[r - 1])) { lock = true; break; }
@@ -1382,13 +1448,46 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
       }
       rounds.push({ r, matches, rest });
     }
+    // Fase gugur untuk tipe tim: empat teratas dari klasemen fase grup (semifinal, lalu final dan juara 3).
+    const teamType = type === "rr" || type === "teamam" || type === "teammex";
+    if (teamType && !lock && T >= 4 && rounds.length === R && complete(rounds[R - 1])){
+      const pushKo = (matches, label) => rounds.push({ r: rounds.length, matches, rest: null, ko: label });
+      const top = teamSort(teams);
+      if (rounds.length === R){ pushKo([[top[0], top[3]], [top[1], top[2]]], "Semifinal"); }
+      const semiR = R;
+      if (rounds[semiR] && complete(rounds[semiR])){
+        const W = [], L = [];
+        rounds[semiR].matches.forEach((mt, k) => { const sc = score(semiR, k); const a = sc[0] >= sc[1]; W[k] = a ? mt[0] : mt[1]; L[k] = a ? mt[1] : mt[0]; });
+        pushKo([[W[0], W[1]], [L[0], L[1]]], "Final");
+      }
+    }
     return { rounds, lock, score, tallyP, teamSort, teams, T };
   }
   let amTeams = {}, amCur = null;
+  // Mexicano dan Round Robin memakai format set (1 game / best of 3 / best of 5) saat jumlah poin tetap.
+  // Round Robin dan Mixicano tidak memakai timer.
+  function amNoTimer(type){ return (type || setup.type) === "rr" || (type || setup.type) === "mixicano"; }
+  // Round Robin memakai Opsi B: batas poin per laga (16/21/24/32), klasemen dari poin menang dan selisih.
+  function amRR(type){ return (type || setup.type) === "rr"; }
+  // Round Robin Opsi A: skor per laga berupa set/game seperti padel (memakai mesin play()).
+  function rrA(){ return amRR() && setup.rrScoring === "A"; }
+  function rrEvKey(r, m){ return `${curPage}|${r}|${m}|ev`; }
+  function amIsSets(type){ return false; }
+  // Mixicano: total poin gabungan kedua tim per ronde = target; poin tim dibagi ke tiap pemain.
+  function amSumMode(type){ return (type || setup.type) === "mixicano"; }
+  // Batas maksimum satu sisi: untuk Mixicano, sisi lain ikut mengurangi (total tidak boleh melebihi target).
+  function amMaxFor(side, cur){ const t = amTarget(); return amSumMode() ? Math.max(0, t - (cur[1 - side] ?? 0)) : t; }
+  function amSetsMode(){ return amIsSets() && setup.mode === "poin" && !!setup.sets; }
+  function amNeed(){ return Math.ceil((setup.sets || 1) / 2); }
+  function amTarget(){
+    if (amSetsMode() || rrA()) return amNeed();
+    return (setup.type !== "tim" && setup.matchPts) || AM_CFG[setup.type].target;
+  }
   function amFormat(type){
     const en = lang === "en", c = AM_CFG[type];
     const name = (TYPES.find(t => t.id === type) || {}).label || type;
-    return `${name} · ${c.target} ${en ? "points per match" : "poin per laga"}`;
+    if (amSetsMode() || rrA()) return `${name} · ${setsLabel(setup.sets)}`;
+    return `${name} · ${amTarget()} ${en ? "points per match" : "poin per laga"}`;
   }
   function tournamentHtml(){
     const en = lang === "en", n = S.n, type = setup.type, cfg = AM_CFG[type];
@@ -1406,49 +1505,61 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
     if (type === "mixicano" && !mixStatus().ok) return msg(en ? "Mixicano needs the same number of men and women. Set the genders in the player list." : "Mixicano butuh jumlah laki-laki dan perempuan yang sama. Atur jenis kelamin di daftar pemain.");
     const g = amGen(type, n, st, rank, gender);
     const target = cfg.target;
-    let body = "";
+    const cols = [];
+    const colHtml = (title, inner) => `<div class="round am-col"><div class="round-title">${title}</div><div class="slot-col">${inner}</div></div>`;
+    const setsRow = amSetsMode() || amRR();
     g.rounds.forEach((rd, r) => {
       let ms = "";
       rd.matches.forEach((mt, m) => {
         const sc = g.score(r, m);
         const A = mt[0], B = mt[1];
         amTeams[`${r}|${m}`] = [A, B];
-        ms += `<div class="am-match"><div class="am-team">${esc(amTeamName(A))}</div>
-          <button class="am-score-btn" type="button" data-amopen="${r}|${m}" aria-label="${en ? "Enter score" : "Isi skor"}: ${esc(amTeamName(A))} – ${esc(amTeamName(B))}">${sc[0] ?? "–"} : ${sc[1] ?? "–"}</button>
-          <div class="am-team" style="text-align:right">${esc(amTeamName(B))}</div>
-          <div class="am-court">${en ? "Court" : "Lapangan"} ${m + 1}</div></div>`;
+        ms += `<div class="match-wrap">${miHtml(`am:${r}:${m}`)}<div class="match" role="button" tabindex="0" data-amopen="${r}|${m}" aria-label="${en ? "Enter score" : "Isi skor"}: ${esc(amTeamName(A))} – ${esc(amTeamName(B))}">
+          <div class="team"><span class="name"${setsRow ? ` data-amteam="${r}|${m}|0" role="button" tabindex="0"` : ""}>${amTeamHtml(A)}</span><span class="sc">${sc[0] ?? "–"}</span></div>
+          <div class="team"><span class="name"${setsRow ? ` data-amteam="${r}|${m}|1" role="button" tabindex="0"` : ""}>${amTeamHtml(B)}</span><span class="sc">${sc[1] ?? "–"}</span></div>
+        </div></div>`;
       });
-      const rest = rd.rest ? `<p class="am-rest">${en ? "Rest" : "Istirahat"}: ${esc(amTeamName(rd.rest))}</p>` : "";
-      body += `<div class="am-round"><h3>${en ? "Round" : "Ronde"} ${r + 1}</h3>${ms}${rest}</div>`;
+      const rest = rd.rest ? `<p class="am-rest">${en ? "Rest" : "Istirahat"}: ${amTeamHtml(rd.rest)}</p>` : "";
+      const rk = `am:round:${r}`;
+      const timer = amNoTimer(type) ? "" : `<div class="mi-timer" data-tkey="${rk}" hidden><button class="mi-timer-btn" type="button" data-start="${rk}">${tr().startTimer}</button><span class="mi-timer-val" hidden></span><button class="mi-timer-btn" type="button" data-pause="${rk}" hidden></button><button class="mi-timer-btn" type="button" data-stop="${rk}" hidden>${tr().stopTimer}</button></div>`;
+      const title = rd.ko ? rd.ko : `${en ? "Round" : "Ronde"} ${r + 1}`;
+      cols.push({ r, html: `<section class="am-round"><h3>${title}</h3>${timer}${ms}${rest}</section>` });
     });
-    if (g.lock) body += msg(en ? "Fill in every score of the previous round to unlock the next one." : "Isi semua skor ronde sebelumnya untuk membuka ronde berikutnya.");
+    const kingSel = [6, 10, 15, 20].includes(st[`${curPage}|kingR`]) ? st[`${curPage}|kingR`] : 6;
+    const kingBar = type === "king" ? `<div class="am-kingr" role="group" aria-label="${en ? "Number of rounds" : "Jumlah ronde"}"><span>${en ? "Rounds" : "Jumlah ronde"}</span>${[6, 10, 15, 20].map(v => `<button class="seg-opt" type="button" data-kingr="${v}" aria-pressed="${kingSel === v}">${v}</button>`).join("")}</div>` : "";
+    const lockHtml = g.lock ? `<div class="am-round">${msg(en ? "Fill in every score of the previous round to unlock the next one." : "Isi semua skor ronde sebelumnya untuk membuka ronde berikutnya.")}</div>` : "";
     let table;
     if (cfg.team){
       const ts = g.teamSort(g.teams);
-      const stat = new Map(g.teams.map(t => [t.join(","), { w: 0, d: 0, l: 0, diff: 0, played: 0 }]));
+      const stat = new Map(g.teams.map(t => [t.join(","), { w: 0, d: 0, l: 0, diff: 0, pf: 0, played: 0 }]));
       g.rounds.forEach(rd => rd.matches.forEach((mt, m) => {
+        if (rd.ko) return;
         const s = g.score(rd.r, m);
         if (s[0] === null || s[1] === null) return;
+        if (amRR() && Math.max(s[0], s[1]) < amTarget()) return;
         const A = stat.get(mt[0].join(",")), B = stat.get(mt[1].join(","));
         if (!A || !B) return;
-        A.played++; B.played++; A.diff += s[0] - s[1]; B.diff += s[1] - s[0];
+        A.played++; B.played++; A.diff += s[0] - s[1]; B.diff += s[1] - s[0]; A.pf += s[0]; B.pf += s[1];
         if (s[0] > s[1]){ A.w++; B.l++; } else if (s[1] > s[0]){ B.w++; A.l++; }
       }));
-      const srt = [...g.teams].sort((x, y) => { const a = stat.get(x.join(",")), b = stat.get(y.join(",")); return b.w - a.w || b.diff - a.diff || x[0] - y[0]; });
-      table = `<table class="am-table"><thead><tr><th>#</th><th>${en ? "Team" : "Tim"}</th><th class="num">${en ? "Wins" : "Menang"}</th><th class="num">${en ? "Diff" : "Selisih"}</th><th class="num">${en ? "Matches" : "Laga"}</th></tr></thead><tbody>${srt.map((t, k) => { const x = stat.get(t.join(",")); return `<tr><td>${k + 1}</td><td>${esc(amTeamName(t))}</td><td class="num">${x.w}</td><td class="num">${x.diff}</td><td class="num">${x.played}</td></tr>`; }).join("")}</tbody></table>`;
+      const pk = x => x.w * 2;
+      const srt = [...g.teams].sort((x, y) => { const a = stat.get(x.join(",")), b = stat.get(y.join(",")); return pk(b) - pk(a) || b.diff - a.diff || b.pf - a.pf || x[0] - y[0]; });
+      table = `<table class="am-table"><thead><tr><th>#</th><th>${en ? "Team" : "Tim"}</th><th class="num">${en ? "Wins" : "Menang"}</th><th class="num">${en ? "Diff" : "Selisih"}</th><th class="num">${en ? "Points" : "Poin"}</th><th class="num">${en ? "Matches" : "Laga"}</th></tr></thead><tbody>${srt.map((t, k) => { const x = stat.get(t.join(",")); return `<tr><td>${k + 1}</td><td>${amTeamHtml(t)}</td><td class="num">${x.w}</td><td class="num">${x.diff}</td><td class="num">${x.w * 2}</td><td class="num">${x.played}</td></tr>`; }).join("")}</tbody></table>`;
     } else {
       const tl = g.tallyP();
       const order = Array.from({ length: n }, (_, i) => i).sort((a, b) => tl[b].pts - tl[a].pts || rank[a] - rank[b]);
-      table = `<table class="am-table"><thead><tr><th>#</th><th>${en ? "Player" : "Pemain"}</th><th class="num">${en ? "Points" : "Poin"}</th><th class="num">${en ? "Matches" : "Laga"}</th></tr></thead><tbody>${order.map((i, k) => `<tr><td>${k + 1}</td><td>${esc(amName(i))}</td><td class="num">${tl[i].pts}</td><td class="num">${tl[i].played}</td></tr>`).join("")}</tbody></table>`;
+      table = `<table class="am-table"><thead><tr><th>#</th><th>${en ? "Player" : "Pemain"}</th><th class="num">${en ? "Points" : "Poin"}</th><th class="num">${en ? "Matches" : "Laga"}</th></tr></thead><tbody>${order.map((i, k) => `<tr><td>${k + 1}</td><td>${amTeamHtml([i])}</td><td class="num">${tl[i].pts}</td><td class="num">${tl[i].played}</td></tr>`).join("")}</tbody></table>`;
     }
-    body += `<div class="am-round"><h3>${en ? "Standings" : "Klasemen"}</h3>${table}</div>`;
-    return `<div class="am-wrap">${body}</div>`;
+    const standCol = `<aside class="am-side"><h3>${en ? "Standings" : "Klasemen"}</h3>${table}</aside>`;
+    // Ronde berurutan dari kiri; klasemen di ujung kanan.
+    return `<div class="am-wrap"><div class="am-main">${kingBar}${cols.map(c => c.html).join("")}${lockHtml}</div>${standCol}</div>`;
   }
   document.body.insertAdjacentHTML("beforeend", `<div class="scrim" id="amScrim" hidden>
     <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="amTitle">
       <div class="dlg-head"><h2 id="amTitle"></h2><span class="round-name" id="amRound"></span></div>
       <p class="dlg-sub" id="amSub"></p>
       <p class="am-fmt" id="amFmt"></p>
+      <div class="mi-timer dlg-timer" id="amTimer" hidden><button class="mi-timer-btn" type="button" data-start="">Mulai</button><span class="mi-timer-val" hidden></span><button class="mi-timer-btn" type="button" data-pause="" hidden></button><button class="mi-timer-btn" type="button" data-stop="" hidden>Stop</button></div>
       <div class="dlg-teams">
         <div class="side"><div class="side-name" id="amNameA"></div><div class="card">
           <button class="tri tri-plus" type="button" data-amside="0" data-d="1" aria-label="+ A"><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M22 2 L42 34 L2 34 Z"/></svg></button>
@@ -1461,6 +1572,7 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
           <button class="tri tri-minus" type="button" data-amside="1" data-d="-1" aria-label="- B"><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M2 2 L42 2 L22 34 Z"/></svg></button>
         </div></div>
       </div>
+      <div class="am-winrow" id="amWinRow"><button class="seg-opt" type="button" data-amwin="0">Menang langsung A</button><button class="seg-opt" type="button" data-amwin="1">Menang langsung B</button></div>
       <button class="done-btn" type="button" id="amDone">Selesai</button>
     </div></div>`);
   function amPaintDialog(){
@@ -1469,17 +1581,28 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
     const teams = amTeams[`${r}|${m}`];
     if (!teams) return;
     const st = amStore(), sc = st[`${curPage}|${r}|${m}`] || [null, null];
-    const target = AM_CFG[setup.type].target;
+    const target = amTarget();
     document.getElementById("amTitle").textContent = amFormat(setup.type);
     document.getElementById("amRound").textContent = `${en ? "Round" : "Ronde"} ${r + 1} · ${en ? "Court" : "Lapangan"} ${m + 1}`;
-    document.getElementById("amSub").textContent = en ? `Target ${target} points` : `Target ${target} poin`;
+    if (!rrA()) document.getElementById("amSub").textContent = amSetsMode() ? (en ? `First to ${target} set` : `Menang di ${target} set`) : (en ? `Target ${target} points` : `Target ${target} poin`);
     document.getElementById("amFmt").textContent = AM_CFG[setup.type].team ? (en ? "Winner: higher score." : "Pemenang: skor lebih tinggi.") : (en ? "Points are counted for every player of the team." : "Poin dihitung untuk tiap pemain tim.");
-    document.getElementById("amNameA").textContent = amTeamName(teams[0]);
-    document.getElementById("amNameB").textContent = amTeamName(teams[1]);
+    document.getElementById("amNameA").innerHTML = amTeamHtml(teams[0]);
+    document.getElementById("amNameB").innerHTML = amTeamHtml(teams[1]);
+    document.getElementById("amWinRow").hidden = !amSetsMode();
     document.getElementById("amPtsA").textContent = sc[0] ?? 0;
     document.getElementById("amPtsB").textContent = sc[1] ?? 0;
-    document.querySelectorAll("#amScrim .tri-plus").forEach(b => b.disabled = (sc[+b.dataset.amside] ?? 0) >= target);
+    document.querySelectorAll("#amScrim .tri-plus").forEach(b => b.disabled = (sc[+b.dataset.amside] ?? 0) >= amMaxFor(+b.dataset.amside, sc));
     document.querySelectorAll("#amScrim .tri-minus").forEach(b => b.disabled = (sc[+b.dataset.amside] ?? 0) <= 0);
+    if (rrA()){
+      const ev = amStore()[rrEvKey(r, m)] || [], p = play(ev);
+      // Papan skor menampilkan poin berjalan (bola per bola); skor set/game hanya di bagan.
+      document.getElementById("amSub").textContent = `${setsText(p) || "0-0"}`;
+      document.getElementById("amPtsA").textContent = label(p.pts.a, p.pts.b, p.tb);
+      document.getElementById("amPtsB").textContent = label(p.pts.b, p.pts.a, p.tb);
+      document.querySelectorAll("#amScrim .tri-plus").forEach(b => b.disabled = !!p.winner);
+      document.querySelectorAll("#amScrim .tri-minus").forEach(b => b.disabled = !ev.includes(b.dataset.amside === "0" ? "a" : "b"));
+    }
+    paintTimers();
   }
   function amOpen(r, m){
     amCur = [r, m];
@@ -1487,14 +1610,48 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
     document.getElementById("amScrim").hidden = false;
     document.getElementById("amDone").focus();
   }
-  function amClose(){ amCur = null; document.getElementById("amScrim").hidden = true; setTimeout(render, 0); }
-  function amBump(side, d){
+  function amClose(){
+    if (amCur){
+      const [r, m] = amCur, st = amStore(), k = `${curPage}|${r}|${m}`;
+      const cur = st[k];
+      if (cur && (cur[0] !== null || cur[1] !== null)){ st[k] = [cur[0] ?? 0, cur[1] ?? 0]; amSave(st); }
+    }
+    amCur = null; document.getElementById("amScrim").hidden = true; setTimeout(render, 0);
+  }
+  function amAdjust(r, m, side, d){
+    const st = amStore(), k = `${curPage}|${r}|${m}`;
+    const cur = st[k] || [null, null];
+    cur[side] = Math.max(0, Math.min(amMaxFor(side, cur), (cur[side] ?? 0) + d));
+    cur[1 - side] = cur[1 - side] ?? 0;
+    st[k] = cur; amSave(st);
+  }
+  function amWin(side){
     if (!amCur) return;
     const [r, m] = amCur, st = amStore(), k = `${curPage}|${r}|${m}`;
     const cur = st[k] || [null, null];
-    const cap = AM_CFG[setup.type].target;
-    const v = Math.max(0, Math.min(cap, (cur[side] ?? 0) + d));
-    cur[side] = v; st[k] = cur; amSave(st);
+    cur[side] = amTarget(); cur[1 - side] = cur[1 - side] ?? 0;
+    st[k] = cur; amSave(st);
+    amPaintDialog();
+  }
+  function rrABump(side, d){
+    const [r, m] = amCur, st = amStore(), ek = rrEvKey(r, m), k = `${curPage}|${r}|${m}`;
+    const ev = (st[ek] || []).slice(), letter = side === 0 ? "a" : "b";
+    if (d > 0){ if (play(ev).winner) return; ev.push(letter); }
+    else { const i = ev.lastIndexOf(letter); if (i < 0) return; ev.splice(i, 1); }
+    const p = play(ev);
+    st[ek] = ev; st[k] = [p.setsWon.a, p.setsWon.b]; amSave(st);
+    amPaintDialog();
+  }
+  function amBump(side, d){
+    if (!amCur) return;
+    if (rrA()) return rrABump(side, d);
+    const [r, m] = amCur, st = amStore(), k = `${curPage}|${r}|${m}`;
+    const cur = st[k] || [null, null];
+    const v = Math.max(0, Math.min(amMaxFor(side, cur), (cur[side] ?? 0) + d));
+    cur[side] = v;
+    // Kedua sisi selalu tersimpan (0 jika belum diubah) supaya ronde dianggap terisi.
+    cur[1 - side] = cur[1 - side] ?? 0;
+    st[k] = cur; amSave(st);
     amPaintDialog();
   }
   document.getElementById("amDone").addEventListener("click", amClose);
@@ -1502,8 +1659,52 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
     if (e.target.id === "amScrim") return amClose();
     const b = e.target.closest("[data-amside]");
     if (b && !b.disabled) amBump(+b.dataset.amside, +b.dataset.d);
+    const w = e.target.closest("[data-amwin]");
+    if (w) amWin(+w.dataset.amwin);
   });
+  // Tekan nama tim: sekali ketuk membuka papan skor; tekan 1 detik langsung menang.
+  let amHold = null, amHoldFired = false;
+  const amHoldClear = () => { clearTimeout(amHold); amHold = null; };
+  document.getElementById("bracket").addEventListener("pointerdown", e => {
+    const tn = e.target.closest("[data-amteam]");
+    if (!tn) return;
+    amHoldFired = false;
+    const [r, m, side] = tn.dataset.amteam.split("|").map(Number);
+    amHold = setTimeout(() => {
+      amHoldFired = true;
+      const st = amStore(), k = `${curPage}|${r}|${m}`;
+      if (rrA()){
+        // Opsi A: tekan lama memberi kemenangan langsung dengan menambah poin sampai set terpenuhi.
+        const ev = (st[rrEvKey(r, m)] || []).slice(), letter = side === 0 ? "a" : "b";
+        for (let g = 0; g < 2000 && !play(ev).winner; g++) ev.push(letter);
+        const p = play(ev);
+        st[rrEvKey(r, m)] = ev; st[k] = [p.setsWon.a, p.setsWon.b]; amSave(st);
+        render();
+        return;
+      }
+      const cur = st[k] || [null, null];
+      cur[side] = amSetsMode() ? amNeed() : amTarget(); cur[1 - side] = cur[1 - side] ?? 0;
+      st[k] = cur; amSave(st);
+      render();
+    }, 1000);
+  });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(ev => document.getElementById("bracket").addEventListener(ev, amHoldClear));
   document.getElementById("bracket").addEventListener("click", e => {
+    const tn = e.target.closest("[data-amteam]");
+    if (tn){
+      if (amHoldFired){ amHoldFired = false; return; }
+      const [r, m] = tn.dataset.amteam.split("|").map(Number);
+      amOpen(r, m);
+      return;
+    }
+    const kb = e.target.closest("[data-kingr]");
+    if (kb){
+      const st = amStore();
+      st[`${curPage}|kingR`] = Number(kb.dataset.kingr);
+      amSave(st);
+      render();
+      return;
+    }
     const b = e.target.closest("[data-amopen]");
     if (!b) return;
     const [r, m] = b.dataset.amopen.split("|").map(Number);
@@ -1513,6 +1714,43 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
 
   document.getElementById("bracket").addEventListener("change", () => {});
 
+  // Perluas: buka tab baru hanya-baca. Skor diambil dari halaman utama lewat event storage (real time).
+  function paintViewScore(){
+    const box = document.getElementById("viewScore");
+    if (!box || !document.body.classList.contains("vw-skor")) return;
+    const en = lang === "en";
+    let html = "";
+    document.querySelectorAll("#bracket .round").forEach(col => {
+      const title = (col.querySelector(".round-title") || {}).textContent || "";
+      let rows = "";
+      col.querySelectorAll(".match").forEach(m => {
+        const teams = [...m.querySelectorAll(".team")];
+        if (teams.length < 2) return;
+        const [ta, tb] = teams;
+        const na = (ta.querySelector(".name") || {}).textContent || "", nb = (tb.querySelector(".name") || {}).textContent || "";
+        const sa = (ta.querySelector(".sc") || {}).textContent || "–", sb = (tb.querySelector(".sc") || {}).textContent || "–";
+        const wa = ta.classList.contains("win") ? " vs-w" : "", wb = tb.classList.contains("win") ? " vs-w" : "";
+        rows += `<div class="vs-row"><span class="vs-n${wa}">${esc(na.trim())}</span><span class="vs-sc">${esc(sa.trim())}</span><span class="vs-sep">–</span><span class="vs-sc">${esc(sb.trim())}</span><span class="vs-n${wb}" style="text-align:right">${esc(nb.trim())}</span></div>`;
+      });
+      if (rows) html += `<section class="vs-round"><h3>${esc(title.trim())}</h3>${rows}</section>`;
+    });
+    const stand = document.querySelector("#bracket .am-side");
+    if (stand) html += stand.outerHTML;
+    if (!html) html = `<p>${en ? "No matches yet." : "Belum ada laga."}</p>`;
+    box.innerHTML = html;
+  }
+  function openExpanded(view){
+    window.open(location.pathname + "?view=" + view, "_blank", "noopener");
+  }
+  document.getElementById("expScore").addEventListener("click", () => openExpanded("skor"));
+  document.getElementById("expBracket").addEventListener("click", () => openExpanded("bagan"));
+  // Tab perluas memuat ulang saat halaman utama menyimpan perubahan (debounce singkat).
+  let viewSyncT = null;
+  window.addEventListener("storage", e => {
+    if (!document.body.classList.contains("viewmode") || !e.key || !e.key.startsWith("padel")) return;
+    clearTimeout(viewSyncT);
+    viewSyncT = setTimeout(() => location.reload(), 150);
+  });
   function render(){
     const t = tr();
     let cols = "";
@@ -1543,6 +1781,7 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
       </div></div>`;
     }
     document.getElementById("bracket").innerHTML = cols;
+    paintViewScore();
     document.getElementById("bracket").classList.toggle("split-on", !!S.split);
     renderPlayerList();
 
@@ -2419,6 +2658,7 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
     document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === setup.mode)));
 
     document.getElementById("modeSummary").textContent = modeSummaryText();
+
     document.getElementById("rulesErr").textContent = "";
   }
   function setSport(v){ setup.sport = v; saveSetup(); paintRules(); }
@@ -2432,25 +2672,46 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
   }
   function modeSummaryText(){
     if (setup.mode === "waktu") return "Berdasarkan waktu, " + setup.minutes + " menit.";
+    if (setup.mode === "poin" && setup.type === "rr" && setup.rrScoring === "A" && setup.sets) return "Opsi A, set / game: " + setsLabel(setup.sets) + ".";
+    if (setup.mode === "poin" && setup.type === "rr" && setup.matchPts) return "Opsi B, total poin " + setup.matchPts + " per laga.";
+    if (setup.mode === "poin" && amIsSets(setup.type) && setup.sets) return "Jumlah poin tetap, " + setsLabel(setup.sets) + (amNoTimer() ? "." : ", timer " + (setup.minutes || 60) + " menit per ronde.");
+    if (setup.mode === "poin" && setup.type !== "tim" && setup.matchPts) return "Poin per match " + setup.matchPts + ", timer " + (setup.minutes || 60) + " menit per ronde.";
     if (setup.mode === "poin" && setup.sets) return "Jumlah poin tetap, " + setsLabel(setup.sets) + ".";
     return "Pilih cara menghitung dulu.";
   }
   let modeDraft = null;
   function paintModePop(){
-    const isTime = modeDraft.mode === "waktu";
-    document.getElementById("modeTitle").textContent = isTime ? "Berdasarkan waktu" : "Jumlah poin tetap";
-    document.getElementById("modeTimeRow").hidden = !isTime;
-    document.getElementById("modeFmtBlock").hidden = isTime;
+    const isTime = modeDraft.mode === "waktu", nonTim = setup.type !== "tim";
+    const isRr = nonTim && !isTime && setup.type === "rr";
+    const pts = nonTim && !isTime && !amIsSets(setup.type) && !(isRr && modeDraft.rrs === "A");
+    const setsPick = nonTim && !isTime && amIsSets(setup.type);
+    document.getElementById("modeTitle").textContent = isTime ? "Berdasarkan waktu" : (pts ? "Poin per match" : "Jumlah poin tetap");
+    document.getElementById("modeTimeRow").hidden = !(isTime || (nonTim && !amNoTimer()));
+    document.getElementById("modeMinLbl").textContent = nonTim && !isTime ? "Timer per ronde (menit)" : "Lama waktu (menit)";
+    const tRow = !!(nonTim && !isTime && !amNoTimer());
+    const tb = document.getElementById("modeTimerOn");
+    tb.hidden = !tRow;
+    tb.setAttribute("aria-pressed", String(modeDraft.timerOn !== false));
+    tb.textContent = modeDraft.timerOn !== false ? "Timer: On" : "Timer: Off";
+    document.getElementById("modeFmtBlock").hidden = isTime || pts;
+    document.getElementById("modePtsBlock").hidden = !pts;
+    document.getElementById("modeRrBlock").hidden = !isRr;
+    document.querySelectorAll("[data-rrs]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.rrs === (modeDraft.rrs || "B"))));
     document.getElementById("modeMin").value = String(modeDraft.minutes || 60);
     document.querySelectorAll("[data-sets2]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.sets2) === modeDraft.sets)));
+    document.querySelectorAll("[data-pts]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.pts) === modeDraft.pts)));
     document.getElementById("modeErr").textContent = "";
   }
   function openModePop(mode){
-    modeDraft = { mode: mode, sets: setup.sets, minutes: setup.minutes };
+    modeDraft = { mode: mode, sets: setup.sets, minutes: setup.minutes, pts: setup.matchPts, timerOn: setup.timerOn !== false, rrs: setup.rrScoring === "A" ? "A" : "B" };
     paintModePop();
     document.getElementById("modeScrim").hidden = false;
     (mode === "waktu" ? document.getElementById("modeMin") : document.querySelector("[data-sets2]")).focus();
   }
+  document.getElementById("modeTimerOn").addEventListener("click", () => {
+    modeDraft.timerOn = !(modeDraft.timerOn !== false);
+    paintModePop();
+  });
   function closeModePop(){ document.getElementById("modeScrim").hidden = true; modeDraft = null; }
   function modeDone(){
     const t = tr();
@@ -2461,11 +2722,30 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
       setup.mode = "waktu";
       setup.minutes = mins;
       if (!setup.sets) setup.sets = 3;
+    } else if (setup.type === "rr" && modeDraft.rrs === "A"){
+      if (!modeDraft.sets){ document.getElementById("modeErr").textContent = t.fmtErr; return; }
+      setup.mode = "poin";
+      setup.rrScoring = "A";
+      setup.sets = modeDraft.sets;
+    } else if (amIsSets(setup.type)){
+      if (!modeDraft.sets){ document.getElementById("modeErr").textContent = t.fmtErr; return; }
+      if (!amNoTimer() && !(mins >= 1 && mins <= 600)){ document.getElementById("modeErr").textContent = t.timeErr; return; }
+      setup.mode = "poin";
+      setup.sets = modeDraft.sets;
+      if (!amNoTimer()) setup.minutes = mins;
+    } else if (setup.type !== "tim"){
+      if (setup.type === "rr") setup.rrScoring = "B";
+      if (!modeDraft.pts){ document.getElementById("modeErr").textContent = t.fmtErr; return; }
+      if (!(mins >= 1 && mins <= 600)){ document.getElementById("modeErr").textContent = t.timeErr; return; }
+      setup.mode = "poin";
+      setup.matchPts = modeDraft.pts;
+      setup.minutes = mins;
     } else {
       if (!modeDraft.sets){ document.getElementById("modeErr").textContent = t.fmtErr; return; }
       setup.mode = "poin";
       setup.sets = modeDraft.sets;
     }
+    setup.timerOn = isTime ? true : modeDraft.timerOn !== false;
     saveSetup();
     closeModePop();
     paintRules();
@@ -2481,12 +2761,21 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
       document.getElementById("rulesErr").textContent = t.timeErr;
       return;
     }
-    if (setup.mode === "poin" && !setup.sets){
+    if (setup.mode === "poin" && setup.type !== "tim" && !((amIsSets(setup.type) || rrA()) ? setup.sets : setup.matchPts)){
+      document.getElementById("rulesErr").textContent = t.fmtErr;
+      return;
+    }
+    if (setup.mode === "poin" && setup.type !== "tim" && !(mins >= 1 && mins <= 600)){
+      document.getElementById("rulesErr").textContent = t.timeErr;
+      return;
+    }
+    if (setup.mode === "poin" && setup.type === "tim" && !setup.sets){
       document.getElementById("rulesErr").textContent = t.fmtErr;
       return;
     }
     setup.courts = Number(document.getElementById("courtCount").value) || 20;
     if (setup.mode === "waktu"){ setup.minutes = mins; startTick(); }
+    else if (timerOn()) startTick();
     else timersClear();
     saveSetup();
     try { localStorage.setItem("padelEntered", "1"); } catch (e) {}
@@ -2527,13 +2816,19 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
     saveState();
     render();
   }
+  // Timer tampil pada mode berdasarkan waktu, dan pada setiap ronde tipe non-Tim.
+  // Fitur timer ada pada mode berdasarkan waktu, dan pada tipe non-Tim yang memakai timer ronde.
+  function timerFeature(){ return setup.mode === "waktu" || (setup.type !== "tim" && !amNoTimer() && setup.mode === "poin"); }
+  function timerOn(){ return timerFeature() && setup.timerOn !== false; }
+
   function paintTimers(){
-    const on = setup.mode === "waktu";
+    const on = timerOn();
     const timers = loadTimers();
     document.querySelectorAll(".mi-timer").forEach(el => {
-      const isDlg = el.id === "dlgTimer";
+      const isDlg = el.id === "dlgTimer", isAm = el.id === "amTimer";
       if (isDlg) el.dataset.tkey = open || "";
-      el.hidden = !on || (isDlg && !open);
+      if (isAm) el.dataset.tkey = amCur ? `am:round:${amCur[0]}` : "";
+      el.hidden = !on || (isDlg && !open) || (isAm && !amCur);
       if (el.hidden) return;
       const key = el.dataset.tkey;
       const t = timers[curPage + "|" + key];
@@ -2614,6 +2909,14 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
   document.getElementById("modeDone").addEventListener("click", modeDone);
   document.getElementById("modeCancel").addEventListener("click", closeModePop);
   document.getElementById("modeScrim").addEventListener("click", e => { if (e.target.id === "modeScrim") closeModePop(); });
+  document.querySelectorAll("[data-pts]").forEach(b => b.addEventListener("click", () => {
+    modeDraft.pts = Number(b.dataset.pts);
+    paintModePop();
+  }));
+  document.querySelectorAll("[data-rrs]").forEach(b => b.addEventListener("click", () => {
+    modeDraft.rrs = b.dataset.rrs;
+    paintModePop();
+  }));
   document.querySelectorAll("[data-sets2]").forEach(b => b.addEventListener("click", () => {
     modeDraft.sets = Number(b.dataset.sets2);
     paintModePop();
@@ -2624,7 +2927,7 @@ body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
   if (localStorage.getItem("padelEntered") !== "1") gateShow("gateWelcome");
   else {
     setTypeNote();
-    if (setup.mode === "waktu") startTick();
+    if (timerOn()) startTick();
   }
 
   function openHelp(){
