@@ -473,6 +473,10 @@ body.viewmode > :not(main):not(#liveDlg){display:none !important}
 body.vw-skor.live-on #liveDlg{display:flex;justify-content:center;padding:16px 12px 24px}
 body.vw-skor.live-on .bracket-wrap{display:none !important}
 #liveDlg *{pointer-events:none !important}
+#liveDlg .done-btn, #liveDlg #amDone{display:none !important}
+#liveDlg .mi-timer{display:none !important}
+body.live-done #liveDlg .dialog{background:#c62828 !important;color:#fff !important}
+body.live-done #liveDlg .dialog *{color:#fff !important}
 body.viewmode .scroll-hint{display:none !important}
 body.viewmode .bracket-wrap .match{pointer-events:none}
 body.viewmode .bracket-wrap .mi{display:none !important}
@@ -1777,16 +1781,29 @@ body.viewmode.vw-klasemen #viewScore, body.viewmode.vw-pemain #viewScore{display
   document.getElementById("expStand").addEventListener("click", e => openExpanded("klasemen", e.currentTarget));
   document.getElementById("expPlayers").addEventListener("click", e => openExpanded("pemain", e.currentTarget));
   // Papan skor yang sedang diisi di halaman utama dikirim ke tab "Perluas skor" lewat localStorage.
+  // Papan skor dikirim dalam dua kunci: markup (hanya saat berubah selain hitung mundur)
+  // dan teks hitung mundur (dikirim tiap detik, tanpa menyusun ulang papan).
+  let liveNorm = null, liveTxt = null;
   function publishLiveDlg(){
     if (VIEW_MODE) return;
-    let html = null;
+    let el = null;
     for (const id of ["scrim", "amScrim"]){
-      const el = document.getElementById(id);
-      if (el && !el.hidden){ html = el.innerHTML; break; }
+      const c = document.getElementById(id);
+      if (c && !c.hidden){ el = c; break; }
     }
     try {
-      if (html !== null) localStorage.setItem("padelLiveDlg", JSON.stringify({ html }));
-      else localStorage.removeItem("padelLiveDlg");
+      if (!el){
+        if (liveNorm !== null){ localStorage.removeItem("padelLiveDlg"); localStorage.removeItem("padelLiveTimer"); }
+        liveNorm = null; liveTxt = null;
+        return;
+      }
+      const clone = el.cloneNode(true);
+      const vals = [...clone.querySelectorAll(".mi-timer-val")];
+      const txt = JSON.stringify(vals.map(v => v.textContent));
+      vals.forEach(v => { v.textContent = ""; });
+      const norm = clone.innerHTML;
+      if (norm !== liveNorm){ localStorage.setItem("padelLiveDlg", JSON.stringify({ html: el.innerHTML })); liveNorm = norm; }
+      if (txt !== liveTxt){ localStorage.setItem("padelLiveTimer", txt); liveTxt = txt; }
     } catch (e) {}
   }
   if (!VIEW_MODE){
@@ -1801,14 +1818,57 @@ body.viewmode.vw-klasemen #viewScore, body.viewmode.vw-pemain #viewScore{display
     if (!box || !document.body.classList.contains("vw-skor")) return;
     let live = null;
     try { live = JSON.parse(localStorage.getItem("padelLiveDlg") || "null"); } catch (e) { live = null; }
-    document.body.classList.toggle("live-on", !!(live && live.html));
-    box.innerHTML = live && live.html ? live.html : "";
+    const html = live && live.html ? live.html : "";
+    document.body.classList.toggle("live-on", !!html);
+    if (box.dataset.h !== html){ box.innerHTML = html; box.dataset.h = html; }
+    applyLiveTimer();
   }
+  // Hanya teks hitung mundur yang diperbarui di tempatnya, supaya papan tidak berkedip atau bergeser.
+  // Timer tidak ditampilkan di popup skor. Saat waktu habis, popup jadi merah dan berbunyi.
+  let liveWasDone = false;
+  function applyLiveTimer(){
+    const box = document.getElementById("liveDlg");
+    if (!box) return;
+    let arr = [];
+    try { arr = JSON.parse(localStorage.getItem("padelLiveTimer") || "[]") || []; } catch (e) { arr = []; }
+    const done = arr.some(t => t === tr().timeUp);
+    document.body.classList.toggle("live-done", done && document.body.classList.contains("live-on"));
+    if (done && !liveWasDone) playLiveAlarm();
+    liveWasDone = done;
+  }
+  function playLiveAlarm(){
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ac = playLiveAlarm.ac || (playLiveAlarm.ac = new Ctx());
+      if (ac.state === "suspended") ac.resume();
+      for (let i = 0; i < 3; i++){
+        const o = ac.createOscillator(), g = ac.createGain(), t0 = ac.currentTime + i * 0.5;
+        o.type = "square"; o.frequency.value = 880;
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(0.3, t0 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.4);
+        o.connect(g); g.connect(ac.destination);
+        o.start(t0); o.stop(t0 + 0.45);
+      }
+    } catch (e) {}
+  }
+  // Browser memblokir suara sampai ada klik di tab itu; klik pertama membuka kuncinya.
+  document.addEventListener("pointerdown", () => {
+    if (!VIEW_MODE) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      playLiveAlarm.ac = playLiveAlarm.ac || new Ctx();
+      playLiveAlarm.ac.resume();
+    } catch (e) {}
+  });
   // Tab perluas memuat ulang saat halaman utama menyimpan perubahan (debounce singkat).
   let viewSyncT = null;
   window.addEventListener("storage", e => {
     if (!document.body.classList.contains("viewmode") || !e.key || !e.key.startsWith("padel")) return;
     if (e.key === "padelLiveDlg"){ paintLiveDlg(); return; }
+    if (e.key === "padelLiveTimer"){ applyLiveTimer(); return; }
     clearTimeout(viewSyncT);
     viewSyncT = setTimeout(() => location.reload(), 150);
   });
