@@ -697,6 +697,7 @@ body{font-family:var(--body-sport)}
 .music-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 .music-btn{width:auto;padding:0 14px;font-size:14px;white-space:nowrap}
 .music-info{font-size:13px;opacity:.75;margin-left:4px}
+body.viewmode .music-bar{display:none !important}
 </style>
 </head>
 <body class="view-full">
@@ -3414,7 +3415,7 @@ body{font-family:var(--body-sport)}
     return bgm.play().then(() => { bgmOn = true; bgmPaintMute(); }).catch(() => { bgmPaintMute(); });
   }
   function bgmStart(){
-    if (bgmOn) return;
+    if (bgmOn || VIEW_MODE) return; // tab perluasan dan tampilan bagan bersama tidak memutar musik
     bgmPlayNext();
     // Jika browser memblokir pemutaran otomatis, mulai pada sentuhan atau klik pertama.
     const kick = () => { if (!bgmOn) bgmPlayNext(); };
