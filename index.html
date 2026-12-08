@@ -208,7 +208,8 @@ footer{margin:28px 0 0;font-size:14px;color:var(--ink-soft);max-width:72ch}
   #gateRules .step1{grid-template-columns:minmax(0,1fr)}
   #gateRules .rules-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;order:70}
   #gateRules .step1{display:contents}
-#gateRules .step1-main{margin-top:14px}
+#gateRules .step1-main{margin-top:0}
+#gateRules .step1-main > .type-step{margin-bottom:16px}
   #gateRules .gate-row{order:60}
 }
 .gate button:focus-visible,.gate input:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -693,6 +694,9 @@ body{font-family:var(--body-sport)}
 .feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .feat-grid .opt{width:100%;min-height:58px;margin:0;padding:8px 10px;text-align:center;white-space:normal;line-height:1.2;font-size:14px;display:flex;align-items:center;justify-content:center}
 .mute-btn{width:auto;padding:0 14px;font-size:14px;white-space:nowrap}
+.music-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.music-btn{width:auto;padding:0 14px;font-size:14px;white-space:nowrap}
+.music-info{font-size:13px;opacity:.75;margin-left:4px}
 </style>
 </head>
 <body class="view-full">
@@ -772,7 +776,6 @@ body{font-family:var(--body-sport)}
     <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M18 11H4M10 5l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
   <button class="menu-btn auth-btn" id="authBtn" type="button" aria-haspopup="dialog" aria-controls="authScrim"></button>
-  <button class="menu-btn mute-btn" id="muteBtn" type="button" aria-pressed="false"></button>
   <button class="menu-btn help-btn" id="helpBtn" type="button" aria-haspopup="dialog" aria-controls="helpScrim">?</button>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer">
     <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 5h18M2 11h18M2 17h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
@@ -788,8 +791,12 @@ body{font-family:var(--body-sport)}
 </section>
 
 <main class="wrap">
-  <p class="meta-line" id="heroMeta"></p>
-<p class="type-note" id="typeNote" hidden></p>
+  <div class="music-bar" id="musicBar" role="group" aria-label="Musik">
+    <button class="zoom-btn music-btn" id="mPlay" type="button" aria-pressed="false"></button>
+    <button class="zoom-btn music-btn" id="mNext" type="button"></button>
+    <button class="zoom-btn music-btn" id="muteBtn" type="button" aria-pressed="false"></button>
+    <span class="music-info" id="mInfo" aria-live="polite"></span>
+  </div>
   <div class="zoom-bar" role="group" aria-label="Zoom">
     <button class="zoom-btn" id="zoomOut" type="button">‹</button>
     <input class="slide-bar" id="slideBar" type="range" min="50" max="200" value="150" aria-label="Ukuran bagan">
@@ -820,6 +827,8 @@ body{font-family:var(--body-sport)}
     <div class="export-head" id="exportTitle"></div>
     <section class="board" id="boardSection">
       <div id="stageBadge" class="stage-badge" hidden></div>
+      <p class="meta-line" id="heroMeta"></p>
+      <p class="type-note" id="typeNote" hidden></p>
       <div class="sched-row"><label class="loc sched"><span id="schedLabel"></span><input id="schedInput" type="text" maxlength="90" autocomplete="off"></label></div>
       <div class="board-meta">
         <div class="clock" aria-live="off"><span class="clock-time" id="clockTime"></span><span class="clock-date" id="clockDate"></span></div>
@@ -3378,11 +3387,18 @@ body{font-family:var(--body-sport)}
   const bgmMuted = () => localStorage.getItem("padelMute") === "1";
   function bgmPaintMute(){
     const b = document.getElementById("muteBtn"); if (!b) return;
-    const m = bgmMuted();
+    const m = bgmMuted(), en = lang === "en";
     b.setAttribute("aria-pressed", String(m));
-    b.setAttribute("aria-label", m ? (lang === "en" ? "Sound off" : "Suara mati") : (lang === "en" ? "Sound on" : "Suara nyala"));
-    b.textContent = m ? (lang === "en" ? "Sound off" : "Suara: mati") : (lang === "en" ? "Sound on" : "Suara: nyala");
+    b.textContent = m ? (en ? "Sound off" : "Suara mati") : (en ? "Sound on" : "Suara nyala");
     if (bgm) bgm.muted = m;
+    const pl = document.getElementById("mPlay"), nx = document.getElementById("mNext"), info = document.getElementById("mInfo");
+    if (pl){
+      const playing = !!bgm && !bgm.paused;
+      pl.textContent = playing ? (en ? "Pause" : "Jeda") : (en ? "Play" : "Putar");
+      pl.setAttribute("aria-pressed", String(playing));
+    }
+    if (nx) nx.textContent = en ? "Next" : "Berikutnya";
+    if (info) info.textContent = bgmLast >= 0 ? (en ? `Track ${bgmLast + 1} of ${BGM.length}` : `Lagu ${bgmLast + 1} dari ${BGM.length}`) : "";
   }
   function bgmPlayNext(){
     let i; do { i = Math.floor(Math.random() * BGM.length); } while (BGM.length > 1 && i === bgmLast);
@@ -3390,9 +3406,12 @@ body{font-family:var(--body-sport)}
     if (!bgm){
       bgm = new Audio(); bgm.preload = "auto"; bgm.volume = 0.5;
       bgm.addEventListener("ended", bgmPlayNext);
+      bgm.addEventListener("pause", bgmPaintMute);
+      bgm.addEventListener("play", bgmPaintMute);
     }
     bgm.src = BGM[i]; bgm.muted = bgmMuted();
-    return bgm.play().then(() => { bgmOn = true; }).catch(() => {});
+    bgmPaintMute();
+    return bgm.play().then(() => { bgmOn = true; bgmPaintMute(); }).catch(() => { bgmPaintMute(); });
   }
   function bgmStart(){
     if (bgmOn) return;
@@ -3406,6 +3425,12 @@ body{font-family:var(--body-sport)}
     bgmPaintMute();
     if (!bgmOn && !bgmMuted()) bgmStart();
   });
+  document.getElementById("mPlay").addEventListener("click", () => {
+    if (!bgm){ bgmStart(); return; }
+    if (bgm.paused) bgm.play().then(() => { bgmOn = true; bgmPaintMute(); }).catch(() => {});
+    else { bgm.pause(); bgmPaintMute(); }
+  });
+  document.getElementById("mNext").addEventListener("click", () => { bgmPlayNext().then(bgmPaintMute); });
   bgmPaintMute();
   function gateHide(){
     bgmStart();
