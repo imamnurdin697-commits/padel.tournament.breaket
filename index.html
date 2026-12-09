@@ -522,8 +522,7 @@ body.view-full .third-area{margin-top:30px}
 @keyframes spinBlink{0%,100%{fill:hsl(var(--wh,40) 65% 82%)}25%,75%{fill:hsl(var(--wh,40) 100% 50%)}}
 .spin-win{animation:spinBlink 1.2s steps(1,end) 2}
 .spin-glow{animation:spinGlow .6s ease-in-out infinite}
-.spin-wobble #spinPtr{transform-box:fill-box;transform-origin:50% 0%;animation:spinWobble .32s ease-in-out infinite alternate}
-@keyframes spinWobble{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+#spinPtr{transform-box:fill-box;transform-origin:50% 0%}
 @keyframes spinGlow{0%,100%{filter:drop-shadow(0 0 4px rgba(212,245,60,.35))}50%{filter:drop-shadow(0 0 26px rgba(212,245,60,.95))}}
 /* Desktop: daftar pemain di kiri, roda di kanan. Smartphone/portrait: tumpuk satu kolom. */
 .spin-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -538,7 +537,7 @@ body.view-full .third-area{margin-top:30px}
   .spin-body .spin-list,.spin-body .spin-edit,.spin-body .spin-stage,.spin-body .spin-result{grid-column:1;grid-row:auto}
   .spin-body .spin-list{max-height:200px}
 }
-@media (prefers-reduced-motion: reduce){.spin-pop,.spin-win,.spin-glow,.spin-wobble #spinPtr{animation:none}}
+@media (prefers-reduced-motion: reduce){.spin-pop,.spin-win,.spin-glow{animation:none}}
 .spin-lbl{font-weight:700}
 .spin-input{width:100%;min-height:120px;resize:vertical}
 .spin-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:220px;overflow:auto;margin:0 0 10px}
@@ -3290,6 +3289,11 @@ body.viewmode .music-bar{display:none !important}
     const idx = Math.min(n - 1, Math.floor(rel / step));
     return Math.round((idx * 137.508) % 360);
   }
+  function flickPtr(){
+    const el = document.getElementById("spinPtr");
+    if (!el || !el.animate || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    el.animate([{ transform: "rotate(-18deg)" }, { transform: "rotate(0deg)" }], { duration: 150, easing: "ease-out" });
+  }
   function paintPointer(ang){
     const el = document.getElementById("spinPtr");
     if (el) el.setAttribute("fill", `hsl(${spinHueAt(ang, spinN)} 80% 60%)`);
@@ -3300,7 +3304,7 @@ body.viewmode .music-bar{display:none !important}
     const names = spinEntries().map(e => e.label), n = names.length;
     spinEl("spinCount").textContent = `${n} / ${SPIN_MAX}`;
     spinEl("spinResult").textContent = n < 1 ? t.spinMin : "";
-    spinEl("spinGo").disabled = n < 1 || spinBusy;
+    spinEl("spinGo").disabled = n < 1 || spinBusy || spinSeqPending || !spinEl("spinPop").hidden;
     const R = 100;
     let segs = "";
     if (n === 0){
@@ -3334,7 +3338,7 @@ body.viewmode .music-bar{display:none !important}
     </defs>`;
     const wood = `<g clip-path="url(#wheelClip)"><circle r="104" fill="#ffffff"/><rect x="-110" y="-110" width="220" height="220" fill="#ffffff"/></g>`;
     const grain = `<g clip-path="url(#wheelClip)" style="pointer-events:none"><rect x="-110" y="-110" width="220" height="220" fill="#000" filter="url(#woodGrain)" opacity=".18"/></g>`;
-    const hub = `<circle r="13" fill="url(#hubG)" stroke="#4a2a10" stroke-width="1.5"/><circle r="5" fill="#f3d9a8" opacity=".85"/>`;
+    const hub = `<circle r="13" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.5"/><circle r="5" fill="#ffffff" stroke="#e2e2e2" stroke-width="1"/>`;
     const pointer = `<g transform="translate(0,-88) rotate(90)"><path id="spinPtr" d="M0 0 C-6 -4 -18 -12 -23 -11 Q-26 -10 -23 -6 Q-21 -3 -22 0 Q-21 3 -23 6 Q-26 10 -23 11 C-18 12 -6 4 0 0 Z" fill="hsl(${spinHueAt(spinAngle, n)} 80% 60%)" stroke="#03100e" stroke-width="3" stroke-linejoin="round"/></g>`;
     spinEl("spinWheel").innerHTML = `${defs}${wood}<g id="spinG" style="transform:rotate(${spinAngle}deg)">${segs}${grain}</g>${hub}${pointer}`;
   }
@@ -3363,7 +3367,7 @@ body.viewmode .music-bar{display:none !important}
       o.start(t); o.stop(t + (freq ? 0.28 : 0.06));
     } catch (e) {}
   }
-  let spinPopT = 0, spinOrig = null, spinHalf = null;
+  let spinPopT = 0, spinOrig = null, spinHalf = null, spinSeqPending = false;
   // Bunyi "VS" ala game fighting: hentakan bas, desis noise, dan sapuan nada tinggi (dibuat di browser).
   function spinSpeak(text){
     if (localStorage.getItem("padelMute") === "1") return;
@@ -3404,8 +3408,12 @@ body.viewmode .music-bar{display:none !important}
     el.textContent = name;
     el.style.setProperty("--wh", hue);
     el.hidden = false;
+    spinEl("spinGo").disabled = true; /* tombol Spin mati selama pop-up tampil */
     el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
-    spinPopT = setTimeout(() => { el.hidden = true; }, ms || 3000);
+    spinPopT = setTimeout(() => {
+      el.hidden = true;
+      if (!spinSeqPending) spinEl("spinGo").disabled = spinEntries().length < 1 || spinBusy;
+    }, ms || 3000);
   }
   spinEl("spinPairs").addEventListener("click", () => {
     if (spinBusy) return;
@@ -3430,7 +3438,7 @@ body.viewmode .music-bar{display:none !important}
     const base = ((-90 - center) % 360 + 360) % 360;
     const cur = ((spinAngle % 360) + 360) % 360;
     const d = (base - cur + 360) % 360;
-    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || n === 1; /* sisa 1 pemain: langsung terpilih */
     const turns = reduce ? 0 : 2160;
     spinAngle = spinAngle + turns + d;
     const g = spinEl("spinWheel").querySelector("#spinG");
@@ -3457,7 +3465,7 @@ body.viewmode .music-bar{display:none !important}
         if (idx !== last){
           last = idx;
           const at = x * dur;
-          setTimeout(() => { paintPointer(ang); spinTick(0.12); }, at);
+          setTimeout(() => { paintPointer(ang); spinTick(0.12); flickPtr(); }, at);
         }
       }
       setTimeout(() => paintPointer(spinAngle), dur);
@@ -3500,10 +3508,18 @@ body.viewmode .music-bar{display:none !important}
       const pickHue = Math.round((w * 137.508) % 360);
       if (twoStep){
         // Pop-up pertama: nama pick ini. Lalu pop-up kedua: pemain vs pemain, disertai bunyi VS.
+        spinSeqPending = true;
         showSpinPop(twoStep.first, pickHue, 1500);
-        setTimeout(() => { showSpinPop(twoStep.vs, pickHue, 3000); spinVsSound(); spinSpeak(twoStep.vs); }, 1600);
+        setTimeout(() => { spinSeqPending = false; showSpinPop(twoStep.vs, pickHue, 3000); spinVsSound(); spinSpeak(twoStep.vs); }, 1600);
       } else {
         showSpinPop(popText, pickHue, 3000);
+        if (ent.names.length === 2){
+          // Mode ganda: pick pasangan (tim) juga berbunyi VS dan dibacakan.
+          spinVsSound(); spinSpeak(`${ent.names[0]} vs ${ent.names[1]}`);
+        } else {
+          // Pemain terpilih (ganjil): bunyi pendek dan nama dibacakan.
+          spinTick(0.6, 660); spinSpeak(popText);
+        }
       }
       document.querySelectorAll('#spinWheel [data-i="' + w + '"]').forEach(el => { el.style.setProperty("--wh", Math.round((w * 137.508) % 360)); el.classList.remove("spin-win"); void el.getBBox; el.classList.add("spin-win"); setTimeout(() => el.classList.remove("spin-win"), 1300); });
     }, reduce ? 0 : 10060);
