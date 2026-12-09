@@ -3407,20 +3407,25 @@ body.viewmode .music-bar{display:none !important}
     if (g && reduce) g.style.transform = `rotate(${spinAngle}deg)`;
     spinEl("spinWheel").classList.toggle("spin-glow", !reduce);
     if (g && !reduce){
+      // Putaran pakai transisi CSS (dijalankan browser, tidak bergantung pada frame animasi),
+      // dan tik suara serta warna penunjuk dijadwalkan dari kurva yang sama.
+      const ease = x => 1 - Math.pow(1 - x, 4);
       g.style.transition = "none";
-      let t0 = null;
-      // Cepat di awal, makin pelan di akhir: easing keluar (ease-out quart) pada putaran.
-      const step = ts => {
-        if (t0 === null) t0 = ts;
-        const x = Math.min(1, (ts - t0) / dur);
-        const ang = startA + total * (1 - Math.pow(1 - x, 4));
-        g.style.transform = `rotate(${ang}deg)`;
-        paintPointer(ang);
-        const idx = Math.floor(ang / seg);
-        if (idx !== lastIdx){ lastIdx = idx; spinTick(0.12); }
-        if (x < 1) requestAnimationFrame(step); else spinTick(0.3, 1320);
-      };
-      requestAnimationFrame(step);
+      g.style.transform = `rotate(${startA}deg)`;
+      void g.getBoundingClientRect();
+      g.style.transition = `transform ${dur}ms cubic-bezier(.165,.84,.44,1)`;
+      g.style.transform = `rotate(${spinAngle}deg)`;
+      let last = Math.floor(startA / seg);
+      const N = 600;
+      for (let i = 1; i <= N; i++){
+        const x = i / N, ang = startA + total * ease(x), idx = Math.floor(ang / seg);
+        if (idx !== last){
+          last = idx;
+          const at = x * dur;
+          setTimeout(() => { paintPointer(ang); spinTick(0.12); }, at);
+        }
+      }
+      setTimeout(() => paintPointer(spinAngle), dur);
     }
     spinEl("spinGo").disabled = true;
     setTimeout(() => {
