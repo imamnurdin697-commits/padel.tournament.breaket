@@ -527,15 +527,15 @@ body.view-full .third-area{margin-top:30px}
 /* Desktop: daftar pemain di kiri, roda di kanan. Smartphone/portrait: tumpuk satu kolom. */
 .spin-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 .spin-body .spin-lbl{grid-column:1 / -1}
-.spin-note{grid-column:1 / -1;margin:0;font-size:14px;line-height:1.5;color:var(--ink-soft)}
-.spin-body .spin-list{grid-column:1;margin:0;max-height:380px}
-.spin-body .spin-edit{grid-column:1}
-.spin-body .spin-stage{grid-column:2;grid-row:2 / span 2;margin-top:4px}
+.spin-note{margin:0;font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.spin-left{grid-column:1;grid-row:2;display:flex;flex-direction:column;gap:6px;min-width:0}
+.spin-body .spin-list{margin:0;max-height:380px}
+.spin-body .spin-stage{grid-column:2;grid-row:2;margin-top:4px}
 .spin-body .spin-result{grid-column:1 / -1}
 @media (max-width:700px), (orientation: portrait) and (max-width:1000px){
   .spin-dlg{max-width:100%}
   .spin-body{grid-template-columns:minmax(0,1fr);gap:12px}
-  .spin-body .spin-list,.spin-body .spin-edit,.spin-body .spin-stage,.spin-body .spin-result{grid-column:1;grid-row:auto}
+  .spin-body .spin-left,.spin-body .spin-stage,.spin-body .spin-result{grid-column:1;grid-row:auto}
   .spin-body .spin-list{max-height:200px}
 }
 @media (prefers-reduced-motion: reduce){.spin-pop,.spin-win,.spin-glow{animation:none}}
@@ -1111,9 +1111,11 @@ body.viewmode .music-bar{display:none !important}
     </div>
     <div class="spin-body">
       <label class="spin-lbl" id="spinLbl" for="spinInput"></label>
+      <div class="spin-left">
       <p class="spin-note" id="spinNote" hidden></p>
       <div class="spin-list" id="spinList" aria-live="polite"></div>
       <details class="spin-edit"><summary>Edit nama</summary><textarea class="field spin-input" id="spinInput" rows="5"></textarea></details>
+      </div>
       <div class="spin-stage">
         <svg id="spinWheel" viewBox="-110 -110 220 220" role="img" aria-label="Spin"></svg>
         <div class="spin-pop" id="spinPop" hidden aria-live="assertive"></div>
