@@ -71,6 +71,33 @@ button{font:inherit;cursor:pointer}
 .menu-btn svg{width:22px;height:22px}
 
 .hero{background:var(--court);color:var(--white);padding:56px 20px 64px;position:relative;overflow:hidden}
+/* Running text dari kanan ke kiri: tipe turnamen dan fitur */
+.wl-ticker{grid-column:1 / -1;display:grid;gap:0}
+.ticker{margin-top:36px;border-top:1px solid rgba(255,255,255,.25);border-bottom:1px solid rgba(255,255,255,.25);padding:12px 0;overflow:hidden;position:relative}
+.ticker-track{display:flex;width:max-content;animation:tickerR 45s linear infinite}
+.ticker-feat{margin-top:0;border-top:0}
+.sponsor-tk{margin:6px 0 10px;border-top:0;border-bottom:0;padding:6px 0}
+.sponsor-tk .tk-item{background:transparent;color:inherit;border-color:currentColor;display:inline-flex;align-items:center;gap:8px;text-transform:uppercase}
+.tk-img{height:22px;width:auto;max-width:56px;border-radius:4px;object-fit:contain}
+.sp-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;margin-bottom:8px}
+.sp-photo{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:40px;padding:0 8px;border:1px dashed rgba(255,255,255,.5);border-radius:8px;cursor:pointer;font-size:13px;overflow:hidden}
+.sp-photo img{height:32px;width:auto;max-width:56px;object-fit:contain}
+.sp-del{width:36px;height:36px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:transparent;color:inherit;cursor:pointer}
+.tut{margin-top:20px}
+.tut-in{animation:tutIn .45s ease both}
+@keyframes tutIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.tut-in{animation:none}}
+.tut-card{border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:16px 18px;background:rgba(255,255,255,.05);max-width:560px;min-height:112px}
+.tut-card h3{margin:0 0 6px;font-family:var(--body-sport, inherit);font-size:16px;font-weight:800}
+.tut-card p{margin:0;font-size:14px;line-height:1.5;opacity:.9}
+.ticker-feat .ticker-track{animation-duration:60s}
+.tk-set{display:flex;align-items:center;gap:10px;padding-right:10px;flex:none}
+.tk-label{white-space:nowrap;font-family:var(--body-sport, inherit);font-size:15px;font-weight:700;margin-right:4px}
+.tk-item{white-space:nowrap;font-family:var(--body-sport, inherit);font-size:14px;font-weight:700;line-height:1.2;padding:9px 18px;border:1.5px solid var(--ok);border-radius:999px;background:var(--ok);color:var(--night)}
+[data-theme="dark"] .tk-item{background:transparent;color:var(--ok);border-color:var(--ok)}
+[data-theme="dark"] .tk-label{color:var(--ok)}
+@keyframes tickerR{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.ticker-track{animation:none}}
 .hero::before{content:"";position:absolute;inset:0;background-image:var(--court-tex);background-size:cover;background-position:center;opacity:.6;pointer-events:none}
 .hero-inner{position:relative;max-width:1240px;margin:0 auto}
 .hero h1{margin:0;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(44px,8vw,104px);line-height:.9;overflow-wrap:anywhere;border-radius:8px;color:var(--white)}
@@ -266,7 +293,7 @@ body.lay-phone .wl-chip{display:none}
 .type-num{width:40px;height:40px;border-radius:999px;background:var(--white);color:var(--night);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:20px;flex:none}
 .type-title{margin:0;font-family:var(--display);font-weight:800;font-size:18px}
 .type-q{margin:2px 0 0;font-size:16px;color:rgba(255,255,255,.85)}
-.sport-slide{display:inline-grid;grid-template-columns:1fr 1fr;border-radius:999px;border:1.5px solid rgba(255,255,255,.5);padding:4px;width:max-content;max-width:100%;margin-bottom:14px}
+.sport-slide{display:inline-grid;grid-template-columns:1fr 1fr;border-radius:999px;border:1.5px solid rgba(255,255,255,.5);padding:4px;width:max-content;max-width:100%;margin-top:12px;margin-bottom:14px}
 .sport-opt{border:0;background:transparent;color:var(--white);border-radius:999px;padding:10px 22px;font-family:var(--display);font-weight:700;font-size:16px;min-height:44px}
 .sport-opt[aria-checked="true"]{background:var(--white);color:var(--night)}
 .type-list{display:flex;flex-wrap:wrap;gap:10px}
@@ -489,6 +516,7 @@ body.view-full .third-area{margin-top:30px}
 .sched-row{margin:0 0 10px}
 .sched{flex:none;min-width:0;font-size:15px;max-width:100%}
 .sched input{font-size:15px}
+#schedInput{width:auto;field-sizing:content;min-width:8ch;max-width:100%}
 .stage-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}
 .stage-lbl{font:800 15px var(--display);text-transform:uppercase;margin-right:auto}
 .stage-row .tool-btn[aria-pressed="true"]{background:var(--ok);color:#03100e;border-color:var(--ok)}
@@ -527,6 +555,7 @@ body.view-full .third-area{margin-top:30px}
 /* Desktop: daftar pemain di kiri, roda di kanan. Smartphone/portrait: tumpuk satu kolom. */
 .spin-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 .spin-body .spin-lbl{grid-column:1 / -1}
+[data-theme="dark"] .spin-input{background:rgba(255,255,255,.06);color:var(--ink);border-color:var(--ok-deep)}
 .spin-note{margin:0;font-size:14px;line-height:1.5;color:var(--ink-soft)}
 .spin-left{grid-column:1;grid-row:2;display:flex;flex-direction:column;gap:6px;min-width:0}
 .spin-body .spin-list{margin:0;max-height:380px}
@@ -803,6 +832,11 @@ body.viewmode .music-bar{display:none !important}
         <button class="done-btn gate-start" id="gateStart" type="button">Mulai turnamen</button>
       </div>
     </div>
+    <div class="wl-ticker">
+      <div class="ticker" aria-label="Tipe turnamen"><div class="ticker-track" id="tickerTrack"></div></div>
+      <div class="ticker ticker-feat" aria-label="Fitur"><div class="ticker-track" id="tickerFeat"></div></div>
+      <div class="tut" id="tutList"></div>
+    </div>
     <div class="wl-login">
       <div class="wl-photo" aria-hidden="true"></div>
       <div class="auth-form">
@@ -856,6 +890,8 @@ body.viewmode .music-bar{display:none !important}
     </div>
     <p class="type-note" id="modeSummary"></p>
     <p class="auth-msg" id="rulesErr" role="status"></p>
+    <div class="type-step"><span class="type-num">4</span><div><p class="type-title">NAMA, JADWAL, LOKASI, DAN SPONSOR</p><p class="type-q">Opsional. Bisa diisi sekarang atau nanti di halaman bagan.</p></div></div>
+    <div class="gate-row"><button class="done-btn ghost" id="nameOpen" type="button"></button><button class="done-btn ghost" id="sponsorOpen" type="button"></button></div>
     <div class="gate-row"><button class="done-btn" id="rulesStart" type="button">Mulai turnamen</button></div>
   </div>
 </section>
@@ -884,6 +920,28 @@ body.viewmode .music-bar{display:none !important}
   </div>
 </section>
 
+<div class="scrim" id="infoScrim" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="infoTitle" style="max-width:480px">
+    <h2 class="gate-h2" id="infoTitle"></h2>
+    <div id="nameFields">
+      <label class="auth-lbl" for="dlgName" id="lblDlgName"></label>
+      <input class="auth-input" id="dlgName" type="text" maxlength="60" autocomplete="off">
+      <label class="auth-lbl" for="dlgSched" id="lblDlgSched"></label>
+      <input class="auth-input" id="dlgSched" type="text" maxlength="90" autocomplete="off">
+      <label class="auth-lbl" for="dlgLoc" id="lblDlgLoc"></label>
+      <input class="auth-input" id="dlgLoc" type="text" maxlength="60" autocomplete="off">
+    </div>
+    <div id="sponsorFields" hidden>
+      <label class="auth-lbl" for="dlgSponsor" id="lblDlgSponsor"></label>
+      <div id="sponsorList"></div>
+      <button class="done-btn ghost" id="sponsorAdd" type="button"></button>
+    </div>
+    <div class="gate-row" style="margin-top:16px">
+      <button class="done-btn ghost" id="infoCancel" type="button"></button>
+      <button class="done-btn" id="infoSave" type="button"></button>
+    </div>
+  </div>
+</div>
 <main class="wrap">
   <div class="music-bar" id="musicBar" role="group" aria-label="Musik">
     <button class="zoom-btn music-btn" id="mPlay" type="button" aria-pressed="false"></button>
@@ -923,6 +981,7 @@ body.viewmode .music-bar{display:none !important}
         </div>
     <section class="board" id="boardSection">
       <div class="export-head" id="exportTitle"></div>
+      <div class="ticker sponsor-tk" id="sponsorTk" hidden><div class="ticker-track" id="sponsorTrack"></div></div>
       <div class="sched-row loc-row"><label class="loc"><span id="locLabel"></span><input id="locInput" type="text" maxlength="60" autocomplete="off"></label></div>
       <div class="sched-row"><label class="loc sched"><span id="schedLabel"></span><input id="schedInput" type="text" maxlength="90" autocomplete="off"></label></div>
       <div id="stageBadge" class="stage-badge" hidden></div>
@@ -1277,8 +1336,8 @@ body.viewmode .music-bar{display:none !important}
       spinOpen: "Spin", spinTitle: "Spin pemain", spinLbl: "Nama pemain, satu per baris (dari daftar pemain)", spinGo: "Putar", spinDone: "Tutup", spinWinner: "Terpilih", spinMin: "Isi nama pemain", spinFull: "Nama lebih banyak dari slot kosong di daftar",
       undoBtn: "Undo", redoBtn: "Redo", viewSec: "Tampilan", viewList: "Daftar pemain", viewFull: "Bagan lengkap",
       modeDark: "Mode gelap", modeLight: "Mode terang",
-      langBtn: "Bahasa: Indonesia ke English",
-      actSec: "Aksi", shuffle: "Acak undian", reset: "Reset nama dan skor", pdf: "Export PDF",
+      langBtn: "Bahasa: Indonesia ke Inggris",
+      actSec: "Aksi", shuffle: "Acak undian", reset: "Reset nama dan skor", pdf: "Ekspor PDF",
       pdfPrep: "Menyiapkan PDF...", pdfDone: "PDF tersimpan", pdfFail: "Export gagal",
       champ: "Juara", champTitle: "Juara turnamen", none: "Belum ada", waiting: "Menunggu", bye: "Lolos otomatis",
       prelim: "Babak penyisihan",
@@ -1296,7 +1355,7 @@ body.viewmode .music-bar{display:none !important}
       team: "Tim", inputMatch: "Input poin", vs: "melawan",
       heroMeta: (n, r) => `${n} tim, ${r} babak${r >= 2 ? ", perebutan juara 3" : ""}`,
       tbSub: "Tie-break",
-      helpTitle: "Cara memakai bagan", helpDone: "Tutup", backHome: "Kembali ke aturan turnamen", timeLeft: "Sisa waktu", timeUp: "Waktu habis", fmtErr: "Pilih format pertandingan dulu.", modeErr: "Pilih cara menghitung dulu.", startTimer: "Mulai", pauseTimer: "Jeda", resumeTimer: "Lanjut", stopTimer: "Stop", timeErr: "Isi lama waktu antara 1 sampai 600 menit.", fmtOne: "1 game", fmtBest: "best of",
+      helpTitle: "Cara memakai bagan", helpDone: "Tutup", backHome: "Kembali ke aturan turnamen", timeLeft: "Sisa waktu", timeUp: "Waktu habis", fmtErr: "Pilih format pertandingan dulu.", modeErr: "Pilih cara menghitung dulu.", startTimer: "Mulai", pauseTimer: "Jeda", resumeTimer: "Lanjut", stopTimer: "Stop", timeErr: "Isi lama waktu antara 1 sampai 600 menit.", fmtOne: "1 gim", fmtBest: "Terbaik dari",
       authIn: "Masuk", authOut: "Keluar", authTitle: "Masuk ke akun", authEmailLbl: "Email", authPassLbl: "Kata sandi (minimal 6 karakter)", authLogin: "Masuk", authSignup: "Daftar", authClose: "Tutup",
       authFill: "Isi email dan kata sandi.", authShort: "Kata sandi minimal 6 karakter.", authCheck: "Akun dibuat. Cek email Anda, lalu klik tautan konfirmasi sebelum masuk.", authFail: "Gagal. Coba lagi.", authNoConfig: "Login belum tersedia (pustaka tidak termuat).",
       helpItems: [
@@ -1314,7 +1373,7 @@ body.viewmode .music-bar{display:none !important}
         ["Bagan lengkap dan daftar pemain", "Di menu, pilih Bagan lengkap untuk melihat semua babak sekaligus, atau Daftar pemain untuk melihat daftar tim. Jika stage A dan B aktif, daftar dipisah per stage."],
         ["Tim ganjil", "Jika jumlah tim tidak pas pangkat 2, pilih Lolos otomatis atau Babak penyisihan di menu."],
         ["Undo dan Redo", "Tombol Undo dan Redo di atas bagan membatalkan dan mengulang perubahan: skor, nama, daftar pemain, stage, serta jam dan court. Shortcut: Ctrl+Z untuk undo, Ctrl+Y atau Ctrl+Shift+Z untuk redo. Riwayat dipisah per halaman, dan tidak aktif saat kursor ada di kolom isian."],
-        ["Export PDF", "Di menu, tekan Export PDF untuk menyimpan seluruh bagan jadi satu file PDF. Walau sedang membuka Daftar pemain, PDF tetap berisi bagan lengkap. Jika gagal, pilih Cetak ke PDF lalu simpan sebagai PDF."],
+        ["Ekspor PDF", "Di menu, tekan Ekspor PDF untuk menyimpan seluruh bagan jadi satu file PDF. Walau sedang membuka Daftar pemain, PDF tetap berisi bagan lengkap. Jika gagal, pilih Cetak ke PDF lalu simpan sebagai PDF."],
         ["Penyimpanan otomatis", "Bagan, skor, dan daftar pemain tersimpan otomatis di browser ini. Data tidak ikut ke perangkat lain."],
         ["Tanggal pertandingan", "Di atas oval jam dan court ada tiga pilihan tanggal: hari, bulan, dan tahun. Gulir atau pilih dari daftarnya. Isi awalnya tanggal hari ini. Tiap pertandingan punya tanggal sendiri dan ikut tercetak di PDF."],
         ["Jam dan court", "Setiap kotak pertandingan punya oval berisi jam dan nomor court. Jam awalnya mengikuti waktu sekarang. Ketuk jam untuk mengubahnya, dan pilih court 1 sampai 20. Tiap pertandingan dan tiap halaman punya jam dan court sendiri."],
@@ -2218,6 +2277,7 @@ body.viewmode .music-bar{display:none !important}
   // Ikon perluas kecil di pojok kanan atas tiap bagian (skor, bagan, klasemen, daftar pemain).
   const EXP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V6.5A2.5 2.5 0 0 1 6.5 4H9M15 4h2.5A2.5 2.5 0 0 1 20 6.5V9M20 15v2.5a2.5 2.5 0 0 1-2.5 2.5H15M9 20H6.5A2.5 2.5 0 0 1 4 17.5V15"/></svg>';
   const EXP_ITEMS = [
+    ["bagan", "Perluas papan", "#boardSection"],
     ["bagan", "Perluas bagan", ".bracket-wrap"],
     ["klasemen", "Perluas klasemen", "#bracket .am-side"],
     ["pemain", "Perluas daftar pemain", "#playerList"],
@@ -2549,6 +2609,7 @@ body.viewmode .music-bar{display:none !important}
     });
   }
   function render(){
+    renderSponsor();
     const t = tr();
     let cols = "";
     if (setup.type !== "tim"){ cols = tournamentHtml(); } else if (S.split){ cols = splitCols(t); } else {
@@ -4272,10 +4333,86 @@ body.viewmode .music-bar{display:none !important}
   }
   document.getElementById("langBtn").addEventListener("click", () => setLang(lang === "id" ? "en" : "id"));
 
+  let tutT = null;
+  function tutItems(){
+    const en = lang === "en";
+    return en ? [
+      ["Spin players", "Draws the order of players or pairs fairly. Fill in the names, press Spin, and the winner moves to the next bracket slot."],
+      ["Player list", "Set each player's name, gender, and rank. Used for doubles and mixicano."],
+      ["Doubles mode", "Players are grouped into pairs. Turn it on from Set up bracket. In spin, Keep pairs makes one pair come out together."],
+      ["Standings", "Shows team or player ranking from the scores entered."],
+      ["History and save history", "Keeps finished tournaments on this device so you can open them again."],
+      ["Save PNG and share", "Download the bracket as an image or share it to other apps."],
+      ["Undo and redo", "Undo or redo changes to scores and schedules."],
+      ["Zoom and screen view", "Enlarge or shrink the bracket, and pick a phone or laptop view."],
+      ["Expanded tab", "Opens spin or standings in a new tab. Data follows the main page."],
+      ["Music and sound", "Plays background music at random. The Sound button mutes music and effects."],
+      ["Login", "Optional. Used to save your data to an account."]
+    ] : [
+      ["Spin pemain", "Mengundi urutan pemain atau pasangan secara adil. Isi nama, tekan Spin, dan pemenang masuk ke posisi bagan berikutnya."],
+      ["Daftar pemain", "Atur nama, jenis kelamin, dan peringkat tiap pemain. Dipakai untuk mode ganda dan mixicano."],
+      ["Mode ganda", "Pemain dibuat berpasangan. Aktifkan dari Buat bagan. Di spin, Keep pairs membuat satu pasangan keluar bersamaan."],
+      ["Klasemen", "Menampilkan peringkat tim atau pemain dari skor yang sudah diisi."],
+      ["Riwayat dan simpan riwayat", "Menyimpan turnamen yang sudah selesai di perangkat ini supaya bisa dibuka lagi."],
+      ["Simpan PNG dan bagikan", "Mengunduh bagan sebagai gambar, atau membagikannya ke aplikasi lain."],
+      ["Undo dan redo", "Membatalkan atau mengulang perubahan skor dan jadwal."],
+      ["Zoom dan tampilan layar", "Memperbesar atau memperkecil bagan, dan memilih tampilan HP atau laptop."],
+      ["Tab perluasan", "Membuka spin atau klasemen di tab baru. Datanya mengikuti halaman utama."],
+      ["Musik dan suara", "Memutar musik latar secara acak. Tombol Suara mematikan musik dan efek bunyi."],
+      ["Login", "Opsional. Dipakai untuk menyimpan data ke akun."]
+    ];
+  }
+  function renderTutorial(){
+    const T2 = tutItems();
+    const box = document.getElementById("tutList");
+    if (!box) return;
+    /* Satu kotak saja: isinya berganti-ganti setiap 4,5 detik. */
+    box.innerHTML = `<div class="tut-card" id="tutCard" aria-live="polite"></div>`;
+    const card = document.getElementById("tutCard");
+    let i = 0;
+    const show = () => {
+      const L = tutItems();
+      const [h, p] = L[i % L.length];
+      card.innerHTML = `<h3>${esc(h)}</h3><p>${esc(p)}</p>`;
+      card.classList.remove("tut-in"); void card.offsetWidth; card.classList.add("tut-in");
+      i = (i + 1) % L.length;
+    };
+    clearInterval(tutT);
+    show();
+    tutT = setInterval(show, 4500);
+  }
+  function renderTicker(){
+    const en = lang === "en";
+    const feats = en
+      ? ["Spin players", "Standings", "Player list", "Full bracket", "Show 3rd place", "Bracket pages 1 to 5", "Auto qualify or preliminary round", "Save PNG", "Share", "Save history", "History", "Reminder", "Undo and redo", "Zoom", "Desktop and mobile view", "Bracket colours and transparency", "Reset colours", "Categories Junior, Adult, Veteran", "Music", "Dark mode", "Login", "Expanded spin and standings tab", "Language switch"]
+      : ["Spin pemain", "Klasemen", "Daftar pemain", "Bagan lengkap", "Tampilkan juara 3", "Halaman bagan 1 sampai 5", "Lolos otomatis atau babak penyisihan", "Simpan PNG", "Bagikan", "Simpan riwayat", "Riwayat", "Pengingat", "Undo dan redo", "Zoom", "Tampilan HP atau Laptop", "Warna bagan dan transparansi", "Reset warna", "Kategori Junior, Dewasa, Veteran", "Musik", "Mode gelap", "Login", "Perluas spin dan klasemen", "Ganti bahasa"];
+    const head = en ? "Types: " : "Tipe: ";
+    const fhead = en ? "Features: " : "Fitur: ";
+    const put = (id, label, list) => {
+      const set = `<div class="tk-set"><span class="tk-label">${esc(label)}</span>${list.map(x => `<span class="tk-item">${esc(x)}</span>`).join("")}</div>`;
+      const track = document.getElementById(id);
+      if (track) track.innerHTML = set + set;
+    };
+    put("tickerTrack", head, TYPES.map(x => x.label));
+    put("tickerFeat", fhead, feats);
+  }
   function applyStatic(){
     const t = tr();
+    renderTicker();
+    renderTutorial();
     const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
     set("heroLead", t.lead);
+    const en2 = lang === "en";
+    set("nameOpen", en2 ? "Tournament name" : "Nama turnamen");
+    set("sponsorOpen", "Sponsor");
+    set("lblDlgName", en2 ? "Tournament name" : "Nama turnamen");
+    set("lblDlgSched", en2 ? "Match schedule" : "Jadwal pertandingan");
+    set("lblDlgLoc", en2 ? "Location" : "Lokasi");
+    set("lblDlgSponsor", en2 ? "Sponsors (name and optional photo)" : "Sponsor (nama dan foto opsional)");
+    set("infoCancel", en2 ? "Cancel" : "Batal");
+    set("infoSave", en2 ? "Save" : "Simpan");
+    set("sponsorAdd", en2 ? "+ Add sponsor" : "+ Tambah sponsor");
+    renderSponsor();
     set("menuTitle", t.menu);
     set("buildSec", t.buildSec);
     set("pagesSec", t.pagesSec);
@@ -4373,8 +4510,112 @@ body.viewmode .music-bar{display:none !important}
     try { localStorage.setItem(storeKey() + ":third3", thirdOn ? "1" : "0"); } catch (err) {}
     paintThird(); render();
   });
+  /* Nama turnamen, jadwal, lokasi, dan sponsor */
+  let infoMode = "name";
+  function loadSponsors(){
+    let raw = ""; try { raw = localStorage.getItem(storeKey() + ":sponsor") || ""; } catch (e) {}
+    if (!raw) return [];
+    if (raw.trim().startsWith("[")){ try { return JSON.parse(raw).filter(x => x && (x.name || "").trim()); } catch (e) { return []; } }
+    return raw.split(",").map(x => ({ name: x.trim(), img: "" })).filter(x => x.name);
+  }
+  function renderSponsor(){
+    const box = document.getElementById("sponsorTk"), track = document.getElementById("sponsorTrack");
+    if (!box || !track) return;
+    const list = loadSponsors();
+    if (!list.length){ box.hidden = true; track.innerHTML = ""; return; }
+    const set = `<div class="tk-set"><span class="tk-label">Sponsor:</span>${list.map(x => `<span class="tk-item">${x.img ? `<img class="tk-img" src="${x.img}" alt="">` : ""}${esc(x.name)}</span>`).join("")}</div>`;
+    track.innerHTML = set + set;
+    box.hidden = false;
+  }
+  let sponsorDraft = [];
+  function drawSponsorRows(){
+    const box = document.getElementById("sponsorList"); if (!box) return;
+    const en = lang === "en";
+    box.innerHTML = sponsorDraft.map((x, i) => `
+      <div class="sp-row">
+        <input class="auth-input sp-name" data-i="${i}" type="text" maxlength="60" value="${esc(x.name)}" placeholder="${en ? "Sponsor name" : "Nama sponsor"}">
+        <label class="sp-photo">${x.img ? `<img src="${x.img}" alt="">` : (en ? "Photo" : "Foto")}<input type="file" accept="image/*" data-i="${i}" hidden></label>
+        <button class="sp-del" type="button" data-i="${i}" aria-label="${en ? "Remove" : "Hapus"}">×</button>
+      </div>`).join("");
+  }
+  function resizeImg(file){
+    return new Promise(res => {
+      const r = new FileReader();
+      r.onload = () => {
+        const im = new Image();
+        im.onload = () => {
+          const k = Math.min(1, 160 / Math.max(im.width, im.height));
+          const c = document.createElement("canvas");
+          c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+          c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+          res(c.toDataURL("image/png"));
+        };
+        im.onerror = () => res("");
+        im.src = r.result;
+      };
+      r.readAsDataURL(file);
+    });
+  }
+  document.getElementById("sponsorAdd").addEventListener("click", () => { sponsorDraft.push({ name: "", img: "" }); drawSponsorRows(); });
+  document.getElementById("sponsorList").addEventListener("input", e => {
+    if (e.target.classList.contains("sp-name")) sponsorDraft[+e.target.dataset.i].name = e.target.value;
+  });
+  document.getElementById("sponsorList").addEventListener("change", async e => {
+    if (e.target.type === "file" && e.target.files[0]){
+      const i = +e.target.dataset.i;
+      sponsorDraft[i].img = await resizeImg(e.target.files[0]);
+      drawSponsorRows();
+    }
+  });
+  document.getElementById("sponsorList").addEventListener("click", e => {
+    const b = e.target.closest(".sp-del");
+    if (b){ sponsorDraft.splice(+b.dataset.i, 1); drawSponsorRows(); }
+  });
+  function openInfo(mode){
+    infoMode = mode;
+    const en = lang === "en";
+    document.getElementById("nameFields").hidden = mode !== "name";
+    document.getElementById("sponsorFields").hidden = mode !== "sponsor";
+    document.getElementById("infoTitle").textContent = mode === "name" ? (en ? "Tournament name, schedule and location" : "Nama, jadwal, dan lokasi turnamen") : (en ? "Sponsors" : "Sponsor");
+    if (mode === "name"){
+      document.getElementById("dlgName").value = tournamentName === T[lang].defaultTitle ? "" : tournamentName;
+      document.getElementById("dlgSched").value = document.getElementById("schedInput").value;
+      document.getElementById("dlgLoc").value = document.getElementById("locInput").value;
+    } else {
+      sponsorDraft = loadSponsors().map(x => ({ name: x.name, img: x.img || "" }));
+      if (!sponsorDraft.length) sponsorDraft.push({ name: "", img: "" });
+      drawSponsorRows();
+    }
+    document.getElementById("infoScrim").hidden = false;
+    document.getElementById(mode === "name" ? "dlgName" : "sponsorList").querySelector("input")?.focus();
+  }
+  function closeInfo(){ document.getElementById("infoScrim").hidden = true; }
+  document.getElementById("nameOpen").addEventListener("click", () => openInfo("name"));
+  document.getElementById("sponsorOpen").addEventListener("click", () => openInfo("sponsor"));
+  document.getElementById("infoCancel").addEventListener("click", closeInfo);
+  document.getElementById("infoScrim").addEventListener("click", e => { if (e.target.id === "infoScrim") closeInfo(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !document.getElementById("infoScrim").hidden) closeInfo(); });
+  document.getElementById("infoSave").addEventListener("click", () => {
+    if (infoMode === "name"){
+      const nm = document.getElementById("dlgName").value.trim();
+      tournamentName = nm || T[lang].defaultTitle;
+      const sc = document.getElementById("schedInput"), lc = document.getElementById("locInput");
+      sc.value = document.getElementById("dlgSched").value.trim(); sc.dispatchEvent(new Event("input"));
+      lc.value = document.getElementById("dlgLoc").value.trim(); lc.dispatchEvent(new Event("input"));
+      applyTitle();
+    } else {
+      const clean = sponsorDraft.map(x => ({ name: (x.name || "").trim(), img: x.img || "" })).filter(x => x.name);
+      try { localStorage.setItem(storeKey() + ":sponsor", JSON.stringify(clean)); } catch (e) {}
+      renderSponsor();
+    }
+    closeInfo();
+  });
   document.getElementById("locInput").addEventListener("input", e => { try { localStorage.setItem(storeKey() + ":loc", e.target.value); } catch (err) {} });
   document.getElementById("schedInput").addEventListener("input", e => { try { localStorage.setItem(storeKey() + ":sched", e.target.value); } catch (err) {} });
+  /* Lebar kolom jadwal mengikuti isi teks (cadangan untuk browser yang belum mendukung field-sizing) */
+  const fitSched = () => { const el = document.getElementById("schedInput"); if (!el) return; if (!CSS.supports("field-sizing", "content")) el.style.width = Math.max(8, (el.value || el.placeholder || "").length + 2) + "ch"; };
+  document.getElementById("schedInput").addEventListener("input", fitSched);
+  setTimeout(fitSched, 0);
   tickClock(); setInterval(tickClock, 1000);
   refreshInk();
   paintPages();
