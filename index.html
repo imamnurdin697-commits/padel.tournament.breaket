@@ -409,6 +409,7 @@ body.view-full .third-area{margin-top:30px}
 
 .head-actions{display:flex;align-items:center;gap:8px;flex:none}
 .help-btn{font-family:var(--display);font-weight:800;font-size:24px;line-height:1}
+.share-btn svg{width:20px;height:20px}
 .dialog.help{max-width:640px;max-height:90vh;display:flex;flex-direction:column}
 .help-body{display:grid;gap:14px;overflow-y:auto;margin-top:14px;padding-right:6px}
 .help-item h3{margin:0 0 4px;font-family:var(--display);font-weight:700;font-size:20px;color:var(--white)}
@@ -521,6 +522,8 @@ body.view-full .third-area{margin-top:30px}
 @keyframes spinBlink{0%,100%{fill:hsl(var(--wh,40) 65% 82%)}25%,75%{fill:hsl(var(--wh,40) 100% 50%)}}
 .spin-win{animation:spinBlink 1.2s steps(1,end) 2}
 .spin-glow{animation:spinGlow .6s ease-in-out infinite}
+.spin-wobble #spinPtr{transform-box:fill-box;transform-origin:50% 0%;animation:spinWobble .32s ease-in-out infinite alternate}
+@keyframes spinWobble{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
 @keyframes spinGlow{0%,100%{filter:drop-shadow(0 0 4px rgba(212,245,60,.35))}50%{filter:drop-shadow(0 0 26px rgba(212,245,60,.95))}}
 /* Desktop: daftar pemain di kiri, roda di kanan. Smartphone/portrait: tumpuk satu kolom. */
 .spin-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -535,7 +538,7 @@ body.view-full .third-area{margin-top:30px}
   .spin-body .spin-list,.spin-body .spin-edit,.spin-body .spin-stage,.spin-body .spin-result{grid-column:1;grid-row:auto}
   .spin-body .spin-list{max-height:200px}
 }
-@media (prefers-reduced-motion: reduce){.spin-pop,.spin-win,.spin-glow{animation:none}}
+@media (prefers-reduced-motion: reduce){.spin-pop,.spin-win,.spin-glow,.spin-wobble #spinPtr{animation:none}}
 .spin-lbl{font-weight:700}
 .spin-input{width:100%;min-height:120px;resize:vertical}
 .spin-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:220px;overflow:auto;margin:0 0 10px}
@@ -765,6 +768,8 @@ body.viewmode .music-bar{display:none !important}
 #exportArea #locLabel, #exportArea #schedLabel{font-family:var(--body-sport)!important;font-size:15px!important;font-weight:500!important}
 #exportArea .board-meta, #exportArea .board-meta *{color:#0b1f1a !important;text-shadow:none}
 #exportArea .board-meta input{color:#0b1f1a !important}
+[data-theme="dark"] #exportArea .board-meta, [data-theme="dark"] #exportArea .board-meta *{color:var(--ink) !important;text-shadow:none}
+[data-theme="dark"] #exportArea .board-meta input{color:var(--ink) !important}
 /* Jadwal pertandingan di kartu pemain dibuat lebih besar. */
 .mi{--mi-size:18px;height:42px}
 .mi-date-sel{font:800 18px/1 var(--display)}
@@ -862,6 +867,9 @@ body.viewmode .music-bar{display:none !important}
     <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M18 11H4M10 5l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
   <button class="menu-btn auth-btn" id="authBtn" type="button" aria-haspopup="dialog" aria-controls="authScrim"></button>
+  <button class="menu-btn share-btn" id="shareBtn" type="button" aria-label="Bagikan" title="Bagikan">
+    <svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="17" cy="4.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="5" cy="11" r="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17" cy="17.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M7.4 9.7l7.2-3.9M7.4 12.3l7.2 3.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+  </button>
   <button class="menu-btn help-btn" id="helpBtn" type="button" aria-haspopup="dialog" aria-controls="helpScrim">?</button>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer">
     <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 5h18M2 11h18M2 17h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
@@ -912,10 +920,10 @@ body.viewmode .music-bar{display:none !important}
   <div id="exportArea">
         <div class="board-meta">
           <div class="clock" aria-live="off"><span class="clock-time" id="clockTime"></span><span class="clock-date" id="clockDate"></span></div>
-          <label class="loc"><span id="locLabel"></span><input id="locInput" type="text" maxlength="60" autocomplete="off"></label>
         </div>
     <section class="board" id="boardSection">
       <div class="export-head" id="exportTitle"></div>
+      <div class="sched-row loc-row"><label class="loc"><span id="locLabel"></span><input id="locInput" type="text" maxlength="60" autocomplete="off"></label></div>
       <div class="sched-row"><label class="loc sched"><span id="schedLabel"></span><input id="schedInput" type="text" maxlength="90" autocomplete="off"></label></div>
       <div id="stageBadge" class="stage-badge" hidden></div>
       <div class="bracket-wrap">
@@ -966,7 +974,6 @@ body.viewmode .music-bar{display:none !important}
     <h3>Fitur</h3>
     <div class="row feat-grid">
       <button class="opt wide" id="pngBtn" type="button">Simpan PNG</button>
-      <button class="opt wide" id="shareBtn" type="button">Bagikan</button>
       <button class="opt wide" id="histSaveBtn" type="button">Simpan riwayat</button>
       <button class="opt wide" id="histBtn" type="button">Riwayat</button>
       <button class="opt wide" id="remindBtn" type="button" aria-pressed="false">Pengingat: Off</button>
@@ -2511,7 +2518,15 @@ body.viewmode .music-bar{display:none !important}
   });
   // Tab perluas memuat ulang saat halaman utama menyimpan perubahan (debounce singkat).
   let viewSyncT = null;
+  let mainSyncT = null;
   window.addEventListener("storage", e => {
+    /* Halaman utama ikut berubah saat tab perluasan (spin) mengubah data pemain. Tunda jika ada dialog terbuka. */
+    if (!document.body.classList.contains("viewmode") && e.key && e.key === storeKey()){
+      if (document.querySelector(".scrim:not([hidden])")) return;
+      clearTimeout(mainSyncT);
+      mainSyncT = setTimeout(() => location.reload(), 300);
+      return;
+    }
     if (!document.body.classList.contains("viewmode") || !e.key || !e.key.startsWith("padel")) return;
     if (e.key === "padelLiveDlg"){ paintLiveDlg(); return; }
     if (e.key === "padelLiveTimer"){ applyLiveTimer(); return; }
@@ -3350,6 +3365,17 @@ body.viewmode .music-bar{display:none !important}
   }
   let spinPopT = 0, spinOrig = null, spinHalf = null;
   // Bunyi "VS" ala game fighting: hentakan bas, desis noise, dan sapuan nada tinggi (dibuat di browser).
+  function spinSpeak(text){
+    if (localStorage.getItem("padelMute") === "1") return;
+    try {
+      if (!("speechSynthesis" in window) || !window.SpeechSynthesisUtterance) return;
+      speechSynthesis.cancel();
+      const en = lang === "en";
+      const u = new SpeechSynthesisUtterance(String(text).replace(/\s+vs\.?\s+/i, en ? " versus " : " lawan "));
+      u.lang = en ? "en-US" : "id-ID"; u.rate = 0.8; u.pitch = 0.55; u.volume = 1; /* nada rendah, lambat: mendekati gaya pembaca pertandingan */
+      setTimeout(() => speechSynthesis.speak(u), 750); /* beri jeda setelah stinger VS */
+    } catch (e) {}
+  }
   function spinVsSound(){
     if (localStorage.getItem("padelMute") === "1") return;
     try {
@@ -3414,6 +3440,7 @@ body.viewmode .music-bar{display:none !important}
     let lastIdx = Math.floor(startA / seg);
     if (g && reduce) g.style.transform = `rotate(${spinAngle}deg)`;
     spinEl("spinWheel").classList.toggle("spin-glow", !reduce);
+    spinEl("spinWheel").classList.toggle("spin-wobble", !reduce);
     if (g && !reduce){
       // Putaran pakai transisi CSS (dijalankan browser, tidak bergantung pada frame animasi),
       // dan tik suara serta warna penunjuk dijadwalkan dari kurva yang sama.
@@ -3438,7 +3465,7 @@ body.viewmode .music-bar{display:none !important}
     spinEl("spinGo").disabled = true;
     setTimeout(() => {
       spinBusy = false;
-      spinEl("spinWheel").classList.remove("spin-glow");
+      spinEl("spinWheel").classList.remove("spin-glow", "spin-wobble");
       paintPointer(spinAngle);
       const ent = entries[w], pick = ent.label;
       // Nama terpilih keluar dari roda. Pasangan (keep pairs) keluar dua-duanya.
@@ -3474,7 +3501,7 @@ body.viewmode .music-bar{display:none !important}
       if (twoStep){
         // Pop-up pertama: nama pick ini. Lalu pop-up kedua: pemain vs pemain, disertai bunyi VS.
         showSpinPop(twoStep.first, pickHue, 1500);
-        setTimeout(() => { showSpinPop(twoStep.vs, pickHue, 3000); spinVsSound(); }, 1600);
+        setTimeout(() => { showSpinPop(twoStep.vs, pickHue, 3000); spinVsSound(); spinSpeak(twoStep.vs); }, 1600);
       } else {
         showSpinPop(popText, pickHue, 3000);
       }
