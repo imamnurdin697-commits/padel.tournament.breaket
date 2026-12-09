@@ -776,6 +776,14 @@ body.viewmode .music-bar{display:none !important}
 .match-cell.has-out .vb.down{top:calc(50% + var(--mid-y,0px));height:calc(50% - var(--mid-y,0px));margin-top:0}
 .match-cell.has-out .vb.up{top:0;height:calc(50% + var(--mid-y,0px))}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#03100e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PTB Bracket">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol)){addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})})}</script>
 </head>
 <body class="view-full">
 
