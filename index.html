@@ -209,7 +209,7 @@ footer{margin:28px 0 0;font-size:14px;color:var(--ink-soft);max-width:72ch}
   #gateRules .rules-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;order:70}
   #gateRules .step1{display:contents}
 #gateRules .step1-main{margin-top:0}
-#gateRules .step1-main > .type-step{margin-bottom:16px}
+#gateRules .step1-main > .type-step{margin-bottom:24px}
   #gateRules .gate-row{order:60}
 }
 .gate button:focus-visible,.gate input:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -502,10 +502,49 @@ body.view-full .third-area{margin-top:30px}
   #exportArea{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 #spinOpen{}
-.spin-dlg{max-width:520px}
-.spin-body{display:flex;flex-direction:column;gap:12px}
+.spin-dlg{max-width:920px;position:relative;background:linear-gradient(rgba(3,16,14,.55),rgba(3,16,14,.55)),var(--court-tex) center/cover,var(--board)}
+.spin-foot{gap:12px;flex-wrap:wrap}
+.spin-stage{position:relative}
+.spin-pop{position:absolute;left:50%;top:50%;width:min(340px,100%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;font:800 clamp(24px,5vw,38px)/1.1 var(--display);text-align:center;color:#03100e;background:hsl(var(--wh,40) 85% 62%);box-shadow:0 18px 40px rgba(0,0,0,.45);pointer-events:none;z-index:5;overflow-wrap:anywhere;animation:spinIn .25s var(--ease) both}
+.spin-pop[hidden]{display:none}
+.page-load{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:rgba(3,16,14,.82);backdrop-filter:blur(4px)}
+.page-load[hidden]{display:none}
+.pl-box{display:flex;flex-direction:column;align-items:center;gap:10px;color:#ffffff}
+.pl-anim{position:relative;width:min(200px,56vw);aspect-ratio:1}
+.pl-fig{position:absolute;inset:0;background:var(--ok);-webkit-mask:var(--fig) center/contain no-repeat;mask:var(--fig) center/contain no-repeat;transform-origin:50% 90%;animation:plSwing .8s ease-in-out infinite alternate}
+.pl-ball{position:absolute;right:4%;top:14%;width:14px;height:14px;border-radius:50%;background:#ffffff;box-shadow:0 0 10px rgba(212,245,60,.8);animation:plBall .8s linear infinite}
+.pl-text{font:800 22px/1 var(--display);letter-spacing:.02em}
+@keyframes plSwing{from{transform:rotate(-4deg) translateX(-4px)}to{transform:rotate(5deg) translateX(4px)}}
+@keyframes plBall{0%{transform:translate(0,0);opacity:1}70%{transform:translate(-120px,22px);opacity:1}100%{transform:translate(-150px,30px);opacity:0}}
+@media (prefers-reduced-motion: reduce){.pl-fig,.pl-ball{animation:none}}
+@keyframes spinIn{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes spinBlink{0%,100%{fill:hsl(var(--wh,40) 65% 82%)}25%,75%{fill:hsl(var(--wh,40) 100% 50%)}}
+.spin-win{animation:spinBlink 1.2s steps(1,end) 2}
+.spin-glow{animation:spinGlow .6s ease-in-out infinite}
+@keyframes spinGlow{0%,100%{filter:drop-shadow(0 0 4px rgba(212,245,60,.35))}50%{filter:drop-shadow(0 0 26px rgba(212,245,60,.95))}}
+/* Desktop: daftar pemain di kiri, roda di kanan. Smartphone/portrait: tumpuk satu kolom. */
+.spin-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.spin-body .spin-lbl{grid-column:1 / -1}
+.spin-body .spin-list{grid-column:1;margin:0;max-height:380px}
+.spin-body .spin-edit{grid-column:1}
+.spin-body .spin-stage{grid-column:2;grid-row:2 / span 2;margin-top:4px}
+.spin-body .spin-result{grid-column:1 / -1}
+@media (max-width:700px), (orientation: portrait) and (max-width:1000px){
+  .spin-dlg{max-width:100%}
+  .spin-body{grid-template-columns:minmax(0,1fr);gap:12px}
+  .spin-body .spin-list,.spin-body .spin-edit,.spin-body .spin-stage,.spin-body .spin-result{grid-column:1;grid-row:auto}
+  .spin-body .spin-list{max-height:200px}
+}
+@media (prefers-reduced-motion: reduce){.spin-pop,.spin-win,.spin-glow{animation:none}}
 .spin-lbl{font-weight:700}
 .spin-input{width:100%;min-height:120px;resize:vertical}
+.spin-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:220px;overflow:auto;margin:0 0 10px}
+.spin-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid var(--line);font-weight:700;min-width:0}
+.spin-row .spin-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spin-row .pl-ic{display:inline-flex;align-items:center;gap:4px;flex:none}
+.pl-ic{display:inline-flex;align-items:center;gap:6px;flex:none}
+.pl-ic .gicon{width:18px;height:18px}
+.pl-ic .medal{width:18px;height:18px}
 .spin-stage{display:flex;justify-content:center}
 .spin-stage svg{width:min(340px,100%);height:auto;overflow:visible}
 #spinG{transform-origin:0 0;transition:transform 4s cubic-bezier(.17,.67,.2,1)}
@@ -523,7 +562,7 @@ body.view-list .bracket-wrap,body.view-list .third-area{display:none !important}
 .pl-no{min-width:26px;opacity:.7}
 .pl-name{overflow-wrap:anywhere;min-width:0}
 @media (max-width:600px){.pl-grid{grid-template-columns:1fr}}
-.split-wrap{display:flex;flex-direction:column;gap:12px;width:max-content;min-width:100%}
+.split-wrap{display:flex;flex-direction:column;gap:12px;width:max-content;min-width:0}
 .split-tags{display:flex;justify-content:space-between;gap:12px}
 .split-row{display:flex;align-items:stretch;gap:28px}
 .split-row .round.mirror .match-cell.has-in::before{left:auto;right:0}
@@ -538,7 +577,7 @@ body.view-full .split-row{gap:0}
 body.view-full .split-mid .match-cell{flex:none;padding:8px 24px}
 body.view-full .split-mid .split-slot{justify-content:center}
 body.view-full .split-mid .match-cell::before{width:24px}
-body.view-full .split-mid .match-cell::after{content:"";position:absolute;right:0;top:50%;width:24px;height:2px;margin-top:-1px;background:var(--line)}
+body.view-full .split-mid .match-cell::after{content:"";position:absolute;right:0;top:50%;width:24px;height:2px;margin-top:calc(var(--mid-y,0px) - 1px);background:var(--line)}
 body.view-full .split-row .round.mirror .match-cell{padding:8px 12px 8px 24px}
 
 /* Tampilan perluas: tab baru, hanya baca, mengikuti skor real time dari halaman utama */
@@ -549,6 +588,8 @@ body.viewmode #boardSection > :not(.bracket-wrap):not(#viewScore):not(#liveDlg){
 body.viewmode > :not(main):not(#liveDlg){display:none !important}
 #liveDlg{display:none}
 body.vw-skor.live-on #liveDlg{display:flex;justify-content:center;padding:16px 12px 24px}
+body.vw-skor #liveDlg{display:flex;justify-content:center;padding:16px 12px 24px}
+body.vw-skor .bracket-wrap{display:none !important}
 body.vw-skor.live-on .bracket-wrap{display:none !important}
 #liveDlg *{pointer-events:none !important}
 #liveDlg .done-btn, #liveDlg #amDone{display:none !important}
@@ -560,6 +601,13 @@ body.viewmode .bracket-wrap .match{pointer-events:none}
 body.viewmode .bracket-wrap .mi{display:none !important}
 body.vw-klasemen .bracket-wrap, body.vw-pemain .bracket-wrap{display:none !important}
 body.vw-skor #viewScore, body.vw-bagan #viewScore{display:none !important}
+/* Tab perluasan spin: hanya dialog spin yang tampil, penuh di layar. */
+body.vw-spin > *:not(#spinScrim):not(script){display:none !important}
+body.vw-spin #spinScrim{position:static;background:none;display:flex;padding:24px 16px;min-height:100vh;box-sizing:border-box}
+body.vw-spin #spinScrim[hidden]{display:flex}
+body.viewmode.vw-spin > #spinScrim{display:flex !important}
+body.vw-spin #spinDone{display:none !important}
+body.vw-spin .spin-dlg{margin:0 auto;animation:none}
 #viewScore{display:none;padding:12px 16px 24px}
 body.viewmode.vw-klasemen #viewScore, body.viewmode.vw-pemain #viewScore{display:block}
 #viewScore *{pointer-events:none}
@@ -592,7 +640,7 @@ button:active, .match:active, .tri:active, .seg-opt:active, .zoom-btn:active, .d
 @keyframes dlg-in{ from{ transform: translateY(10px) scale(.97); opacity:0 } to{ transform: none; opacity:1 } }
 @keyframes fade-in{ from{ opacity:0 } to{ opacity:1 } }
 /* Baris jadwal lebih ringkas supaya papan tidak terlalu penuh. */
-.mi{gap:4px !important}
+.mi{gap:0 !important}
 .mi select, .mi input{font-size:12px !important;padding:2px 4px !important}
 /* Status laga dan hitung mundur di kartu. */
 .st-row{display:flex;justify-content:flex-end;align-items:center;gap:6px;min-height:0}
@@ -698,6 +746,35 @@ body{font-family:var(--body-sport)}
 .music-btn{width:auto;padding:0 14px;font-size:14px;white-space:nowrap}
 .music-info{font-size:13px;opacity:.75;margin-left:4px}
 body.viewmode .music-bar{display:none !important}
+.live-wait{font-family:var(--display);font-weight:800;font-size:clamp(22px,4vw,34px);text-align:center;margin:24px 0;text-transform:uppercase;opacity:.85}
+
+/* Teks keterangan di papan bagan: putih dengan bayangan tipis, supaya terbaca di latar gelap. */
+#boardSection .cat-note, #boardSection .meta-line, #boardSection .type-note, #boardSection .export-head, #boardSection .scroll-hint,
+#boardSection .sched-row, #boardSection .sched-row *, #exportArea .board-meta, #exportArea .board-meta *{color:#fff !important;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+#boardSection .sched-row input, #exportArea .board-meta input{color:#fff !important;background:transparent}
+/* Keterangan di papan bagan memakai font dan ukuran yang sama. */
+#boardSection .cat-note, #boardSection .meta-line, #boardSection .type-note, #boardSection .scroll-hint{font-family:var(--body-sport, inherit);font-size:15px;font-weight:500;line-height:1.5;margin:0 0 6px}
+/* Semua keterangan di atas bagan: font dan ukuran sama, rata kiri pada satu garis. */
+#boardSection .cat-note, #boardSection .meta-line, #boardSection .type-note, #boardSection .scroll-hint,
+#boardSection .sched-row, #boardSection .sched-row label, #boardSection .sched-row .loc span,
+#exportArea .board-meta .loc, #exportArea .board-meta .loc span{font-family:var(--body-sport, inherit);font-size:15px;font-weight:500;line-height:1.5}
+#boardSection .cat-note{background:none;padding:0;border:0;display:block}
+#boardSection .export-head{font-family:var(--display);font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.15;text-transform:uppercase;margin:4px 0 8px}
+#boardSection .sched-row, #exportArea .board-meta, #boardSection .cat-note, #boardSection .meta-line, #boardSection .type-note, #boardSection .scroll-hint, #boardSection .export-head{margin-left:0;padding-left:0;text-align:left;justify-self:start}
+#boardSection .sched-row label, #exportArea .board-meta .loc{padding:0;margin:0;display:inline-flex;gap:6px;align-items:baseline}
+#exportArea #locLabel, #exportArea #schedLabel{font-family:var(--body-sport)!important;font-size:15px!important;font-weight:500!important}
+#exportArea .board-meta, #exportArea .board-meta *{color:#0b1f1a !important;text-shadow:none}
+#exportArea .board-meta input{color:#0b1f1a !important}
+/* Jadwal pertandingan di kartu pemain dibuat lebih besar. */
+.mi{--mi-size:18px;height:42px}
+.mi-date-sel{font:800 18px/1 var(--display)}
+.mi .mi-time, .mi input[type=time]{font:800 18px/1 var(--display)!important}
+.am-main .mi-date-sel{font:800 18px/1 var(--display)}
+/* Garis penyambung dibuat tepat di tengah kotak bagan (posisi --mid-y dihitung di script). */
+.match-cell.has-in::before{margin-top:calc(var(--mid-y,0px) - 1px)}
+.match-cell.has-out::after{margin-top:calc(var(--mid-y,0px) - 1px)}
+.match-cell.has-out .vb.down{top:calc(50% + var(--mid-y,0px));height:calc(50% - var(--mid-y,0px));margin-top:0}
+.match-cell.has-out .vb.up{top:0;height:calc(50% + var(--mid-y,0px))}
 </style>
 </head>
 <body class="view-full">
@@ -799,14 +876,14 @@ body.viewmode .music-bar{display:none !important}
     <span class="music-info" id="mInfo" aria-live="polite"></span>
   </div>
   <div class="zoom-bar" role="group" aria-label="Zoom">
+    <button class="zoom-btn zoom-reset" id="rosterOpen" type="button"></button>
+    <button class="zoom-btn zoom-reset" id="spinOpen" type="button"></button>
     <button class="zoom-btn" id="zoomOut" type="button">‹</button>
     <input class="slide-bar" id="slideBar" type="range" min="50" max="200" value="150" aria-label="Ukuran bagan">
     <button class="zoom-btn" id="zoomIn" type="button">›</button>
     <button class="zoom-btn zoom-reset" id="zoomReset" type="button"></button>
     <button class="zoom-btn zoom-reset" id="undoBtn" type="button"></button>
     <button class="zoom-btn zoom-reset" id="redoBtn" type="button"></button>
-    <button class="zoom-btn zoom-reset" id="rosterOpen" type="button"></button>
-    <button class="zoom-btn zoom-reset" id="spinOpen" type="button"></button>
     <button class="zoom-btn zoom-reset" id="statBtn" type="button">Statistik</button>
   </div>
   <div class="cat-row">
@@ -825,18 +902,18 @@ body.viewmode .music-bar{display:none !important}
   </div>
   </div>
   <div id="exportArea">
-    <div class="export-head" id="exportTitle"></div>
+        <div class="board-meta">
+          <div class="clock" aria-live="off"><span class="clock-time" id="clockTime"></span><span class="clock-date" id="clockDate"></span></div>
+          <label class="loc"><span id="locLabel"></span><input id="locInput" type="text" maxlength="60" autocomplete="off"></label>
+        </div>
     <section class="board" id="boardSection">
-      <div id="stageBadge" class="stage-badge" hidden></div>
-      <p class="meta-line" id="heroMeta"></p>
-      <p class="type-note" id="typeNote" hidden></p>
+      <div class="export-head" id="exportTitle"></div>
       <div class="sched-row"><label class="loc sched"><span id="schedLabel"></span><input id="schedInput" type="text" maxlength="90" autocomplete="off"></label></div>
-      <div class="board-meta">
-        <div class="clock" aria-live="off"><span class="clock-time" id="clockTime"></span><span class="clock-date" id="clockDate"></span></div>
-        <label class="loc"><span id="locLabel"></span><input id="locInput" type="text" maxlength="60" autocomplete="off"></label>
-      </div>
+      <div id="stageBadge" class="stage-badge" hidden></div>
       <div class="bracket-wrap">
         <p class="cat-note" id="catNote" hidden></p>
+        <p class="meta-line" id="heroMeta"></p>
+        <p class="type-note" id="typeNote" hidden></p>
         <p class="scroll-hint" id="scrollHint"></p>
         <div class="bracket" id="bracket"></div>
       </div>
@@ -885,6 +962,7 @@ body.viewmode .music-bar{display:none !important}
       <button class="opt wide" id="histSaveBtn" type="button">Simpan riwayat</button>
       <button class="opt wide" id="histBtn" type="button">Riwayat</button>
       <button class="opt wide" id="remindBtn" type="button" aria-pressed="false">Pengingat: Off</button>
+      <button class="opt wide" id="themeBtn" type="button" aria-pressed="false"></button>
     </div>
   </div>
   <div class="drawer-sec">
@@ -902,7 +980,6 @@ body.viewmode .music-bar{display:none !important}
       <button class="opt" id="viewFull" type="button" aria-pressed="false"></button>
     </div>
     <button class="opt wide" id="thirdBtn" type="button" aria-pressed="false"></button>
-    <button class="opt wide" id="themeBtn" type="button" aria-pressed="false"></button>
     <button class="opt wide" id="langBtn" type="button"></button>
     <label class="spaced" id="colorLabel"></label>
     <div class="color-grid">
@@ -1019,13 +1096,17 @@ body.viewmode .music-bar{display:none !important}
     </div>
     <div class="spin-body">
       <label class="spin-lbl" id="spinLbl" for="spinInput"></label>
-      <textarea class="field spin-input" id="spinInput" rows="5"></textarea>
+      <div class="spin-list" id="spinList" aria-live="polite"></div>
+      <details class="spin-edit"><summary>Edit nama</summary><textarea class="field spin-input" id="spinInput" rows="5"></textarea></details>
       <div class="spin-stage">
         <svg id="spinWheel" viewBox="-110 -110 220 220" role="img" aria-label="Spin"></svg>
+        <div class="spin-pop" id="spinPop" hidden aria-live="assertive"></div>
       </div>
       <div class="spin-result" id="spinResult" aria-live="polite"></div>
     </div>
-    <div class="dlg-foot">
+    <div class="dlg-foot spin-foot">
+      <button class="tool-btn" id="spinReset" type="button">Reset</button>
+      <button class="tool-btn" id="spinPairs" type="button" aria-pressed="false">Keep pairs</button>
       <button class="tool-btn" id="spinGo" type="button"></button>
       <button class="done-btn" id="spinDone" type="button"></button>
     </div>
@@ -1150,7 +1231,7 @@ body.viewmode .music-bar{display:none !important}
   })();
   const VIEW_MODE = new URLSearchParams(location.search).get("view") || (new URLSearchParams(location.search).get("s") ? "bagan" : null);
   const VIEW_TITLE = new URLSearchParams(location.search).get("t");
-  if (["skor", "bagan", "klasemen", "pemain"].includes(VIEW_MODE)){
+  if (["skor", "bagan", "klasemen", "pemain", "spin"].includes(VIEW_MODE)){
     document.body.classList.add("viewmode", "vw-" + VIEW_MODE);
     if (VIEW_TITLE){
       // Aplikasi menimpa judul tab saat berjalan; judul dikunci ke nama tombol yang ditekan.
@@ -1672,7 +1753,7 @@ body.viewmode .music-bar{display:none !important}
   }
   function renderPlayerList(){
     const t = tr();
-    const row = i => `<div class="pl-row"><span class="pl-no">${i+1}</span><span class="pl-name">${esc(S.names[i] ?? "")}</span></div>`;
+    const row = i => { const sl = roster.slots.find(x => x.name === S.names[i]); return `<div class="pl-row"><span class="pl-no">${i+1}</span><span class="pl-name">${esc(S.names[i] ?? "")}</span><span class="pl-ic">${sl ? genderSvg(sl.gender) + medalSvg(sl.rank) : ""}</span></div>`; };
     let h;
     if (S.split){
       const cA = S.split.cA;
@@ -2119,12 +2200,12 @@ body.viewmode .music-bar{display:none !important}
   // Ikon perluas kecil di pojok kanan atas tiap bagian (skor, bagan, klasemen, daftar pemain).
   const EXP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V6.5A2.5 2.5 0 0 1 6.5 4H9M15 4h2.5A2.5 2.5 0 0 1 20 6.5V9M20 15v2.5a2.5 2.5 0 0 1-2.5 2.5H15M9 20H6.5A2.5 2.5 0 0 1 4 17.5V15"/></svg>';
   const EXP_ITEMS = [
-    ["skor", "Perluas skor", "#boardSection"],
     ["bagan", "Perluas bagan", ".bracket-wrap"],
     ["klasemen", "Perluas klasemen", "#bracket .am-side"],
     ["pemain", "Perluas daftar pemain", "#playerList"],
     ["skor", "Perluas skor", "#scrim .dialog"],
-    ["skor", "Perluas skor", "#amScrim .dialog"]
+    ["skor", "Perluas skor", "#amScrim .dialog"],
+    ["spin", "Perluas spin", "#spinScrim .dialog"]
   ];
   function ensureExpBtns(){
     EXP_ITEMS.forEach(([view, label, sel]) => {
@@ -2374,8 +2455,9 @@ body.viewmode .music-bar{display:none !important}
     if (!box || !document.body.classList.contains("vw-skor")) return;
     let live = null;
     try { live = JSON.parse(localStorage.getItem("padelLiveDlg") || "null"); } catch (e) { live = null; }
-    const html = live && live.html ? live.html : "";
-    document.body.classList.toggle("live-on", !!html);
+    const real = live && live.html ? live.html : "";
+    const html = real || '<p class="live-wait">SKOR BELUM DI MULAI</p>';
+    document.body.classList.toggle("live-on", !!real);
     if (box.dataset.h !== html){ box.innerHTML = html; box.dataset.h = html; }
     applyLiveTimer();
   }
@@ -3133,7 +3215,34 @@ body.viewmode .music-bar{display:none !important}
     return out;
   }
   function rawSpinLines(){ return spinEl("spinInput").value.split(/\n/).map(x => x.trim()).filter(Boolean); }
-  function spinNames(){ return rawSpinLines().slice(0, SPIN_MAX); }
+  function paintSpinList(){
+    const box = document.getElementById("spinList"); if (!box) return;
+    box.innerHTML = rawSpinLines().map(nm => { const sl = roster.slots.find(x => x.name === nm); return `<div class="spin-row"><span class="spin-nm">${esc(nm)}</span><span class="pl-ic">${sl ? genderSvg(sl.gender) + medalSvg(sl.rank) : ""}</span></div>`; }).join("");
+  }
+  let spinKeepPairs = (() => { try { return localStorage.getItem("padelSpinPairs") === "1"; } catch (e) { return false; } })();
+  // Entri roda. Keep pairs: pasangan roster (slot 2k dan 2k+1) jadi satu entri. Mixicano: laki-laki dulu, lalu perempuan.
+  function spinEntries(){
+    const lines = rawSpinLines().slice(0, SPIN_MAX);
+    const gender = nm => { const sl = roster.slots.find(x => (x.name || "").trim() === nm); return sl ? sl.gender : null; };
+    const isMix = setup.type === "mixicano" || setup.type === "teammex";
+    if (spinKeepPairs && roster.mode === "ganda"){
+      const used = new Set(), out = [];
+      for (let k = 0; k + 1 < roster.slots.length; k += 2){
+        const a = (roster.slots[k].name || "").trim(), b = (roster.slots[k + 1].name || "").trim();
+        if (a && b && a !== b && lines.includes(a) && lines.includes(b) && !used.has(a) && !used.has(b)){
+          out.push({ label: a + " / " + b, names: [a, b] }); used.add(a); used.add(b);
+        }
+      }
+      lines.forEach(nm => { if (!used.has(nm)){ used.add(nm); out.push({ label: nm, names: [nm] }); } });
+      return out;
+    }
+    let list = lines;
+    if (isMix){
+      const men = lines.filter(nm => gender(nm) === "L"), women = lines.filter(nm => gender(nm) === "P");
+      list = men.length ? men : (women.length ? women : lines);
+    }
+    return list.map(nm => ({ label: nm, names: [nm] }));
+  }
   // Nama dari daftar pemain yang sudah ditentukan (bukan nama bawaan) masuk ke kotak Spin.
   function rosterNamesForSpin(){
     return roster.slots.map(s => (s.name || "").trim()).filter(nm => nm && !/^Pemain \d+$/.test(nm));
@@ -3149,9 +3258,23 @@ body.viewmode .music-bar{display:none !important}
     }
     render();
   }
+  let spinN = 0;
+  // Warna irisan yang sedang berada di bawah penunjuk (sama dengan urutan warna di roda).
+  function spinHueAt(ang, n){
+    if (!n) return 40;
+    const step = 360 / n;
+    const rel = (((-ang) % 360) + 360) % 360;
+    const idx = Math.min(n - 1, Math.floor(rel / step));
+    return Math.round((idx * 137.508) % 360);
+  }
+  function paintPointer(ang){
+    const el = document.getElementById("spinPtr");
+    if (el) el.setAttribute("fill", `hsl(${spinHueAt(ang, spinN)} 80% 60%)`);
+  }
   function paintWheel(){
+    paintSpinList();
     const t = tr();
-    const names = spinNames(), n = names.length;
+    const names = spinEntries().map(e => e.label), n = names.length;
     spinEl("spinCount").textContent = `${n} / ${SPIN_MAX}`;
     spinEl("spinResult").textContent = n < 1 ? t.spinMin : "";
     spinEl("spinGo").disabled = n < 1 || spinBusy;
@@ -3168,13 +3291,29 @@ body.viewmode .music-bar{display:none !important}
         const x0 = R * Math.cos(a0), y0 = R * Math.sin(a0), x1 = R * Math.cos(a1), y1 = R * Math.sin(a1);
         const hue = Math.round((i * 137.508) % 360);
         const mid = -90 + (i + 0.5) * step;
-        const label = esc(names[i].length > 16 ? names[i].slice(0, 15) + "…" : names[i]);
         const fs = n > 60 ? 5 : n > 30 ? 7 : n > 15 ? 9 : n > 8 ? 11 : 13;
-        segs += `<path d="M0 0 L${x0.toFixed(2)} ${y0.toFixed(2)} A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="hsl(${hue} 65% 82%)" stroke="#ffffff" stroke-width=".6"/>`;
-        if (n <= 40) segs += `<text transform="rotate(${mid.toFixed(2)})" x="92" y="${(fs * 0.35).toFixed(2)}" text-anchor="end" style="font-size:${fs}px" fill="#03100e">${label}</text>`;
+        const shortOf = t => esc(t.length > 16 ? t.slice(0, 15) + "…" : t);
+        const parts = names[i].split(" / ");
+        segs += `<path d="M0 0 L${x0.toFixed(2)} ${y0.toFixed(2)} A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="hsl(${hue} 65% 82%)" stroke="#ffffff" stroke-width=".6" data-i="${i}"/>`;
+        const lblStyle = `font-size:${fs}px;font-family:var(--body-sport);font-weight:700`;
+        if (n <= 40 && parts.length === 2) segs += `<text transform="rotate(${mid.toFixed(2)})" text-anchor="end" style="${lblStyle}" fill="#03100e"><tspan x="92" y="${(-fs * 0.55).toFixed(2)}">${shortOf(parts[0])}</tspan><tspan x="92" dy="${(fs * 1.1).toFixed(2)}">${shortOf(parts[1])}</tspan></text>`;
+        else if (n <= 40) segs += `<text transform="rotate(${mid.toFixed(2)})" x="92" y="${(fs * 0.35).toFixed(2)}" text-anchor="end" style="${lblStyle}" fill="#03100e">${shortOf(names[i])}</text>`;
       }
     }
-    spinEl("spinWheel").innerHTML = `<g id="spinG" style="transform:rotate(${spinAngle}deg)">${segs}</g><polygon points="-9,-108 9,-108 0,-90" fill="var(--ok)" stroke="#03100e" stroke-width="1.5"/>`;
+    spinEl("spinPairs").setAttribute("aria-pressed", String(spinKeepPairs));
+    spinN = n;
+    const defs = `<defs>
+      <linearGradient id="woodRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b98550"/><stop offset=".5" stop-color="#7a4a22"/><stop offset="1" stop-color="#c79a62"/></linearGradient>
+      <filter id="woodGrain" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.015 0.35" numOctaves="3" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 0.32  0 0 0 0 0.18  0 0 0 0 0.06  0 0 0 -2.2 1.35"/></filter>
+      <clipPath id="wheelClip"><circle r="104"/></clipPath>
+      <radialGradient id="hubG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e8c08a"/><stop offset="1" stop-color="#7a4a22"/></radialGradient>
+      <linearGradient id="pointerG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ffb0"/><stop offset="1" stop-color="#b8e000"/></linearGradient>
+    </defs>`;
+    const wood = `<g clip-path="url(#wheelClip)"><circle r="104" fill="#ffffff"/><rect x="-110" y="-110" width="220" height="220" fill="#ffffff"/></g>`;
+    const grain = `<g clip-path="url(#wheelClip)" style="pointer-events:none"><rect x="-110" y="-110" width="220" height="220" fill="#000" filter="url(#woodGrain)" opacity=".18"/></g>`;
+    const hub = `<circle r="13" fill="url(#hubG)" stroke="#4a2a10" stroke-width="1.5"/><circle r="5" fill="#f3d9a8" opacity=".85"/>`;
+    const pointer = `<g transform="translate(0,-88) rotate(90)"><path id="spinPtr" d="M0 0 C-6 -4 -18 -12 -23 -11 Q-26 -10 -23 -6 Q-21 -3 -22 0 Q-21 3 -23 6 Q-26 10 -23 11 C-18 12 -6 4 0 0 Z" fill="hsl(${spinHueAt(spinAngle, n)} 80% 60%)" stroke="#03100e" stroke-width="3" stroke-linejoin="round"/></g>`;
+    spinEl("spinWheel").innerHTML = `${defs}${wood}<g id="spinG" style="transform:rotate(${spinAngle}deg)">${segs}${grain}</g>${hub}${pointer}`;
   }
   function saveSpin(){ try { localStorage.setItem("padelSpin", spinEl("spinInput").value); } catch (err) {} }
   function openSpin(){
@@ -3183,9 +3322,74 @@ body.viewmode .music-bar{display:none !important}
     spinEl("spinInput").focus();
   }
   function closeSpin(){ spinEl("spinScrim").hidden = true; }
+  // Bunyi putaran spin: tik pendek tiap slot lewat, dibuat langsung di browser (tanpa file audio).
+  let spinAC = null;
+  function spinTick(vol, freq){
+    if (localStorage.getItem("padelMute") === "1") return; /* ikut tombol Suara */
+    try {
+      if (!spinAC) spinAC = new (window.AudioContext || window.webkitAudioContext)();
+      if (spinAC.state === "suspended") spinAC.resume();
+      const t = spinAC.currentTime, o = spinAC.createOscillator(), gn = spinAC.createGain();
+      o.type = "square";
+      o.frequency.setValueAtTime(freq || 1400, t);
+      if (!freq) o.frequency.exponentialRampToValueAtTime(600, t + 0.03);
+      gn.gain.setValueAtTime(0.0001, t);
+      gn.gain.exponentialRampToValueAtTime(vol, t + 0.003);
+      gn.gain.exponentialRampToValueAtTime(0.0001, t + (freq ? 0.25 : 0.05));
+      o.connect(gn); gn.connect(spinAC.destination);
+      o.start(t); o.stop(t + (freq ? 0.28 : 0.06));
+    } catch (e) {}
+  }
+  let spinPopT = 0, spinOrig = null, spinHalf = null;
+  // Bunyi "VS" ala game fighting: hentakan bas, desis noise, dan sapuan nada tinggi (dibuat di browser).
+  function spinVsSound(){
+    if (localStorage.getItem("padelMute") === "1") return;
+    try {
+      if (!spinAC) spinAC = new (window.AudioContext || window.webkitAudioContext)();
+      if (spinAC.state === "suspended") spinAC.resume();
+      const t = spinAC.currentTime;
+      const bass = spinAC.createOscillator(), bg = spinAC.createGain();
+      bass.type = "sine"; bass.frequency.setValueAtTime(140, t); bass.frequency.exponentialRampToValueAtTime(38, t + 0.6);
+      bg.gain.setValueAtTime(0.0001, t); bg.gain.exponentialRampToValueAtTime(0.9, t + 0.01); bg.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
+      bass.connect(bg); bg.connect(spinAC.destination); bass.start(t); bass.stop(t + 0.75);
+      const len = Math.floor(spinAC.sampleRate * 0.35), buf = spinAC.createBuffer(1, len, spinAC.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      const ns = spinAC.createBufferSource(), bp = spinAC.createBiquadFilter(), ng = spinAC.createGain();
+      ns.buffer = buf; bp.type = "bandpass"; bp.frequency.setValueAtTime(2400, t); bp.frequency.exponentialRampToValueAtTime(900, t + 0.35);
+      ng.gain.setValueAtTime(0.5, t); ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+      ns.connect(bp); bp.connect(ng); ng.connect(spinAC.destination); ns.start(t);
+      const hi = spinAC.createOscillator(), hg = spinAC.createGain();
+      hi.type = "sawtooth"; hi.frequency.setValueAtTime(520, t + 0.05); hi.frequency.exponentialRampToValueAtTime(1760, t + 0.4);
+      hg.gain.setValueAtTime(0.0001, t + 0.05); hg.gain.exponentialRampToValueAtTime(0.18, t + 0.1); hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+      hi.connect(hg); hg.connect(spinAC.destination); hi.start(t + 0.05); hi.stop(t + 0.55);
+    } catch (e) {}
+  }
+  function showSpinPop(name, hue, ms){
+    const el = spinEl("spinPop"); if (!el) return;
+    clearTimeout(spinPopT);
+    el.textContent = name;
+    el.style.setProperty("--wh", hue);
+    el.hidden = false;
+    el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
+    spinPopT = setTimeout(() => { el.hidden = true; }, ms || 3000);
+  }
+  spinEl("spinPairs").addEventListener("click", () => {
+    if (spinBusy) return;
+    spinKeepPairs = !spinKeepPairs;
+    try { localStorage.setItem("padelSpinPairs", spinKeepPairs ? "1" : "0"); } catch (e) {}
+    paintWheel();
+  });
+  spinEl("spinReset").addEventListener("click", () => {
+    if (spinBusy) return;
+    if (spinOrig) spinEl("spinInput").value = spinOrig.join("\n");
+    spinOrig = null; spinHalf = null; saveSpin(); paintWheel();
+    spinEl("spinResult").textContent = "";
+    spinEl("spinPop").hidden = true;
+  });
   function spinGo(){
-    const names = spinNames(), n = names.length;
+    const entries = spinEntries(), n = entries.length;
     if (n < 1 || spinBusy) return;
+    if (!spinOrig) spinOrig = rawSpinLines(); /* daftar awal untuk tombol Reset */
     spinBusy = true;
     const w = Math.floor(Math.random() * n);
     const center = -90 + (w + 0.5) * (360 / n);
@@ -3196,43 +3400,100 @@ body.viewmode .music-bar{display:none !important}
     const turns = reduce ? 0 : 2160;
     spinAngle = spinAngle + turns + d;
     const g = spinEl("spinWheel").querySelector("#spinG");
-    if (g){
-      g.style.transition = reduce ? "none" : "transform 4s cubic-bezier(.17,.67,.2,1)";
-      g.style.transform = `rotate(${spinAngle}deg)`;
+    const startA = spinAngle - turns - d, total = turns + d;
+    const dur = reduce ? 0 : 10000;
+    const seg = 360 / n;
+    let lastIdx = Math.floor(startA / seg);
+    if (g && reduce) g.style.transform = `rotate(${spinAngle}deg)`;
+    spinEl("spinWheel").classList.toggle("spin-glow", !reduce);
+    if (g && !reduce){
+      g.style.transition = "none";
+      let t0 = null;
+      // Cepat di awal, makin pelan di akhir: easing keluar (ease-out quart) pada putaran.
+      const step = ts => {
+        if (t0 === null) t0 = ts;
+        const x = Math.min(1, (ts - t0) / dur);
+        const ang = startA + total * (1 - Math.pow(1 - x, 4));
+        g.style.transform = `rotate(${ang}deg)`;
+        paintPointer(ang);
+        const idx = Math.floor(ang / seg);
+        if (idx !== lastIdx){ lastIdx = idx; spinTick(0.12); }
+        if (x < 1) requestAnimationFrame(step); else spinTick(0.3, 1320);
+      };
+      requestAnimationFrame(step);
     }
     spinEl("spinGo").disabled = true;
     setTimeout(() => {
       spinBusy = false;
-      const pick = names[w];
-      // Nama terpilih keluar dari roda. Kalau masih ada slot kosong, nama juga mengisinya.
+      spinEl("spinWheel").classList.remove("spin-glow");
+      paintPointer(spinAngle);
+      const ent = entries[w], pick = ent.label;
+      // Nama terpilih keluar dari roda. Pasangan (keep pairs) keluar dua-duanya.
       const lines = rawSpinLines();
-      const k = lines.indexOf(pick);
-      if (k >= 0) lines.splice(k, 1);
+      ent.names.forEach(nm => { const k = lines.indexOf(nm); if (k >= 0) lines.splice(k, 1); });
       spinEl("spinInput").value = lines.join("\n");
       saveSpin();
       // Nama terpilih masuk ke posisi bagan berikutnya (dari atas ke bawah).
-      const target = spinPicked;
-      if (target < roster.slots.length){
-        let j = roster.slots.findIndex(sl => (sl.name || "").trim() === pick);
-        if (j >= 0){
-          [roster.slots[target], roster.slots[j]] = [roster.slots[j], roster.slots[target]];
-        } else {
-          roster.slots[target].name = pick;
+      let popText = pick, twoStep = null;
+      ent.names.forEach(nm => {
+        const target = spinPicked;
+        if (target < roster.slots.length){
+          let j = roster.slots.findIndex(sl => (sl.name || "").trim() === nm);
+          if (j >= 0){
+            [roster.slots[target], roster.slots[j]] = [roster.slots[j], roster.slots[target]];
+          } else {
+            roster.slots[target].name = nm;
+          }
+          spinPicked++;
         }
-        spinPicked++;
-        syncBracketNames();
-        renderRoster();
-      }
+      });
+      syncBracketNames();
+      renderRoster();
       paintWheel();
       spinEl("spinResult").textContent = `${tr().spinWinner}: ${pick}`;
-    }, reduce ? 0 : 4050);
+      // Pick ganjil (1, 3, 5, ...) tampil sebagai nama; pick genap (2, 4, 6, ...) tampil sebagai "pemain vs pemain" dengan pick sebelumnya.
+      if (ent.names.length === 1){
+        const nm = ent.names[0];
+        if (spinPicked % 2 === 1){ spinHalf = nm; popText = nm; }
+        else if (spinHalf){ twoStep = { first: nm, vs: `${spinHalf} vs ${nm}` }; spinHalf = null; }
+      }
+      const pickHue = Math.round((w * 137.508) % 360);
+      if (twoStep){
+        // Pop-up pertama: nama pick ini. Lalu pop-up kedua: pemain vs pemain, disertai bunyi VS.
+        showSpinPop(twoStep.first, pickHue, 1500);
+        setTimeout(() => { showSpinPop(twoStep.vs, pickHue, 3000); spinVsSound(); }, 1600);
+      } else {
+        showSpinPop(popText, pickHue, 3000);
+      }
+      document.querySelectorAll('#spinWheel [data-i="' + w + '"]').forEach(el => { el.style.setProperty("--wh", Math.round((w * 137.508) % 360)); el.classList.remove("spin-win"); void el.getBBox; el.classList.add("spin-win"); setTimeout(() => el.classList.remove("spin-win"), 1300); });
+    }, reduce ? 0 : 10060);
   }
   spinEl("spinOpen").addEventListener("click", openSpin);
+  // Bunyi klik di seluruh situs: tik pendek dengan volume 40%. Ikut tombol Suara.
+  let uiAC = null;
+  function uiClick(){
+    if (localStorage.getItem("padelMute") === "1") return;
+    try {
+      if (!uiAC) uiAC = new (window.AudioContext || window.webkitAudioContext)();
+      if (uiAC.state === "suspended") uiAC.resume();
+      const t = uiAC.currentTime, o = uiAC.createOscillator(), g = uiAC.createGain();
+      o.type = "triangle";
+      o.frequency.setValueAtTime(1500, t); o.frequency.exponentialRampToValueAtTime(700, t + 0.03);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.4, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.04);
+      o.connect(g); g.connect(uiAC.destination); o.start(t); o.stop(t + 0.05);
+    } catch (e) {}
+  }
+  document.addEventListener("pointerdown", e => {
+    if (e.target.closest("button, a, select, input, label, [role=button], .match, .exp-btn")) uiClick();
+  }, true);
+
+  if (VIEW_MODE === "spin") openSpin();
   spinEl("spinDone").addEventListener("click", closeSpin);
   spinEl("spinGo").addEventListener("click", spinGo);
   spinEl("spinScrim").addEventListener("click", e => { if (e.target.id === "spinScrim") closeSpin(); });
-  spinEl("spinInput").addEventListener("input", () => { saveSpin(); paintWheel(); });
+  spinEl("spinInput").addEventListener("input", () => { saveSpin(); paintWheel(); paintSpinList(); });
   try { spinEl("spinInput").value = localStorage.getItem("padelSpin") || ""; } catch (err) {}
+  paintSpinList();
   paintWheel();
 
   // ----- Login (Supabase) -----
@@ -3360,6 +3621,15 @@ body.viewmode .music-bar{display:none !important}
     fit();
     new ResizeObserver(fit).observe(el);
   });
+  // Loading 2 detik saat berpindah ke aturan dan ke bagan (tidak dipakai untuk tombol Kembali).
+  let pageLoadBusy = false;
+  function showPageLoad(next){
+    if (pageLoadBusy) return;
+    pageLoadBusy = true;
+    const el = document.getElementById("pageLoad");
+    el.hidden = false;
+    setTimeout(() => { el.hidden = true; pageLoadBusy = false; next(); }, 2000);
+  }
   function gateShow(id){
     document.getElementById("gateWelcome").hidden = id !== "gateWelcome";
     document.getElementById("gateRules").hidden = id !== "gateRules";
@@ -3579,6 +3849,11 @@ body.viewmode .music-bar{display:none !important}
       document.getElementById("rulesErr").textContent = t.fmtErr;
       return;
     }
+    showPageLoad(finishStart);
+  }
+  function finishStart(){
+    const t = tr();
+    const mins = setup.minutes;
     setup.courts = Number(document.getElementById("courtCount").value) || 20;
     if (setup.mode === "waktu"){ setup.minutes = mins; startTick(); }
     else if (timerOn()) startTick();
@@ -3704,7 +3979,7 @@ body.viewmode .music-bar{display:none !important}
     if (sp) stopMatchTimer(sp.dataset.stop);
   });
 
-  document.getElementById("gateStart").addEventListener("click", () => { gateShow("gateRules"); slideIn(document.getElementById("gateRules"), "slide-in-l"); });
+  document.getElementById("gateStart").addEventListener("click", () => showPageLoad(() => { gateShow("gateRules"); slideIn(document.getElementById("gateRules"), "slide-in-l"); }));
   document.getElementById("gateLogin").addEventListener("click", () => authSubmit("masuk", "gate"));
   document.getElementById("gateSignup").addEventListener("click", () => authSubmit("daftar", "gate"));
   document.getElementById("gatePass").addEventListener("keydown", e => { if (e.key === "Enter") authSubmit("masuk", "gate"); });
@@ -4080,6 +4355,37 @@ body.viewmode .music-bar{display:none !important}
   render();
   playIntro();
 })();
+
+
+
+/* Garis penyambung: pusatkan di tengah kotak bagan (bukan tengah sel, karena ada jadwal/badge di atasnya). */
+(function(){
+  let raf = 0;
+  function alignMid(){
+    document.querySelectorAll(".match-cell").forEach(c => {
+      const m = c.querySelector(":scope > .match-wrap > .match") || c.querySelector(".match");
+      if (!m) { c.style.removeProperty("--mid-y"); return; }
+      const cr = c.getBoundingClientRect(), mr = m.getBoundingClientRect();
+      const k = c.offsetHeight ? cr.height / c.offsetHeight : 1; /* skala zoom */
+      const dy = ((mr.top + mr.height / 2) - (cr.top + cr.height / 2)) / k;
+      c.style.setProperty("--mid-y", dy + "px");
+    });
+  }
+  const queue = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(alignMid); };
+  new MutationObserver(queue).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class"] });
+  if (window.ResizeObserver) new ResizeObserver(queue).observe(document.body);
+  window.addEventListener("resize", queue);
+  window.addEventListener("load", queue);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+  setInterval(queue, 500); /* tangkap perubahan tinggi kotak (jadwal, badge, font) yang tidak memicu mutasi */
+  queue();
+})();
 </script>
+<div class="page-load" id="pageLoad" hidden role="status" aria-live="polite">
+  <div class="pl-box">
+    <div class="pl-anim"><div class="pl-fig" style="--fig:url(data:image/png;base64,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)"></div><i class="pl-ball" aria-hidden="true"></i></div>
+    <span class="pl-text">Loading</span>
+  </div>
+</div>
 </body>
 </html>
