@@ -3765,8 +3765,12 @@ html[data-theme="dark"] body #boardSection #bracket .match-cell .q-tag, html[dat
   function tickClock(){
     const now = new Date(), loc = lang === "en" ? "en-GB" : "id-ID";
     try {
-      document.getElementById("clockTime").textContent = now.toLocaleTimeString(loc, { hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false, timeZoneName:"short" });
-      document.getElementById("clockDate").textContent = now.toLocaleDateString(loc, { weekday:"long", day:"numeric", month:"long", year:"numeric" });
+      // Tulis hanya jika nilainya berubah, supaya tidak memicu pengamat perubahan terus-menerus (jam berkedip).
+      const tEl = document.getElementById("clockTime"), dEl = document.getElementById("clockDate");
+      const tTxt = now.toLocaleTimeString(loc, { hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false, timeZoneName:"short" });
+      const dTxt = now.toLocaleDateString(loc, { weekday:"long", day:"numeric", month:"long", year:"numeric" });
+      if (tEl && tEl.textContent !== tTxt) tEl.textContent = tTxt;
+      if (dEl && dEl.textContent !== dTxt) dEl.textContent = dTxt;
     } catch (err) {}
   }
   function saveMI(){ try { localStorage.setItem(storeKey() + ":mi", JSON.stringify(matchInfo)); } catch (err) {} }
@@ -4202,7 +4206,7 @@ html[data-theme="dark"] body #boardSection #bracket .match-cell .q-tag, html[dat
       spinEl("spinInput").value = lines.join("\n");
       saveSpin();
       // Nama terpilih masuk ke posisi bagan berikutnya (dari atas ke bawah).
-      let popText = pick, twoStep = null;
+      let popText = pick, twoStep = null, teamOnly = false;
       ent.names.forEach(nm => {
         const target = spinPicked;
         if (target < roster.slots.length){
@@ -4231,6 +4235,14 @@ html[data-theme="dark"] body #boardSection #bracket .match-cell .q-tag, html[dat
           if (spinPicked % 4 === 2){ spinTeamPend = team; popText = teamPop; }
           else { twoStep = { first: teamPop, vs: `${spinTeamPend || "?"} ${enT ? "vs" : "vs"} ${team}` }; spinTeamPend = null; }
         }
+      } else if (ent.names.length === 2 && roster.mode === "ganda"){
+        // Keep pairs (ganda): satu pick = satu tim. Pick ganjil (1, 3, 5 ...) hanya tampil sebagai TIM.
+        // Pick genap (2, 4, 6 ...) tampil TIM, lalu pop "TIM sebelumnya vs TIM ini" dengan bunyi VS.
+        const enT = lang === "en";
+        const team = `${ent.names[0]} ${enT ? "and" : "dan"} ${ent.names[1]}`, teamPop = `${enT ? "TEAM" : "TIM"} ${team}`;
+        const n = Math.round(spinPicked / 2);
+        if (n % 2 === 1){ spinTeamPend = team; popText = teamPop; teamOnly = true; }
+        else { twoStep = { first: teamPop, vs: `${spinTeamPend || "?"} vs ${team}` }; spinTeamPend = null; }
       } else if (ent.names.length === 1){
         const nm = ent.names[0];
         if (spinPicked % 2 === 1){ spinHalf = nm; popText = nm; }
@@ -4244,9 +4256,12 @@ html[data-theme="dark"] body #boardSection #bracket .match-cell .q-tag, html[dat
         setTimeout(() => { spinSeqPending = false; showSpinPop(twoStep.vs, pickHue, 3000); spinVsSound(); spinSpeak(twoStep.vs); }, 1600);
       } else {
         showSpinPop(popText, pickHue, 3000);
-        if (ent.names.length === 2){
-          // Mode ganda: pick pasangan (tim) juga berbunyi VS dan dibacakan.
+        if (ent.names.length === 2 && !teamOnly){
+          // Mode ganda tanpa Keep pairs: pick pasangan (tim) juga berbunyi VS dan dibacakan.
           spinVsSound(); spinSpeak(`${ent.names[0]} vs ${ent.names[1]}`);
+        } else if (teamOnly){
+          // Keep pairs, pick ganjil: hanya nama tim yang dibacakan, tanpa VS.
+          spinTick(0.6, 660); spinSpeak(popText);
         } else {
           // Pemain terpilih (ganjil): bunyi pendek dan nama dibacakan.
           spinTick(0.6, 660); spinSpeak(popText);
@@ -5179,7 +5194,6 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     set("schedLabel", t.schedLabel);
     document.getElementById("schedInput").placeholder = t.schedPh;
     document.getElementById("locInput").placeholder = t.locPh;
-    if (typeof tickClock === "function") tickClock();
     set("accentReset", t.colorReset);
     set("cAccent", t.cAccent); set("cBg", t.cBg); set("cArt", t.cArt); set("cMiT", t.cMiT); set("cMiC", t.cMiC); set("alphaLabel", t.alphaLabel); set("aBox", t.aBox);
     set("countLabel", t.countLabel);
