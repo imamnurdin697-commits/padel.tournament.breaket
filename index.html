@@ -5854,10 +5854,11 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
   }
   function row(m){
     const mine = m.device_id === deviceId;
-    return '<div class="chat-msg' + (mine ? ' mine' : '') + '"><span class="who">PERANGKAT ' + esc(m.letter) + (mine ? " (ini)" : "") + '</span>' + esc(m.body) + '</div>';
+    return '<div class="chat-msg' + (mine ? ' mine' : '') + '"' + (m.id != null ? ' data-mid="' + m.id + '"' : '') + '><span class="who">PERANGKAT ' + esc(m.letter) + (mine ? " (ini)" : "") + '</span>' + esc(m.body) + '</div>';
   }
   function append(m){
     const list = $("chatList");
+    if (m.id != null && list.querySelector('[data-mid="' + m.id + '"]')) return;
     const empty = list.querySelector(".chat-empty"); if (empty) empty.remove();
     list.insertAdjacentHTML("beforeend", row(m));
     list.scrollTop = list.scrollHeight;
@@ -5902,14 +5903,14 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     try {
       await ensureChannel(uid);
       $("chatMe").textContent = "Perangkat " + myLetter;
-      if (loadedFor !== uid) {
-        const { data: msgs, error } = await client.from("chat_messages").select("device_id,letter,body,created_at").eq("user_id", uid).order("created_at", { ascending: true }).limit(200);
-        if (error) throw error;
-        $("chatList").innerHTML = "";
-        (msgs || []).forEach(append);
-        if (!(msgs || []).length) $("chatList").innerHTML = '<div class="chat-empty">Belum ada pesan. Pesan dari perangkat lain dengan akun ini akan muncul di sini.</div>';
-        loadedFor = uid;
-      }
+      // Selalu muat ulang dari database saat dibuka, supaya pesan yang masuk saat chat tertutup ikut tampil.
+      const { data: msgs, error } = await client.from("chat_messages").select("id,device_id,letter,body,created_at").eq("user_id", uid).order("created_at", { ascending: true }).limit(200);
+      if (error) throw error;
+      $("chatList").innerHTML = "";
+      (msgs || []).forEach(append);
+      if (!(msgs || []).length) $("chatList").innerHTML = '<div class="chat-empty">Belum ada pesan. Pesan dari perangkat lain dengan akun ini akan muncul di sini.</div>';
+      $("chatList").scrollTop = $("chatList").scrollHeight;
+      loadedFor = uid;
     } catch (e) {
       showErr("Chat belum bisa dipakai: " + (e && e.message ? e.message : "cek tabel chat di Supabase."));
     }
