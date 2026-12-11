@@ -1423,6 +1423,7 @@ html body :not([data-theme="dark"]) > #clockTime, html body #clockTime, html bod
 #chatToast{position:fixed;left:50%;top:16px;transform:translate(-50%,-140%);z-index:70;max-width:min(360px,92vw);padding:10px 16px;border-radius:16px;background:color-mix(in srgb,var(--court) 92%,transparent);color:#FFFFFF;font:600 14px/1.35 var(--font);box-shadow:0 14px 34px rgba(0,0,0,.35);transition:transform .35s var(--ease);cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 #chatToast.show{transform:translate(-50%,0)}
 #chatToast b{font:800 12px/1 var(--display);letter-spacing:.06em;display:block;margin-bottom:4px;opacity:.85}
+.drawer-sec[hidden]{display:none !important}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -1719,6 +1720,7 @@ html body :not([data-theme="dark"]) > #clockTime, html body #clockTime, html bod
   <div class="drawer-sec" data-ic="5">
     <h3 id="actSec"></h3>
     <button class="opt wide primary" id="pdfBtn" type="button"></button>
+    <button class="opt wide" id="clearScoreBtn" type="button"></button>
       <button class="opt wide" id="menuLogin" type="button"></button>
   </div>
   <nav class="drawer-dock" id="drawerDock" aria-label="Kategori menu">
@@ -3658,6 +3660,27 @@ html body :not([data-theme="dark"]) > #clockTime, html body #clockTime, html bod
   document.getElementById("oddBye").addEventListener("click", () => setOddMode("bye"));
   document.getElementById("oddPlay").addEventListener("click", () => setOddMode("play"));
 
+  // Reset skor keseluruhan: skor di semua halaman dan semua tahap dihapus, nama pemain tetap.
+  document.getElementById("clearScoreBtn").addEventListener("click", () => {
+    const en = typeof lang !== "undefined" && lang === "en";
+    const msg = en ? "Reset ALL scores on all pages and stages? Player names stay." : "Reset SEMUA skor di semua halaman dan tahap? Nama pemain tetap.";
+    if (!window.confirm(msg)) return;
+    try {
+      const keys = [];
+      for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf("padelState") === 0) keys.push(k); }
+      keys.forEach(k => {
+        let snap; try { snap = JSON.parse(localStorage.getItem(k)); } catch (e) { return; }
+        if (!snap || typeof snap !== "object") return;
+        if (Array.isArray(snap.rounds)) snap.rounds = snap.rounds.map(r => r.map(() => []));
+        if (Array.isArray(snap.pre)) snap.pre = snap.pre.map(() => []);
+        if (snap.third) snap.third = [];
+        localStorage.setItem(k, JSON.stringify(snap));
+      });
+      localStorage.setItem("padelAmericano", "{}");
+    } catch (e) {}
+    hist = { past: [], future: [] }; lastSnap = null;
+    location.reload();
+  });
   const pdfBtn = document.getElementById("pdfBtn");
   let downloads = null;
   (async () => {
@@ -5308,6 +5331,7 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     localizeAll();
     set("menuTitle", t.menu);
     set("buildSec", t.buildSec);
+    { const cb = document.getElementById("clearScoreBtn"); if (cb) cb.textContent = t === T.en ? "Reset all scores" : "Reset semua skor"; }
     { const ml = document.getElementById("menuLogin"); if (ml) ml.textContent = t === T.en ? "Sign in" : "Masuk"; }
     { const dl = t === T.en ? ["Pages","Screen","Features","Bracket","View","Actions"] : ["Halaman","Layar","Fitur","Bagan","Tampilan","Aksi"]; dl.forEach((x, i) => { const el = document.getElementById("dk" + i); if (el) el.textContent = x; }); }
     set("pagesSec", t.pagesSec);
@@ -5681,25 +5705,22 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
 </script>
 
 <script>
-/* Dok kategori menu: klik untuk pindah ke kategori, dan dok mengikuti posisi gulir. */
+/* Dok kategori menu: klik satu kategori untuk menampilkan hanya bagian itu. Klik lagi untuk menampilkan semua. */
 (function(){
   const drawer = document.getElementById("drawer");
   const dock = document.getElementById("drawerDock");
   if (!drawer || !dock) return;
   const secs = [...drawer.querySelectorAll(".drawer-sec[data-ic]")];
   const btns = [...dock.querySelectorAll(".dk")];
-  function setActive(i){ btns.forEach((b, k) => b.setAttribute("aria-pressed", k === i ? "true" : "false")); }
-  btns.forEach((b, i) => b.addEventListener("click", () => {
-    const sec = secs[i]; if (!sec) return;
-    drawer.scrollTo({ top: sec.offsetTop - 12, behavior: "smooth" });
-    setActive(i);
-  }));
-  drawer.addEventListener("scroll", () => {
-    const top = drawer.getBoundingClientRect().top;
-    let cur = 0;
-    secs.forEach((sec, i) => { if (sec.getBoundingClientRect().top - top <= 140) cur = i; });
-    setActive(cur);
-  }, { passive: true });
+  let current = -1;
+  function apply(i){
+    current = i;
+    secs.forEach((sec, k) => { sec.hidden = (i !== -1 && k !== i); });
+    btns.forEach((b, k) => b.setAttribute("aria-pressed", k === i ? "true" : "false"));
+    drawer.scrollTop = 0;
+  }
+  btns.forEach((b, i) => b.addEventListener("click", () => apply(current === i ? -1 : i)));
+  apply(-1);
 })();
 </script>
 
