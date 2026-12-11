@@ -5834,6 +5834,8 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
 (function(){
   const $ = id => document.getElementById(id);
   const sb = () => window.padelSb || null;
+  const seen = new Set();
+  let lastId = 0;
   let deviceId = null, myLetter = null, myUid = null, channel = null, channelUid = null, loadedFor = null, unread = 0, toastTimer = 0;
   try { deviceId = localStorage.getItem("padelDeviceId"); if (!deviceId) { deviceId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)); localStorage.setItem("padelDeviceId", deviceId); } } catch (e) { deviceId = "dev-" + Math.random().toString(36).slice(2); }
   const letterFor = n => { let s = "", k = n; do { s = String.fromCharCode(65 + (k % 26)) + s; k = Math.floor(k / 26) - 1; } while (k >= 0); return s; };
@@ -5858,7 +5860,7 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
   }
   function append(m){
     const list = $("chatList");
-    if (m.id != null && list.querySelector('[data-mid="' + m.id + '"]')) return;
+    if (m.id != null) { if (seen.has(m.id)) return; seen.add(m.id); }
     const empty = list.querySelector(".chat-empty"); if (empty) empty.remove();
     list.insertAdjacentHTML("beforeend", row(m));
     list.scrollTop = list.scrollHeight;
@@ -5876,7 +5878,8 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     toastTimer = setTimeout(() => { t.classList.remove("show"); setTimeout(() => { t.hidden = true; }, 350); }, 4000);
   }
   function onIncoming(m){
-    if (m.device_id === deviceId) { if (chatOpen()) append(m); return; }
+    if (m.id != null) { if (seen.has(m.id)) return; if (m.id > lastId) lastId = m.id; }
+    if (m.device_id === deviceId) { if (chatOpen()) append(m); else if (m.id != null) seen.add(m.id); return; }
     if (chatOpen()) { append(m); return; }
     unread++; paintBadge(); toast(m);
     try { if ("Notification" in window && Notification.permission === "granted" && document.hidden) new Notification("Chat: Perangkat " + m.letter, { body: m.body }); } catch (e) {}
@@ -5888,6 +5891,8 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     try {
       if (myUid !== uid || !myLetter) { myLetter = await ensureDevice(client, uid); myUid = uid; }
       channel = client.channel("chat-" + uid).on("postgres_changes", { event: "INSERT", schema: "public", table: "chat_messages", filter: "user_id=eq." + uid }, payload => onIncoming(payload.new)).subscribe();
+      const { data: top } = await client.from("chat_messages").select("id").eq("user_id", uid).order("id", { ascending: false }).limit(1).maybeSingle();
+      lastId = top ? top.id : 0;
       channelUid = uid;
     } catch (e) { showErr("Chat belum bisa dipakai: " + (e && e.message ? e.message : "cek tabel chat di Supabase.")); }
   }
@@ -5907,7 +5912,8 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
       const { data: msgs, error } = await client.from("chat_messages").select("id,device_id,letter,body,created_at").eq("user_id", uid).order("created_at", { ascending: true }).limit(200);
       if (error) throw error;
       $("chatList").innerHTML = "";
-      (msgs || []).forEach(append);
+      seen.clear();
+      (msgs || []).forEach(m => { if (m.id > lastId) lastId = m.id; append(m); });
       if (!(msgs || []).length) $("chatList").innerHTML = '<div class="chat-empty">Belum ada pesan. Pesan dari perangkat lain dengan akun ini akan muncul di sini.</div>';
       $("chatList").scrollTop = $("chatList").scrollHeight;
       loadedFor = uid;
@@ -5916,6 +5922,14 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     }
     setTimeout(() => $("chatInput").focus(), 50);
   }
+  // Cadangan jika realtime tidak mengirim: cek pesan baru ke database setiap 4 detik.
+  async function poll(){
+    const client = sb(); const uid = channelUid; if (!client || !uid) return;
+    const { data, error } = await client.from("chat_messages").select("id,device_id,letter,body").eq("user_id", uid).gt("id", lastId).order("id", { ascending: true }).limit(50);
+    if (error || !data) return;
+    data.forEach(m => onIncoming(m));
+  }
+  setInterval(poll, 4000);
   $("fdChat").addEventListener("click", open);
   $("chatToast").addEventListener("click", open);
   $("chatClose").addEventListener("click", () => { $("chatScrim").hidden = true; });
@@ -5930,7 +5944,7 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     const { data: sent, error } = await client.from("chat_messages").insert({ device_id: deviceId, letter: myLetter, body: text }).select("id,device_id,letter,body,created_at").single();
     $("chatSend").disabled = false;
     if (error) { showErr("Pesan gagal dikirim: " + error.message); return; }
-    if (sent) { const empty = $("chatList").querySelector(".chat-empty"); if (empty) empty.remove(); append(sent); }
+    if (sent) { const empty = $("chatList").querySelector(".chat-empty"); if (empty) empty.remove(); if (sent.id > lastId) lastId = sent.id; append(sent); }
     $("chatInput").value = "";
     showErr("");
   });
