@@ -5876,7 +5876,7 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     toastTimer = setTimeout(() => { t.classList.remove("show"); setTimeout(() => { t.hidden = true; }, 350); }, 4000);
   }
   function onIncoming(m){
-    if (m.device_id === deviceId) return;
+    if (m.device_id === deviceId) { if (chatOpen()) append(m); return; }
     if (chatOpen()) { append(m); return; }
     unread++; paintBadge(); toast(m);
     try { if ("Notification" in window && Notification.permission === "granted" && document.hidden) new Notification("Chat: Perangkat " + m.letter, { body: m.body }); } catch (e) {}
@@ -5927,9 +5927,10 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     if (!text || !myLetter) return;
     const client = sb(); if (!client) return;
     $("chatSend").disabled = true;
-    const { error } = await client.from("chat_messages").insert({ device_id: deviceId, letter: myLetter, body: text });
+    const { data: sent, error } = await client.from("chat_messages").insert({ device_id: deviceId, letter: myLetter, body: text }).select("id,device_id,letter,body,created_at").single();
     $("chatSend").disabled = false;
     if (error) { showErr("Pesan gagal dikirim: " + error.message); return; }
+    if (sent) { const empty = $("chatList").querySelector(".chat-empty"); if (empty) empty.remove(); append(sent); }
     $("chatInput").value = "";
     showErr("");
   });
