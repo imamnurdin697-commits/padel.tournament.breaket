@@ -1397,6 +1397,24 @@ html body :not([data-theme="dark"]) > #clockTime, html body #clockTime, html bod
 #floatDock{transition:opacity .25s var(--ease),transform .3s var(--ease)}
 #floatDock.fd-off{opacity:0;transform:scale(.25)}
 #authBtn{display:none !important}
+
+/* Chat antar perangkat (akun sama). */
+#chatScrim{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(4,18,16,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#chatScrim[hidden]{display:none}
+.chat-box{width:min(460px,100%);height:min(620px,86vh);display:flex;flex-direction:column;border-radius:24px;background:color-mix(in srgb,var(--drawer) 80%,transparent);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border:1px solid rgba(255,255,255,.25);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden}
+.chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--rule)}
+.chat-head h2{margin:0;font:800 20px/1.1 var(--display);letter-spacing:.02em}
+.chat-me{font:700 12px/1.2 var(--display);padding:5px 10px;border-radius:999px;background:var(--court);color:#FFFFFF}
+.chat-list{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.chat-msg{max-width:78%;padding:8px 12px;border-radius:16px;background:rgba(127,127,127,.16);font:500 15px/1.4 var(--font);word-break:break-word}
+.chat-msg .who{display:block;font:800 11px/1 var(--display);letter-spacing:.06em;margin-bottom:4px;opacity:.75}
+.chat-msg.mine{align-self:flex-end;background:var(--court);color:#FFFFFF}
+.chat-empty{margin:auto;text-align:center;font:500 14px/1.5 var(--font);opacity:.75;padding:20px}
+.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--rule)}
+.chat-form input{flex:1;min-width:0;border-radius:999px;border:1px solid var(--rule);background:var(--drawer);color:var(--ink);padding:10px 14px;font:500 15px var(--font)}
+.chat-form button{border:0;border-radius:999px;padding:10px 18px;background:var(--court);color:#FFFFFF;font:800 15px var(--display);cursor:pointer}
+.chat-err{margin:0 14px 10px;font:600 13px/1.4 var(--font);color:#C62828}
+#floatDock .fd-btn svg{width:22px;height:22px}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -1617,8 +1635,17 @@ html body :not([data-theme="dark"]) > #clockTime, html body #clockTime, html bod
   <button class="fd-btn" id="fdTournament" type="button" title="Halaman turnamen" aria-label="Halaman turnamen"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg></button>
   <button class="fd-btn" id="fdBracket" type="button" title="Halaman bagan" aria-label="Halaman bagan"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="9.5" width="6" height="5" rx="1"/><path d="M8 5.5h3v13H8M11 12h5"/></svg></button>
   <button class="fd-btn" id="fdMenu" type="button" title="Menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <button class="fd-btn" id="fdChat" type="button" title="Chat" aria-label="Chat"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button>
   <button class="fd-btn" id="fdLogin" type="button" title="Masuk" aria-label="Masuk"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
 </nav>
+<div id="chatScrim" hidden>
+  <div class="chat-box" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
+    <div class="chat-head"><h2 id="chatTitle">Chat</h2><span class="chat-me" id="chatMe"></span><button class="opt" id="chatClose" type="button" aria-label="Tutup">×</button></div>
+    <div class="chat-list" id="chatList"></div>
+    <p class="chat-err" id="chatErr" hidden></p>
+    <form class="chat-form" id="chatForm"><input id="chatInput" type="text" maxlength="1000" autocomplete="off" placeholder="Tulis pesan"><button type="submit" id="chatSend">Kirim</button></form>
+  </div>
+</div>
 <div class="drawer-scrim" id="drawerScrim"></div>
 <aside class="drawer" id="drawer" aria-label="Menu">
   <div class="drawer-head">
@@ -4386,6 +4413,7 @@ html body :not([data-theme="dark"]) > #clockTime, html body #clockTime, html bod
   const SB_URL = "https://cxufwuicombzcedkcpvp.supabase.co";
   const SB_KEY = "sb_publishable_4Kc4b6i6PHWDrtCL0RsaaA_J8zfteiX";
   const sbc = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SB_URL, SB_KEY) : null;
+  window.padelSb = sbc;
   let authUser = null;
   function setAuthUser(u){
     authUser = u || null; updateAuthBtn();
@@ -5789,6 +5817,86 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
   tog.setAttribute("aria-expanded", visible ? "true" : "false");
   setInterval(refresh, 400);
   refresh();
+})();
+</script>
+
+<script>
+/* Chat antar perangkat dengan akun yang sama. Perangkat diberi huruf sesuai urutan masuk: A, B, C, ... */
+(function(){
+  const $ = id => document.getElementById(id);
+  const sb = () => window.padelSb || null;
+  let deviceId = null, myLetter = null, myUid = null, channel = null, loadedFor = null;
+  try { deviceId = localStorage.getItem("padelDeviceId"); if (!deviceId) { deviceId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)); localStorage.setItem("padelDeviceId", deviceId); } } catch (e) { deviceId = "dev-" + Math.random().toString(36).slice(2); }
+  const letterFor = n => { let s = "", k = n; do { s = String.fromCharCode(65 + (k % 26)) + s; k = Math.floor(k / 26) - 1; } while (k >= 0); return s; };
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+  function showErr(msg){ const el = $("chatErr"); el.textContent = msg || ""; el.hidden = !msg; }
+  async function ensureDevice(client, uid){
+    const { data: mine } = await client.from("chat_devices").select("letter").eq("user_id", uid).eq("device_id", deviceId).maybeSingle();
+    if (mine) return mine.letter;
+    const { data: all, error } = await client.from("chat_devices").select("letter").eq("user_id", uid);
+    if (error) throw error;
+    const used = new Set((all || []).map(r => r.letter));
+    let n = 0; while (used.has(letterFor(n))) n++;
+    const letter = letterFor(n);
+    const { error: e2 } = await client.from("chat_devices").insert({ device_id: deviceId, letter: letter });
+    if (e2) throw e2;
+    return letter;
+  }
+  function row(m){
+    const mine = m.device_id === deviceId;
+    return '<div class="chat-msg' + (mine ? ' mine' : '') + '"><span class="who">' + (mine ? "PERANGKAT " : "PERANGKAT ") + esc(m.letter) + (mine ? " (ini)" : "") + '</span>' + esc(m.body) + '</div>';
+  }
+  function append(m){
+    const list = $("chatList");
+    const empty = list.querySelector(".chat-empty"); if (empty) empty.remove();
+    list.insertAdjacentHTML("beforeend", row(m));
+    list.scrollTop = list.scrollHeight;
+  }
+  async function open(){
+    const client = sb();
+    if (!client){ alert("Supabase belum terhubung."); return; }
+    const { data } = await client.auth.getSession();
+    if (!data.session){
+      const a = $("authBtn"); a && a.click(); return;
+    }
+    $("chatScrim").hidden = false;
+    const uid = data.session.user.id;
+    showErr("");
+    try {
+      if (!myLetter || myUid !== uid) { myLetter = await ensureDevice(client, uid); myUid = uid; }
+      $("chatMe").textContent = "Perangkat " + myLetter;
+      if (loadedFor !== uid) {
+        const { data: msgs, error } = await client.from("chat_messages").select("device_id,letter,body,created_at").eq("user_id", uid).order("created_at", { ascending: true }).limit(200);
+        if (error) throw error;
+        $("chatList").innerHTML = "";
+        (msgs || []).forEach(append);
+        if (!(msgs || []).length) $("chatList").innerHTML = '<div class="chat-empty">Belum ada pesan. Pesan dari perangkat lain dengan akun ini akan muncul di sini.</div>';
+        loadedFor = uid;
+      }
+      if (!channel) {
+        channel = client.channel("chat-" + uid).on("postgres_changes", { event: "INSERT", schema: "public", table: "chat_messages", filter: "user_id=eq." + uid }, payload => append(payload.new)).subscribe();
+      }
+    } catch (e) {
+      showErr("Chat belum bisa dipakai: " + (e && e.message ? e.message : "cek tabel chat di Supabase."));
+    }
+    setTimeout(() => $("chatInput").focus(), 50);
+  }
+  $("fdChat").addEventListener("click", open);
+  $("chatClose").addEventListener("click", () => { $("chatScrim").hidden = true; });
+  $("chatScrim").addEventListener("click", e => { if (e.target.id === "chatScrim") $("chatScrim").hidden = true; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("chatScrim").hidden) $("chatScrim").hidden = true; });
+  $("chatForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const text = $("chatInput").value.trim();
+    if (!text || !myLetter) return;
+    const client = sb(); if (!client) return;
+    $("chatSend").disabled = true;
+    const { error } = await client.from("chat_messages").insert({ device_id: deviceId, letter: myLetter, body: text });
+    $("chatSend").disabled = false;
+    if (error) { showErr("Pesan gagal dikirim: " + error.message); return; }
+    $("chatInput").value = "";
+    showErr("");
+  });
 })();
 </script>
 </body>
