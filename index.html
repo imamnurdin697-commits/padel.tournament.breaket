@@ -2883,7 +2883,7 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
     const col = (title, cells) => `<div class="round"><div class="round-title">${title}</div><div class="slot-col">${cells}</div></div>`;
     const champ = winOf(2, 0);
     const champBox = `<div class="champion${champ != null ? " celebrate" : ""}"><div class="label">${en ? "Champion" : "Juara"}</div><div class="winner">${champ != null ? esc(amFinNames[champ]) : (en ? "Not yet" : "Belum ada")}</div></div>`;
-    const html = `<section class="am-stage am-final"><button class="am-expand-btn" type="button" aria-expanded="false" aria-label="${en ? 'Expand' : 'Perluas'}" title="${en ? 'Expand' : 'Perluas'}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><h2 class="stage-badge">Final gabungan</h2><div class="am-final-row">`
+    const html = `<section class="am-stage am-final"><button class="am-expand-btn" type="button" aria-expanded="false" aria-label="${en ? 'Expand' : 'Perluas'}" title="${en ? 'Expand' : 'Perluas'}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><h2 class="stage-badge">${lang === "en" ? "Combined final" : "Final gabungan"}</h2><div class="am-final-row">`
       + col(en ? "Quarterfinal" : "Perempat final", QF.map((p, m) => cell(card(0, m, p), false, true, m)).join(""))
       + col("Semifinal", SF.map((p, m) => cell(card(1, m, p), true, true, m)).join(""))
       + col("Final", cell(card(2, 0, FI), true, true, 0, true))
@@ -3407,7 +3407,7 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
       const w = window.open("", "_blank");
       if (!w) { window.alert(lang === "en" ? "Allow pop-ups to open the tab." : "Izinkan pop-up agar tab terbuka."); return; }
       w.document.open();
-      w.document.write(`<!doctype html><html lang="id" data-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Final gabungan</title>${styles}</head><body style="padding:24px;background:var(--drawer,#0B1F1C)">${clone.outerHTML}</body></html>`);
+      w.document.write(`<!doctype html><html lang="${lang === "en" ? "en" : "id"}" data-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${lang === "en" ? "Combined final" : "Final gabungan"}</title>${styles}</head><body style="padding:24px;background:var(--drawer,#0B1F1C)">${clone.outerHTML}</body></html>`);
       w.document.close();
       return;
     }
@@ -5498,7 +5498,10 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     set("buildSec", t.buildSec);
     { const cb = document.getElementById("clearScoreBtn"); if (cb) cb.textContent = t === T.en ? "Reset all scores" : "Reset semua skor"; }
     { const ml = document.getElementById("menuLogin"); if (ml) ml.textContent = t === T.en ? "Sign in" : "Masuk"; }
-    { const dl = t === T.en ? ["Pages","Screen","Features","Bracket","View","Actions"] : ["Halaman","Layar","Fitur","Bagan","Tampilan","Aksi"]; dl.forEach((x, i) => { const el = document.getElementById("dk" + i); if (el) el.textContent = x; }); }
+    { const dl = t === T.en ? ["Pages","Screen","Features","Bracket","View","Actions","Shortcut"] : ["Halaman","Layar","Fitur","Bagan","Tampilan","Aksi","Pintasan"]; dl.forEach((x, i) => { const el = document.getElementById("dk" + i); if (el) el.textContent = x; }); const sc = document.querySelector("#dkShortcut .dk-lbl"); if (sc) sc.textContent = dl[6]; }
+    // Label tombol pintasan (dok melayang) ikut bahasa yang dipilih.
+    { const fl = t === T.en ? { fdTournament: "Tournament", fdBracket: "Bracket", fdChat: "Chat", fdLogin: "Log in" } : { fdTournament: "Turnamen", fdBracket: "Bagan", fdChat: "Chat", fdLogin: "Masuk" };
+      Object.keys(fl).forEach(id => { const b = document.getElementById(id); if (!b) return; const lb = b.querySelector(".fd-lbl"); if (lb) lb.textContent = fl[id]; b.title = fl[id]; b.setAttribute("aria-label", fl[id]); }); }
     set("pagesSec", t.pagesSec);
     set("stageClear", t.stageClear);
     paintStage();
