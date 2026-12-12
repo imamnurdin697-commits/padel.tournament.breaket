@@ -31,7 +31,7 @@
   --rule:#C9D9D2;
   --blue-wash:#DCE9E3;
   --blue-deep:#00544D;
-  --line:rgba(255,255,255,0.85);
+  --line:#000000;
   
   /* Aksen & Status Pertandingan */
   --lime:#C8F53B;
@@ -54,6 +54,7 @@
 }
 
 [data-theme="dark"]{
+  --line:rgba(255,255,255,0.85);
   --paper:#00302C;
   --board:#00302C;
   --drawer:#003A35;
@@ -1566,6 +1567,43 @@ html body .am-final-row .mi .mi-court{font-family:"Plus Jakarta Sans",ui-sans-se
 .am-final-row .mi-court .mq-in{display:inline-block;white-space:nowrap;animation:mqRun 9s linear infinite}
 @keyframes mqRun{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.am-final-row .mi-court .mq-in{animation:none}}
+/* Pintasan: musik dan logo turnamen ditampilkan di dalam dock pintasan. */
+#floatDock .music-bar{flex-direction:column;align-items:stretch;gap:6px;margin:0;padding-top:6px;border-top:1px solid var(--line);width:100%}
+#floatDock .music-btn{width:100%;justify-content:center}
+#floatDock .music-info{margin:0;text-align:center}
+#floatDock .music-bar > :not(#musicOne){display:none !important}
+#floatDock .music-one{width:44px;height:44px;padding:0;margin:0 auto;display:grid;place-items:center;border-radius:999px}
+#floatDock .fd-logo{width:44px;height:44px;object-fit:contain;border-radius:10px;align-self:center;margin:2px 0 4px}
+#floatDock .fd-logo[hidden]{display:none}
+/* Tombol musik di dock utama: satu tombol bulat di barisnya. */
+#drawerDock .music-bar{display:flex;flex-direction:row;align-items:center;margin:0;padding:0;border:0;width:auto;gap:0}
+#drawerDock .music-one{width:44px;height:44px;padding:0;margin:0;display:grid;place-items:center;border-radius:999px}
+/* Tombol musik di dock: klik untuk membuka panel jeda, berikutnya, dan suara. */
+#drawerDock .music-pop{display:none !important}
+#drawerDock .music-bar.open .music-pop{display:flex !important;flex-direction:column;gap:6px;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 10px);min-width:160px;padding:8px;border-radius:16px;background:var(--drawer);box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:5}
+#drawerDock .music-bar.open{position:relative}
+#drawerDock .music-pop .music-btn{width:100%}
+#drawerDock .music-pop .music-info{margin:0;text-align:center}
+#drawerDock .music-bar > :not(#musicOne):not(#musicPop){display:none !important}
+/* Tombol musik: gaya sama dengan dock lain; panel muncul di sebelah kirinya. */
+#musicOne .dk-ic{display:block;width:22px;height:22px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18V5l12-2v13'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Ccircle cx='18' cy='16' r='3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18V5l12-2v13'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Ccircle cx='18' cy='16' r='3'/%3E%3C/svg%3E") center/contain no-repeat}
+#musicOne .dk-ic::before,#musicOne .dk-ic::after{content:none}
+#drawerDock .music-bar{position:relative;display:flex;flex:1 1 0;min-width:0}
+#drawerDock .music-bar.open .music-pop{display:flex !important;flex-direction:column;gap:6px;position:absolute;right:calc(100% + 12px);bottom:0;min-width:160px;padding:8px;border-radius:16px;background:var(--drawer);box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:5;top:auto;left:auto;transform:none}
+/* Popup tombol dock utama memakai gaya kaca yang sama dengan popup Pintasan. */
+.drawer{background:color-mix(in srgb,var(--drawer) 50%,transparent);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.3);box-shadow:0 14px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.35) !important;border-radius:24px !important}
+#drawerDock .music-bar.open .music-pop{background:color-mix(in srgb,var(--drawer) 50%,transparent);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.3);box-shadow:0 14px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.35);border-radius:24px}
+/* Ukuran seragam untuk semua kotak popup dock: menu dan panel musik sama lebarnya. */
+.drawer{width:340px !important;max-width:calc(100vw - 24px) !important}
+#drawerDock .music-bar.open .music-pop{width:340px;max-width:calc(100vw - 24px);min-width:0 !important;box-sizing:border-box}
+/* Ikon musik hitam saat mode terang. */
+html:not([data-theme="dark"]) #musicOne .dk-ic{color:#000 !important;background:#000 !important}
+html:not([data-theme="dark"]) #musicOne .dk-ic{background-color:#000 !important}
+/* Pintasan dan panel musik: lebar dan gaya sama dengan popup dock lainnya. */
+#floatDock{width:340px !important;max-width:calc(100vw - 24px);box-sizing:border-box;border-radius:24px !important;padding:12px !important;flex-direction:column !important;align-items:stretch !important}
+#floatDock .fd-btn{width:100% !important}
+#drawerDock .music-pop .music-btn{width:100%;border-radius:16px;background:transparent;border:1px solid rgba(255,255,255,.25);color:var(--ink);font:700 15px/1.2 var(--display);padding:12px 14px;text-align:center}
+#drawerDock .music-pop .music-btn:hover{background:rgba(255,255,255,.12)}
 /* Klasemen: juara 1 emas, juara 2 perak */
 .am-side .am-table tbody tr:nth-child(1) td{background:#D4AF37 !important;color:#1A1400 !important;font-weight:800}
 .am-side .am-table tbody tr:nth-child(2) td{background:#C9CED6 !important;color:#14181E !important;font-weight:800}
@@ -1778,12 +1816,7 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
   </div>
 </div>
 <main class="wrap">
-  <div class="music-bar" id="musicBar" role="group" aria-label="Musik">
-    <button class="zoom-btn music-btn" id="mPlay" type="button" aria-pressed="false"></button>
-    <button class="zoom-btn music-btn" id="mNext" type="button"></button>
-    <button class="zoom-btn music-btn" id="muteBtn" type="button" aria-pressed="false"></button>
-    <span class="music-info" id="mInfo" aria-live="polite"></span>
-  </div>
+
   <div class="zoom-bar" role="group" aria-label="Zoom">
     <button class="zoom-btn zoom-reset" id="rosterOpen" type="button"></button>
     <button class="zoom-btn zoom-reset" id="spinOpen" type="button"></button>
@@ -1849,6 +1882,8 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
   <button class="fd-btn" id="fdMenu" type="button" title="Menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
   <button class="fd-btn" id="fdChat" type="button" title="Chat" aria-label="Chat"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="fd-badge" id="chatBadge" hidden>0</span><span class="fd-lbl">Chat</span></button>
   <button class="fd-btn" id="fdLogin" type="button" title="Masuk" aria-label="Masuk"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="fd-lbl">Masuk</span></button>
+  <img id="fdLogo" class="fd-logo" alt="" hidden>
+
 </nav>
 <div id="chatToast" role="status" aria-live="polite" hidden></div>
 <div id="chatScrim" hidden>
@@ -1867,7 +1902,16 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
     <button class="dk" data-dk="4" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="4"></span></span><span class="dk-ic" data-ic="4"></span><span class="dk-lbl" id="dk4"></span></button>
     <button class="dk" data-dk="5" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="5"></span></span><span class="dk-ic" data-ic="5"></span><span class="dk-lbl" id="dk5"></span></button>
     <button class="dk" id="dkShortcut" data-dk="6" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="6"></span></span><span class="dk-ic" data-ic="6"></span><span class="dk-lbl">Pintasan</span></button>
-  </nav>
+    <div class="music-bar" id="musicBar" role="group" aria-label="Musik">
+    <button class="dk" id="musicOne" type="button" aria-expanded="false" aria-label="Musik" title="Musik"><span class="dk-bub"><span class="dk-ic" data-ic="music"></span></span><span class="dk-ic" data-ic="music"></span><span class="dk-lbl">Musik</span></button>
+    <div class="music-pop" id="musicPop">
+      <button class="zoom-btn music-btn" id="mPlay" type="button" aria-pressed="false"></button>
+      <button class="zoom-btn music-btn" id="mNext" type="button"></button>
+      <button class="zoom-btn music-btn" id="muteBtn" type="button" aria-pressed="false"></button>
+      <span class="music-info" id="mInfo" aria-live="polite"></span>
+    </div>
+  </div>
+   </nav>
 <div class="drawer-scrim" id="drawerScrim"></div>
 <aside class="drawer" id="drawer" aria-label="Menu">
 
@@ -3472,7 +3516,24 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
       const w = window.open("", "_blank");
       if (!w) { window.alert(lang === "en" ? "Allow pop-ups to open the tab." : "Izinkan pop-up agar tab terbuka."); return; }
       w.document.open();
-      w.document.write(`<!doctype html><html lang="${lang === "en" ? "en" : "id"}" data-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${lang === "en" ? "Combined final" : "Final gabungan"}</title>${styles}</head><body style="padding:24px;background:${theme === "dark" ? "#0F2623" : "#E9EFEC"};color:${theme === "dark" ? "#f4ece3" : "#0B1F1C"}"><div id="zoomBar" style="position:sticky;top:0;z-index:10;display:flex;gap:8px;align-items:center;margin-bottom:12px"><button type="button" id="zOut" style="padding:8px 14px;border-radius:999px;border:0;font-weight:700;cursor:pointer">−</button><span id="zVal" style="min-width:56px;text-align:center;font-weight:700">100%</span><button type="button" id="zIn" style="padding:8px 14px;border-radius:999px;border:0;font-weight:700;cursor:pointer">+</button><button type="button" id="zReset" style="padding:8px 14px;border-radius:999px;border:0;font-weight:700;cursor:pointer">${lang === "en" ? "Reset zoom" : "Atur ulang zoom"}</button></div><style>#zWrap *:not(.champion):not(.champion *):not(.stage-badge):not(.q-tag){color:${theme === "dark" ? "#f4ece3" : "#0B1F1C"} !important}body,body *{color:${theme === "dark" ? "#f4ece3" : "#0B1F1C"}}.am-expand-btn,.am-expand-btn *{display:none}#zWrap .q-tag{display:inline-block;margin-right:6px;padding:3px 8px;border-radius:999px;font-family:var(--display);font-size:12px;font-weight:800;letter-spacing:.04em;vertical-align:middle;text-shadow:none}#zWrap .q-tag{background:#00544D !important;color:#ffffff !important}#zWrap .q-tag.qt-A{background:#3C85D4 !important;color:#FFFFFF !important}#zWrap .q-tag.qt-B{background:#7FAD80 !important;color:#0B1F1C !important}#zWrap .q-tag.qt-C{background:#E0A526 !important;color:#0B1F1C !important}#zWrap .q-tag.qt-D{background:#D9577F !important;color:#FFFFFF !important}</style><div id="zWrap" style="transform-origin:0 0">${clone.outerHTML}</div><script>(function(){var z=1,w=document.getElementById("zWrap"),v=document.getElementById("zVal");function ap(){w.style.transform="scale("+z+")";w.style.marginBottom=(w.scrollHeight*(z-1))+"px";w.style.marginRight=(w.scrollWidth*(z-1))+"px";v.textContent=Math.round(z*100)+"%";}function st(n){z=Math.max(0.5,Math.min(2.5,Math.round(n*100)/100));ap();}document.getElementById("zIn").onclick=function(){st(z+0.1);};document.getElementById("zOut").onclick=function(){st(z-0.1);};document.getElementById("zReset").onclick=function(){st(1);};document.addEventListener("wheel",function(e){if(e.ctrlKey){e.preventDefault();st(z+(e.deltaY<0?0.1:-0.1));}},{passive:false});})();<\/script></body></html>`);
+      w.document.write(`<!doctype html><html lang="${lang === "en" ? "en" : "id"}" data-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${lang === "en" ? "Combined final" : "Final gabungan"}</title>${styles}</head><body style="padding:24px;background:${theme === "dark" ? "#0F2623" : "#E9EFEC"};color:${theme === "dark" ? "#f4ece3" : "#0B1F1C"}"><div id="zoomBar" style="position:sticky;top:0;z-index:10;display:flex;gap:8px;align-items:center;margin-bottom:12px"><button type="button" id="zOut" style="padding:8px 14px;border-radius:999px;border:0;font-weight:700;cursor:pointer">−</button><span id="zVal" style="min-width:56px;text-align:center;font-weight:700">100%</span><button type="button" id="zIn" style="padding:8px 14px;border-radius:999px;border:0;font-weight:700;cursor:pointer">+</button><button type="button" id="zReset" style="padding:8px 14px;border-radius:999px;border:0;font-weight:700;cursor:pointer">${lang === "en" ? "Reset zoom" : "Atur ulang zoom"}</button></div><style>#zWrap *:not(.champion):not(.champion *):not(.stage-badge):not(.q-tag){color:${theme === "dark" ? "#f4ece3" : "#0B1F1C"} !important}body,body *{color:${theme === "dark" ? "#f4ece3" : "#0B1F1C"}}.am-expand-btn,.am-expand-btn *{display:none}#zWrap .q-tag{display:inline-block;margin-right:6px;padding:3px 8px;border-radius:999px;font-family:var(--display);font-size:12px;font-weight:800;letter-spacing:.04em;vertical-align:middle;text-shadow:none}#zWrap .q-tag{background:#00544D !important;color:#ffffff !important}#zWrap .q-tag.qt-A{background:#3C85D4 !important;color:#FFFFFF !important}#zWrap .q-tag.qt-B{background:#7FAD80 !important;color:#0B1F1C !important}#zWrap .q-tag.qt-C{background:#E0A526 !important;color:#0B1F1C !important}#zWrap .q-tag.qt-D{background:#D9577F !important;color:#FFFFFF !important}
+/* === Samakan semua popup dengan gaya panel Musik (gambar 1) === */
+#drawerDock .music-bar.open .music-pop,#floatDock{width:340px !important;max-width:calc(100vw - 24px) !important;box-sizing:border-box !important;padding:14px !important;border-radius:28px !important;gap:10px !important;display:flex !important;flex-direction:column !important;align-items:stretch !important;background:color-mix(in srgb,var(--drawer) 45%,transparent) !important;-webkit-backdrop-filter:blur(26px) saturate(160%) !important;backdrop-filter:blur(26px) saturate(160%) !important;border:1px solid rgba(255,255,255,.35) !important;box-shadow:0 18px 40px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.4) !important}
+#drawerDock .music-pop .music-btn,#floatDock .fd-btn{width:100% !important;min-height:64px !important;height:auto !important;padding:0 18px !important;border-radius:22px !important;border:1.5px solid rgba(255,255,255,.7) !important;background:rgba(255,255,255,.55) !important;color:var(--ink) !important;font:700 18px/1.2 var(--display) !important;text-shadow:0 1px 2px rgba(0,0,0,.22) !important;justify-content:center !important;box-shadow:0 4px 12px rgba(0,0,0,.12) !important;transition:background .2s var(--ease) !important}
+#drawerDock .music-pop .music-btn:hover,#floatDock .fd-btn:hover{background:rgba(255,255,255,.8) !important}
+#floatDock .fd-btn.on{background:var(--court) !important;color:#fff !important;border-color:transparent !important}
+#floatDock .fd-grip{display:none !important}
+#drawerDock .music-pop .music-info{color:var(--ink);font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+html:not([data-theme="dark"]) #drawerDock .music-pop .music-btn,html:not([data-theme="dark"]) #floatDock .fd-btn{background:rgba(255,255,255,.78) !important;border-color:rgba(255,255,255,.95) !important}
+html[data-theme="dark"] #drawerDock .music-pop .music-btn,html[data-theme="dark"] #floatDock .fd-btn{background:rgba(255,255,255,.12) !important;border-color:rgba(255,255,255,.35) !important}
+
+/* Sembunyikan judul "Menu" dan tombol × pada panel dock; panel tetap bisa ditutup dengan menekan tombol aktifnya atau klik di luar */
+.drawer .drawer-head{display:none !important}
+
+/* Pintasan muncul di samping dock, sama seperti panel lain, dan tidak bisa digeser */
+#floatDock{top:92px !important;right:82px !important;left:auto !important;bottom:auto !important;transform:none !important;height:auto !important;max-height:calc(100vh - 112px) !important;overflow-y:auto !important}
+#floatDock.fd-off{transform:none !important}
+</style><div id="zWrap" style="transform-origin:0 0">${clone.outerHTML}</div><script>(function(){var z=1,w=document.getElementById("zWrap"),v=document.getElementById("zVal");function ap(){w.style.transform="scale("+z+")";w.style.marginBottom=(w.scrollHeight*(z-1))+"px";w.style.marginRight=(w.scrollWidth*(z-1))+"px";v.textContent=Math.round(z*100)+"%";}function st(n){z=Math.max(0.5,Math.min(2.5,Math.round(n*100)/100));ap();}document.getElementById("zIn").onclick=function(){st(z+0.1);};document.getElementById("zOut").onclick=function(){st(z-0.1);};document.getElementById("zReset").onclick=function(){st(1);};document.addEventListener("wheel",function(e){if(e.ctrlKey){e.preventDefault();st(z+(e.deltaY<0?0.1:-0.1));}},{passive:false});})();<\/script></body></html>`);
       w.document.close();
       return;
     }
@@ -4919,6 +4980,13 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
     b.setAttribute("aria-pressed", String(m));
     b.textContent = m ? (en ? "Sound off" : "Suara mati") : (en ? "Sound on" : "Suara nyala");
     if (bgm) bgm.muted = m;
+    const one = document.getElementById("musicOne");
+    if (one){
+      const on = !!bgm && !bgm.paused;
+      one.setAttribute("aria-pressed", String(on));
+      one.title = on ? (lang === "en" ? "Pause music" : "Jeda musik") : (lang === "en" ? "Play music" : "Putar musik");
+      one.classList.toggle("is-on", on);
+    }
     const pl = document.getElementById("mPlay"), nx = document.getElementById("mNext"), info = document.getElementById("mInfo");
     if (pl){
       const playing = !!bgm && !bgm.paused;
@@ -4944,24 +5012,26 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
   function bgmStart(){
     if (bgmOn || VIEW_MODE) return; // tab perluasan dan tampilan bagan bersama tidak memutar musik
     bgmPlayNext();
-    // Jika browser memblokir pemutaran otomatis, mulai pada sentuhan atau klik pertama.
-    const kick = () => { if (!bgmOn) bgmPlayNext(); };
-    document.addEventListener("pointerdown", kick, { once: true });
   }
   document.getElementById("muteBtn").addEventListener("click", () => {
     localStorage.setItem("padelMute", bgmMuted() ? "0" : "1");
     bgmPaintMute();
-    if (!bgmOn && !bgmMuted()) bgmStart();
   });
   document.getElementById("mPlay").addEventListener("click", () => {
-    if (!bgm){ bgmStart(); return; }
+    if (!bgm){ if (!VIEW_MODE) bgmPlayNext().then(bgmPaintMute); return; }
     if (bgm.paused) bgm.play().then(() => { bgmOn = true; bgmPaintMute(); }).catch(() => {});
     else { bgm.pause(); bgmPaintMute(); }
   });
   document.getElementById("mNext").addEventListener("click", () => { bgmPlayNext().then(bgmPaintMute); });
+  document.getElementById("musicOne").addEventListener("click", e => {
+    const bar = document.getElementById("musicBar");
+    const open = !bar.classList.contains("open");
+    if (open) window.padelCloseOthers && window.padelCloseOthers("music");
+    bar.classList.toggle("open", open);
+    e.currentTarget.setAttribute("aria-expanded", String(open));
+  });
   bgmPaintMute();
   function gateHide(){
-    bgmStart();
     document.getElementById("gateWelcome").hidden = true;
     document.getElementById("gateRules").hidden = true;
   }
@@ -5283,7 +5353,6 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
   else {
     setTypeNote();
     if (timerOn()) startTick();
-    bgmStart();
   }
 
   function openHelp(){
@@ -5877,6 +5946,8 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     const im = document.getElementById("titleLogo"); if (!im) return;
     const src = loadLogo();
     im.src = src || ""; im.hidden = !src;
+    const fl = document.getElementById("fdLogo");
+    if (fl){ fl.src = src || ""; fl.hidden = !src; }
   }
   document.getElementById("dlgLogo").addEventListener("change", async e => {
     const f = e.target.files && e.target.files[0];
@@ -6094,7 +6165,9 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
   // Klik kategori: panel terbuka dan menampilkan bagian itu. Klik kategori yang sama saat terbuka: panel ditutup.
   // Klik berikutnya membuka panel lagi.
   btns.forEach((b, i) => b.addEventListener("click", () => {
-    if (b.id === "dkShortcut") { window.padelToggleShortcut(b); return; }
+    if (b.id === "musicOne") return; // tombol musik punya penanganan sendiri
+    if (b.id === "dkShortcut") { window.padelCloseOthers && window.padelCloseOthers("shortcut"); window.padelToggleShortcut(b); return; }
+    window.padelCloseOthers && window.padelCloseOthers("menu");
     const isOpen = drawer.classList.contains("open");
     if (isOpen && current === i) { const cm = document.getElementById("closeMenu"); cm && cm.click(); apply(-1); return; }
     if (!isOpen) { const mb = document.getElementById("menuBtn"); mb && mb.click(); }
@@ -6165,6 +6238,20 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
 
   $("menuLogin") && $("menuLogin").addEventListener("click", () => { $("authBtn") && $("authBtn").click(); });
   // Pintasan dipindah ke menu Fitur. Tombol melayang disembunyikan, dock muncul dekat tombol Pintasan.
+  // Hanya satu popup yang terbuka: tutup panel menu dan panel musik sebelum membuka yang lain.
+  function closeMusicPop(){
+    const bar = document.getElementById("musicBar"), one = document.getElementById("musicOne");
+    if (bar) bar.classList.remove("open");
+    if (one) one.setAttribute("aria-expanded", "false");
+  }
+  function closeMenuPanel(){
+    if (document.querySelector(".drawer.open")) { const cm = document.getElementById("closeMenu"); cm && cm.click(); }
+  }
+  window.padelCloseOthers = (keep) => {
+    if (keep !== "music") closeMusicPop();
+    if (keep !== "menu") closeMenuPanel();
+    if (keep !== "shortcut" && window.padelHideShortcut) window.padelHideShortcut();
+  };
   function toggleShortcut(sb){
     if (!visible) {
       const sr = sb.getBoundingClientRect();
@@ -6178,6 +6265,7 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     setVisible(!visible);
   }
   window.padelToggleShortcut = toggleShortcut;
+  window.padelHideShortcut = () => { if (visible) setVisible(false); };
   tog.addEventListener("click", () => {
     if (tog.dataset.justDragged === "1") { tog.dataset.justDragged = ""; return; }
     if (!visible) anchorDock();
