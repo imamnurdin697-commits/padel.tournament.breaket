@@ -1513,6 +1513,12 @@ body.lay-phone #drawerDock.drawer-dock{top:auto !important;bottom:12px !importan
 body.lay-phone #drawerDock .dk{width:auto !important;min-width:48px;padding:6px 4px !important;border-radius:999px !important;flex-direction:column !important}
 body.lay-phone #drawerDock .dk-lbl{font-size:10px !important}
 body.lay-phone .drawer{top:84px !important;bottom:auto !important;left:8px !important;right:8px !important;width:auto !important;max-height:calc(100vh - 84px - 96px) !important;height:auto !important}
+@media (max-width:600px){
+body:not(.lay-wide) #drawerDock.drawer-dock{top:auto !important;bottom:12px !important;left:50% !important;right:auto !important;transform:translateX(-50%) !important;flex-direction:row !important;width:auto !important;max-height:none !important;border-radius:999px !important;padding:6px !important;gap:2px !important;overflow:visible}
+body:not(.lay-wide) #drawerDock .dk{width:auto !important;min-width:48px;padding:6px 4px !important;border-radius:999px !important;flex-direction:column !important}
+body:not(.lay-wide) #drawerDock .dk-lbl{font-size:10px !important}
+body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px !important;right:8px !important;width:auto !important;max-height:calc(100vh - 84px - 96px) !important;height:auto !important}
+}
 /* Pintasan (dock melayang): satu kolom ke bawah, kotak sesuai isi */
 #floatDock{flex-direction:column !important;align-items:stretch !important;border-radius:24px !important;padding:8px !important;width:max-content;height:auto !important;gap:4px !important}
 #floatDock .fd-btn{width:44px;height:44px}
@@ -1523,10 +1529,6 @@ body.lay-phone .drawer{top:84px !important;bottom:auto !important;left:8px !impo
 #floatDock .fd-btn{width:100%;height:auto;border-radius:16px;flex-direction:row;justify-content:flex-start;gap:12px;padding:10px 14px}
 #floatDock .fd-lbl{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.02em;white-space:nowrap}
 #floatDock .fd-btn.on{background:var(--court);color:#FFFFFF}
-/* Americano: papan memakai panjang dan sudut membulat seperti kotak papan */
-html body #boardSection:has(.am-stages), html body #boardSection:has(.am-round){width:1192px !important;max-width:none !important;min-width:1192px;flex:none;border-radius:24px !important;overflow:visible}
-@media (max-width:600px){html body #boardSection:has(.am-stages), html body #boardSection:has(.am-round){width:342px !important;min-width:342px;max-width:none !important}}
-html body #boardSection:has(.am-stages) .am-stages, html body #boardSection:has(.am-round) .am-stages{min-width:0;max-width:100%}
 .drawer-sec[data-ic="2"] > div{display:grid !important;grid-template-columns:1fr;gap:8px}
 .drawer-sec[data-ic="2"] > div > .opt{width:100% !important;min-height:46px;margin:0;padding:8px 12px;white-space:normal;line-height:1.2;font-size:15px;display:flex;align-items:center;justify-content:flex-start;gap:10px;text-align:left;background:transparent !important;color:#0B1F1C}
 [data-theme="dark"] .drawer-sec[data-ic="2"] > div > .opt{color:#FFFFFF}
@@ -1756,7 +1758,7 @@ html body #boardSection:has(.am-stages) .am-stages, html body #boardSection:has(
 </main>
 
 <button id="floatToggle" type="button" aria-expanded="false" aria-controls="floatDock" aria-label="Buka pintasan" title="Pintasan (Tab)" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-<nav id="floatDock" aria-label="Pintasan cepat" hidden>
+<nav id="floatDock" class="notranslate" translate="no" aria-label="Pintasan cepat" hidden>
   <span class="fd-grip" id="fdGrip" title="Seret untuk memindahkan" aria-hidden="true"><svg viewBox="0 0 12 22" fill="currentColor"><circle cx="3" cy="4" r="1.6"/><circle cx="9" cy="4" r="1.6"/><circle cx="3" cy="11" r="1.6"/><circle cx="9" cy="11" r="1.6"/><circle cx="3" cy="18" r="1.6"/><circle cx="9" cy="18" r="1.6"/></svg></span>
   <button class="fd-btn" id="fdTournament" type="button" title="Halaman turnamen" aria-label="Halaman turnamen"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg><span class="fd-lbl">Turnamen</span></button>
   <button class="fd-btn" id="fdBracket" type="button" title="Halaman bagan" aria-label="Halaman bagan"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="9.5" width="6" height="5" rx="1"/><path d="M8 5.5h3v13H8M11 12h5"/></svg><span class="fd-lbl">Bagan</span></button>
@@ -1773,7 +1775,7 @@ html body #boardSection:has(.am-stages) .am-stages, html body #boardSection:has(
     <form class="chat-form" id="chatForm"><input id="chatInput" type="text" maxlength="1000" autocomplete="off" placeholder="Tulis pesan"><button type="submit" id="chatSend">Kirim</button></form>
   </div>
 </div>
-  <nav class="drawer-dock" id="drawerDock" aria-label="Kategori menu">
+  <nav class="drawer-dock notranslate" id="drawerDock" translate="no" aria-label="Kategori menu">
     <button class="dk" data-dk="0" type="button" aria-pressed="true"><span class="dk-bub"><span class="dk-ic" data-ic="0"></span></span><span class="dk-ic" data-ic="0"></span><span class="dk-lbl" id="dk0"></span></button>
     <button class="dk" data-dk="1" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="1"></span></span><span class="dk-ic" data-ic="1"></span><span class="dk-lbl" id="dk1"></span></button>
     <button class="dk" data-dk="2" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="2"></span></span><span class="dk-ic" data-ic="2"></span><span class="dk-lbl" id="dk2"></span></button>
@@ -3203,13 +3205,15 @@ html body #boardSection:has(.am-stages) .am-stages, html body #boardSection:has(
   // Mode tampilan: HP (kolom sempit di tengah) atau Laptop / Tab (lebar penuh). Dipilih di menu.
   function applyLayout(mode){
     document.body.classList.toggle("lay-phone", mode === "hp");
+    document.body.classList.toggle("lay-wide", mode !== "hp");
     document.getElementById("layHp").setAttribute("aria-pressed", String(mode === "hp"));
     document.getElementById("layWide").setAttribute("aria-pressed", String(mode !== "hp"));
     try { localStorage.setItem("padelLayout", mode === "hp" ? "hp" : "wide"); } catch (e) {}
   }
   document.getElementById("layHp").addEventListener("click", () => applyLayout("hp"));
   document.getElementById("layWide").addEventListener("click", () => applyLayout("wide"));
-  applyLayout((() => { try { return localStorage.getItem("padelLayout") || "wide"; } catch (e) { return "wide"; } })());
+  // Layar HP (lebar 600 px ke bawah) memakai tampilan HP jika belum pernah memilih; laptop memakai Laptop / Tab.
+  applyLayout((() => { try { return localStorage.getItem("padelLayout") || (innerWidth <= 600 ? "hp" : "wide"); } catch (e) { return innerWidth <= 600 ? "hp" : "wide"; } })());
 
   // Pengingat jadwal: 5 menit sebelum jam laga, muncul pesan, suara, dan notifikasi (jika diizinkan).
   const REMIND_LEAD_MIN = 5;
