@@ -1546,8 +1546,8 @@ body.lay-phone .am-final-row{grid-template-columns:repeat(5,230px);overflow-x:au
 .am-final-row .match-cell.both-in::after{content:"";position:absolute;right:0;top:50%;width:14px;height:2px;margin-top:calc(var(--mid-y,0px) - 1px);background:var(--line)}
 /* Final gabungan: baris jadwal dibuat muat di kolomnya agar tidak menimpa kartu dan garis. */
 .am-final-row .match-wrap{min-width:0;max-width:100%}
-.am-final-row .mi{width:100%;min-width:0;max-width:100%;height:auto;min-height:36px;flex-wrap:wrap;justify-content:center;gap:2px 6px;padding:4px 6px;box-sizing:border-box;overflow:hidden}
-.am-final-row .mi-date{flex-wrap:wrap;justify-content:center;gap:2px 4px;margin:0;max-width:100%}
+.am-final-row .mi{min-width:0;max-width:100%}
+
 .am-final-row .mi-date-sel,.am-final-row .mi select,.am-final-row .mi input{font-size:11px !important;padding:2px 2px;min-width:0;max-width:100%}
 .am-final-row .mi input[type=time]{width:auto;max-width:6em}
 /* Final gabungan di layar sempit: nama tidak pecah per huruf, label lapangan tidak terpotong. */
@@ -1558,6 +1558,14 @@ body.lay-phone .am-final-row .team .name{font-size:13px}
 /* Final gabungan: ukuran dan jenis font seragam (nama, skor, jadwal, lapangan, dan label). */
 .am-final-row .mi,.am-final-row .mi *,.am-final-row .mi-court,.am-final-row .team .name,.am-final-row .team .sc,.am-final-row .q-tag,.am-final-row .round-title{font-family:var(--body-sport,inherit) !important;font-size:13px !important;font-weight:700 !important;letter-spacing:normal !important;text-transform:none !important}
 .am-final-row .mi-court{font-size:13px !important}
+/* Final gabungan: pilihan tanggal, jam, dan lapangan ikut jenis dan ukuran font yang sama (prioritas tinggi). */
+html body .am-final-row .mi-date-sel,html body .am-final-row .mi-date-sel option,html body .am-final-row .mi-date select,html body .am-final-row .mi .mi-time,html body .am-final-row .mi select,html body .am-final-row .mi input,html body .am-final-row .mi select option{font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif !important;font-size:13px !important;font-weight:700 !important;text-transform:none !important;letter-spacing:normal !important;color:#1c1b1a !important}
+html body .am-final-row .mi .mi-court{font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif !important;font-size:13px !important;font-weight:700 !important;text-transform:none !important}
+/* Teks lapangan yang terlalu panjang berjalan seperti running text (hanya jika tidak muat). */
+.am-final-row .mi-court{overflow:hidden;white-space:nowrap;display:inline-block;max-width:100%;vertical-align:middle}
+.am-final-row .mi-court .mq-in{display:inline-block;white-space:nowrap;animation:mqRun 9s linear infinite}
+@keyframes mqRun{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.am-final-row .mi-court .mq-in{animation:none}}
 /* Klasemen: juara 1 emas, juara 2 perak */
 .am-side .am-table tbody tr:nth-child(1) td{background:#D4AF37 !important;color:#1A1400 !important;font-weight:800}
 .am-side .am-table tbody tr:nth-child(2) td{background:#C9CED6 !important;color:#14181E !important;font-weight:800}
@@ -5430,6 +5438,23 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
     document.getElementById("importMsg").textContent = `${Math.min(names.length, cap)} / ${cap} pemain dimasukkan`;
     document.getElementById("importScrim").hidden = true;
   }
+  // Running text untuk label lapangan di Final gabungan yang terlalu panjang.
+  setInterval(() => {
+    document.querySelectorAll(".am-final-row .mi-court").forEach(el => {
+      if (!el.dataset.mqText){
+        if (el.scrollWidth <= el.clientWidth + 1) return;
+        el.dataset.mqText = el.textContent.trim();
+      }
+      const txt = el.dataset.mqText;
+      const over = el.querySelector(".mq-in") ? el.querySelector(".mq-in").scrollWidth > el.clientWidth + 1 : el.scrollWidth > el.clientWidth + 1;
+      if (!el.querySelector(".mq-in")){
+        if (!over){ delete el.dataset.mqText; return; }
+        el.innerHTML = `<span class="mq-in">${txt}&nbsp;&nbsp;&nbsp;&nbsp;${txt}&nbsp;&nbsp;&nbsp;&nbsp;</span>`;
+      } else if (!over){
+        el.textContent = txt; delete el.dataset.mqText;
+      }
+    });
+  }, 800);
   document.getElementById("rosterImport").addEventListener("click", () => {
     document.getElementById("importText").value = "";
     document.getElementById("importMsg").textContent = "";
