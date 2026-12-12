@@ -1663,6 +1663,118 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
 /* Riwayat: panel turun dari atas */
 #histScrim:not([hidden]) .dialog{animation:histSlide .35s ease-out}
 @keyframes histSlide{from{transform:translateY(-60px);opacity:0}to{transform:none;opacity:1}}
+
+/* === Samakan semua popup dengan gaya panel Musik (gambar 1) === */
+#drawerDock .music-bar.open .music-pop,#floatDock{width:340px !important;max-width:calc(100vw - 24px) !important;box-sizing:border-box !important;padding:14px !important;border-radius:28px !important;gap:10px !important;display:flex !important;flex-direction:column !important;align-items:stretch !important;background:color-mix(in srgb,var(--drawer) 45%,transparent) !important;-webkit-backdrop-filter:blur(26px) saturate(160%) !important;backdrop-filter:blur(26px) saturate(160%) !important;border:1px solid rgba(255,255,255,.35) !important;box-shadow:0 18px 40px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.4) !important}
+#drawerDock .music-pop .music-btn,#floatDock .fd-btn{width:100% !important;min-height:64px !important;height:auto !important;padding:0 18px !important;border-radius:22px !important;border:1.5px solid rgba(255,255,255,.7) !important;background:rgba(255,255,255,.55) !important;color:var(--ink) !important;font:700 18px/1.2 var(--display) !important;text-shadow:0 1px 2px rgba(0,0,0,.22) !important;justify-content:center !important;box-shadow:0 4px 12px rgba(0,0,0,.12) !important;transition:background .2s var(--ease) !important}
+#drawerDock .music-pop .music-btn:hover,#floatDock .fd-btn:hover{background:rgba(255,255,255,.8) !important}
+#floatDock .fd-btn.on{background:var(--court) !important;color:#fff !important;border-color:transparent !important}
+#floatDock .fd-grip{display:none !important}
+#drawerDock .music-pop .music-info{color:var(--ink);font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+html:not([data-theme="dark"]) #drawerDock .music-pop .music-btn,html:not([data-theme="dark"]) #floatDock .fd-btn{background:rgba(255,255,255,.78) !important;border-color:rgba(255,255,255,.95) !important}
+html[data-theme="dark"] #drawerDock .music-pop .music-btn,html[data-theme="dark"] #floatDock .fd-btn{background:rgba(255,255,255,.12) !important;border-color:rgba(255,255,255,.35) !important}
+
+/* Sembunyikan judul "Menu" dan tombol × pada panel dock; panel tetap bisa ditutup dengan menekan tombol aktifnya atau klik di luar */
+.drawer .drawer-head{display:none !important}
+
+/* Pintasan muncul di samping dock, sama seperti panel lain, dan tidak bisa digeser */
+#floatDock{top:92px !important;right:82px !important;left:auto !important;bottom:auto !important;transform:none !important;height:auto !important;max-height:calc(100vh - 112px) !important;overflow-y:auto !important}
+#floatDock.fd-off{transform:none !important}
+
+/* Susunan tombol Pintasan: ikon + label dalam satu baris, seperti tombol panel Musik */
+#floatDock .fd-btn{display:flex !important;flex-direction:row !important;align-items:center !important;justify-content:flex-start !important;gap:14px !important;min-height:56px !important;font-size:17px !important}
+#floatDock .fd-btn .fd-lbl{flex:1;text-align:center;margin-right:36px}
+#floatDock .fd-btn svg{flex:0 0 24px;width:24px !important;height:24px !important}
+#floatDock .fd-logo{align-self:center;margin:4px 0 0 !important}
+.drawer{border-radius:28px !important;border:1px solid rgba(255,255,255,.35) !important;background:color-mix(in srgb,var(--drawer) 45%,transparent) !important;-webkit-backdrop-filter:blur(26px) saturate(160%) !important;backdrop-filter:blur(26px) saturate(160%) !important;padding:6px !important;box-shadow:0 18px 40px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.4) !important}
+.drawer .drawer-sec{border-bottom:0 !important;padding:12px 10px !important}
+.drawer .drawer-sec h3{display:none !important}
+
+#floatDock #fdMenu,#floatDock #fdLogin{display:none !important}
+#drawerDock .music-bar.open .music-pop{right:calc(100% + 4px) !important}
+
+#drawerDock .music-bar{position:static !important}
+#drawerDock .music-bar.open .music-pop{top:0 !important;bottom:auto !important;right:calc(100% + 4px) !important;left:auto !important;transform:none !important}
+html:not([data-theme="dark"]) #floatDock .fd-btn svg{color:#000 !important;stroke:#000 !important}
+html:not([data-theme="dark"]) #floatDock .fd-btn.on svg{stroke:#fff !important}
+
+/* === Warna dock + popup seragam (terang & gelap) + ikon tombol === */
+html{--pop-bg:rgba(246,248,247,.88);--pop-ink:#0b1a18;--pop-btn:rgba(255,255,255,.82);--pop-line:rgba(255,255,255,.9);--pop-act:#0b1a18;--pop-act-ink:#fff}
+html[data-theme="dark"]{--pop-bg:rgba(14,28,27,.9);--pop-ink:#fff;--pop-btn:rgba(255,255,255,.12);--pop-line:rgba(255,255,255,.35);--pop-act:#fff;--pop-act-ink:#0b1a18}
+#drawerDock.drawer-dock,.drawer,#floatDock,#drawerDock .music-bar.open .music-pop{background:var(--pop-bg) !important;color:var(--pop-ink) !important;border:1px solid var(--pop-line) !important;-webkit-backdrop-filter:blur(26px) saturate(160%) !important;backdrop-filter:blur(26px) saturate(160%) !important}
+#drawerDock .dk,#drawerDock .dk-lbl,#drawerDock .dk-ic,.drawer,.drawer label,.drawer h3,.drawer-sec{color:var(--pop-ink) !important}
+#drawerDock .dk[aria-pressed="true"]{background:var(--pop-act) !important;color:var(--pop-act-ink) !important}
+#drawerDock .dk[aria-pressed="true"] .dk-lbl,#drawerDock .dk[aria-pressed="true"] .dk-ic{color:var(--pop-act-ink) !important}
+#floatDock .fd-btn,#floatDock .fd-btn svg{color:var(--pop-ink) !important}
+#floatDock .fd-btn svg{stroke:var(--pop-ink) !important}
+#drawerDock .music-pop .music-btn,#floatDock .fd-btn,.drawer button:not(.close-btn):not(.sw){background:var(--pop-btn) !important;border:1.5px solid var(--pop-line) !important;color:var(--pop-ink) !important}
+#drawerDock #musicOne .dk-ic{color:var(--pop-ink) !important;background:var(--pop-ink) !important}
+#drawerDock .music-pop .music-btn,.drawer button:is(#layHp,#layWide,#pngBtn,#histSaveBtn,#histBtn,#remindBtn,#themeBtn,#thirdBtn,#clearScoreBtn,#oddBye,#oddPlay,#viewList,#viewFull,#langBtn,#accentReset,#pdfBtn,#menuLogin){display:inline-flex !important;align-items:center;justify-content:center;gap:10px}
+#layHp::before{content:"";flex:0 0 20px;width:20px;height:20px;display:inline-block;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='2' width='10' height='20' rx='2'/%3E%3Cpath d='M11 18h2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='2' width='10' height='20' rx='2'/%3E%3Cpath d='M11 18h2'/%3E%3C/svg%3E") center/contain no-repeat}
+#layWide::before{content:"";flex:0 0 20px;width:20px;height:20px;display:inline-block;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='3' width='20' height='14' rx='2'/%3E%3Cpath d='M8 21h8M12 17v4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='3' width='20' height='14' rx='2'/%3E%3Cpath d='M8 21h8M12 17v4'/%3E%3C/svg%3E") center/contain no-repeat}
+#pngBtn::before{content:"";flex:0 0 20px;width:20px;height:20px;display:inline-block;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='M21 15l-5-5L5 21'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='M21 15l-5-5L5 21'/%3E%3C/svg%3E") center/contain no-repeat}
+#histSaveBtn::before{content:"";flex:0 0 20px;width:20px;height:20px;display:inline-block;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3h11l3 3v15H5z'/%3E%3Cpath d='M8 3v6h7V3M8 21v-7h8v7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3h11l3 3v15H5z'/%3E%3Cpath d='M8 3v6h7V3M8 21v-7h8v7'/%3E%3C/svg%3E") center/contain no-repeat}
+#histBtn::before{content:"";flex:0 0 20px;width:20px;height:20px;display:inline-block;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat}
+#remindBtn::before{content:"";flex:0 0 20px;width:20px;height:20px;display:inline-block;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4'/%3E%3C/svg%3E") center/contain no-repeat}
+#themeBtn::before{content:"";flex:0 0 20px;width:20px;height:20px;display:inline-block;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/%3E%3C/svg%3E") center/contain no-repeat}
+#thirdBtn::before{content:"";flex:0 0 20px;width:20px;height:20px;display:inline-block;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3'/%3E%3C/svg%3E") center/contain no-repeat}
+#clearScoreBtn::before{content:"";flex:0 0 20px;width:20px;height:20px;display:inline-block;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 11v6M14 11v6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 11v6M14 11v6'/%3E%3C/svg%3E") center/contain no-repeat}
+#oddBye::before{content:"";flex:0 0 20px;width:20px;height:20px;display:inline-block;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4l10 8-10 8zM19 4v16'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4l10 8-10 8zM19 4v16'/%3E%3C/svg%3E") center/contain no-repeat}
+#oddPlay::before{content:"";flex:0 0 20px;width:20px;height:20px;display:inline-block;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4l14 8-14 8z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4l14 8-14 8z'/%3E%3C/svg%3E") center/contain no-repeat}
+#viewList::before{content:"";flex:0 0 20px;width:20px;height:20px;display:inline-block;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01'/%3E%3C/svg%3E") center/contain no-repeat}
+#viewFull::before{content:"";flex:0 0 20px;width:20px;height:20px;display:inline-block;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1'/%3E%3C/svg%3E") center/contain no-repeat}
+#langBtn::before{content:"";flex:0 0 20px;width:20px;height:20px;display:inline-block;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'/%3E%3C/svg%3E") center/contain no-repeat}
+#accentReset::before{content:"";flex:0 0 20px;width:20px;height:20px;display:inline-block;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5'/%3E%3C/svg%3E") center/contain no-repeat}
+#pdfBtn::before{content:"";flex:0 0 20px;width:20px;height:20px;display:inline-block;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z'/%3E%3Cpath d='M14 3v5h5M9 14h6M9 17h4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z'/%3E%3Cpath d='M14 3v5h5M9 14h6M9 17h4'/%3E%3C/svg%3E") center/contain no-repeat}
+#menuLogin::before{content:"";flex:0 0 20px;width:20px;height:20px;display:inline-block;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E") center/contain no-repeat}
+#mPlay::before{content:"";flex:0 0 20px;width:20px;height:20px;display:inline-block;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4l14 8-14 8z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4l14 8-14 8z'/%3E%3C/svg%3E") center/contain no-repeat}
+#mNext::before{content:"";flex:0 0 20px;width:20px;height:20px;display:inline-block;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4l10 8-10 8zM19 4v16'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4l10 8-10 8zM19 4v16'/%3E%3C/svg%3E") center/contain no-repeat}
+#muteBtn::before{content:"";flex:0 0 20px;width:20px;height:20px;display:inline-block;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* Panel Musik berada di dalam dock (blur tidak menumpuk), jadi diberi isi solid agar sama dengan popup lain */
+#drawerDock .music-bar.open .music-pop{background:var(--pop-bg) !important}
+
+html{--pop-solid:rgba(246,248,247,.97)}
+html[data-theme="dark"]{--pop-solid:rgba(14,28,27,.97)}
+#drawerDock .music-bar.open .music-pop{background:var(--pop-solid) !important}
+
+.dk-ic[data-ic="chat"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z'/%3E%3C/svg%3E")}
+#floatDock,#floatToggle{display:none !important}
+.drawer .pg-go{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.drawer .pg-go .fd-btn{display:flex !important;flex-direction:row !important;align-items:center;justify-content:flex-start;gap:14px;width:100% !important;min-height:56px;padding:0 18px;border-radius:22px;font:700 16px/1.2 var(--display);cursor:pointer;position:static}
+.drawer .pg-go .fd-btn svg{flex:0 0 24px;width:24px;height:24px;fill:none;stroke:currentColor !important;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.drawer .pg-go .fd-btn .fd-lbl{flex:1;text-align:center;margin-right:36px}
+.drawer .pg-go .fd-btn.on{background:var(--pop-act) !important;color:var(--pop-act-ink) !important}
+html{--pop-ink:#000}
+html[data-theme="dark"]{--pop-ink:#fff}
+.drawer .pg-go .fd-btn{color:var(--pop-ink) !important}
+.drawer .pg-go .fd-btn.on{color:var(--pop-act-ink) !important}
+
+.dk-ic[data-ic="bracket"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='3' width='6' height='5' rx='1'/%3E%3Crect x='2' y='16' width='6' height='5' rx='1'/%3E%3Crect x='16' y='9.5' width='6' height='5' rx='1'/%3E%3Cpath d='M8 5.5h3v13H8M11 12h5'/%3E%3C/svg%3E")}
+.dk-ic[data-ic="gear"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1'/%3E%3C/svg%3E")}
+#drawerDock .dk-lbl{line-height:1.1;white-space:normal}
+.drawer .drawer-sec[data-ic="0"]{display:flex;flex-direction:column;gap:10px}
+.drawer .drawer-sec[data-ic="0"] .pg-go,.drawer .drawer-sec[data-ic="0"] > .row:not(.page-switch){display:grid !important;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.drawer .drawer-sec[data-ic="0"] .pg-go .fd-btn,.drawer .drawer-sec[data-ic="0"] > .row:not(.page-switch) .opt,.drawer .drawer-sec[data-ic="0"] #oddBye,.drawer .drawer-sec[data-ic="0"] #oddPlay{min-height:60px;height:60px;padding:0 12px;border-radius:20px;font:700 14px/1.15 var(--display);display:inline-flex !important;align-items:center;justify-content:center;gap:8px;text-align:center;width:100% !important;margin:0}
+.drawer .drawer-sec[data-ic="0"] .pg-go .fd-btn .fd-lbl{flex:0 1 auto;margin:0}
+.drawer .drawer-sec[data-ic="0"] .pg-go .fd-btn svg{flex:0 0 22px;width:22px;height:22px}
+.drawer .drawer-sec[data-ic="0"] .row.page-switch{display:grid !important;grid-template-columns:repeat(5,1fr);gap:8px;margin:0}
+.drawer .drawer-sec[data-ic="0"] .row.page-switch .opt{width:100%;aspect-ratio:1;height:auto;min-height:0;padding:0;border-radius:50%}
+.drawer .drawer-sec[data-ic="0"] #oddLabel{margin:4px 0 0;font:600 13px/1.35 var(--font)}
+.drawer .drawer-sec[data-ic="0"] #oddLabel + .row{display:grid !important;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+#chatScrim{inset:auto !important;top:92px !important;right:82px !important;left:auto !important;bottom:auto !important;padding:0 !important;background:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;display:block !important;pointer-events:none;z-index:45}
+#chatScrim[hidden]{display:none !important}
+#chatScrim .chat-box{pointer-events:auto;width:340px !important;max-width:calc(100vw - 24px);height:min(520px,calc(100vh - 112px)) !important;border-radius:28px !important;background:var(--pop-bg) !important;color:var(--pop-ink) !important;border:1px solid var(--pop-line) !important;-webkit-backdrop-filter:blur(26px) saturate(160%) !important;backdrop-filter:blur(26px) saturate(160%) !important;box-shadow:0 18px 40px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.4) !important}
+#chatScrim .chat-form input{background:var(--pop-btn) !important;color:var(--pop-ink) !important;border:1.5px solid var(--pop-line) !important}
+#chatScrim #chatClose{display:none !important}
+#drawerDock.drawer-dock .dk-lbl{font-size:10px !important;letter-spacing:-.01em;max-width:100%;overflow-wrap:anywhere}
+#drawerDock.drawer-dock .dk-lbl{overflow-wrap:normal !important;word-break:normal !important}
+#drawerDock.drawer-dock .dk{padding-left:3px !important;padding-right:3px !important}
+#drawerDock.drawer-dock #dk0{font-size:8.5px !important;text-overflow:clip !important;overflow:visible !important;max-width:none !important;letter-spacing:-.02em}
+.drawer .color-item input[type="color"]{border-radius:999px !important;height:40px !important;padding:3px !important;overflow:hidden}
+.drawer .color-item input[type="color"]::-webkit-color-swatch-wrapper{padding:0;border-radius:999px}
+.drawer .color-item input[type="color"]::-webkit-color-swatch{border:0;border-radius:999px}
+.drawer .color-item input[type="color"]::-moz-color-swatch{border:0;border-radius:999px}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -1877,8 +1989,6 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
 <button id="floatToggle" type="button" aria-expanded="false" aria-controls="floatDock" aria-label="Buka pintasan" title="Pintasan (Tab)" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
 <nav id="floatDock" class="notranslate" translate="no" aria-label="Pintasan cepat" hidden>
   <span class="fd-grip" id="fdGrip" title="Seret untuk memindahkan" aria-hidden="true"><svg viewBox="0 0 12 22" fill="currentColor"><circle cx="3" cy="4" r="1.6"/><circle cx="9" cy="4" r="1.6"/><circle cx="3" cy="11" r="1.6"/><circle cx="9" cy="11" r="1.6"/><circle cx="3" cy="18" r="1.6"/><circle cx="9" cy="18" r="1.6"/></svg></span>
-  <button class="fd-btn" id="fdTournament" type="button" title="Halaman turnamen" aria-label="Halaman turnamen"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg><span class="fd-lbl">Turnamen</span></button>
-  <button class="fd-btn" id="fdBracket" type="button" title="Halaman bagan" aria-label="Halaman bagan"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="9.5" width="6" height="5" rx="1"/><path d="M8 5.5h3v13H8M11 12h5"/></svg><span class="fd-lbl">Bagan</span></button>
   <button class="fd-btn" id="fdMenu" type="button" title="Menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
   <button class="fd-btn" id="fdChat" type="button" title="Chat" aria-label="Chat"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="fd-badge" id="chatBadge" hidden>0</span><span class="fd-lbl">Chat</span></button>
   <button class="fd-btn" id="fdLogin" type="button" title="Masuk" aria-label="Masuk"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="fd-lbl">Masuk</span></button>
@@ -1895,13 +2005,11 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
   </div>
 </div>
   <nav class="drawer-dock notranslate" id="drawerDock" translate="no" aria-label="Kategori menu">
-    <button class="dk" data-dk="0" type="button" aria-pressed="true"><span class="dk-bub"><span class="dk-ic" data-ic="0"></span></span><span class="dk-ic" data-ic="0"></span><span class="dk-lbl" id="dk0"></span></button>
-    <button class="dk" data-dk="1" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="1"></span></span><span class="dk-ic" data-ic="1"></span><span class="dk-lbl" id="dk1"></span></button>
+    <button class="dk" data-dk="0" type="button" aria-pressed="true"><span class="dk-bub"><span class="dk-ic" data-ic="bracket"></span></span><span class="dk-ic" data-ic="bracket"></span><span class="dk-lbl" id="dk0"></span></button>
     <button class="dk" data-dk="2" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="2"></span></span><span class="dk-ic" data-ic="2"></span><span class="dk-lbl" id="dk2"></span></button>
-    <button class="dk" data-dk="3" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="3"></span></span><span class="dk-ic" data-ic="3"></span><span class="dk-lbl" id="dk3"></span></button>
     <button class="dk" data-dk="4" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="4"></span></span><span class="dk-ic" data-ic="4"></span><span class="dk-lbl" id="dk4"></span></button>
-    <button class="dk" data-dk="5" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="5"></span></span><span class="dk-ic" data-ic="5"></span><span class="dk-lbl" id="dk5"></span></button>
-    <button class="dk" id="dkShortcut" data-dk="6" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="6"></span></span><span class="dk-ic" data-ic="6"></span><span class="dk-lbl">Pintasan</span></button>
+    <button class="dk" data-dk="5" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="gear"></span></span><span class="dk-ic" data-ic="gear"></span><span class="dk-lbl" id="dk5"></span></button>
+    <button class="dk" id="dkShortcut" data-dk="6" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="chat"></span></span><span class="dk-ic" data-ic="chat"></span><span class="dk-lbl">Chat</span></button>
     <div class="music-bar" id="musicBar" role="group" aria-label="Musik">
     <button class="dk" id="musicOne" type="button" aria-expanded="false" aria-label="Musik" title="Musik"><span class="dk-bub"><span class="dk-ic" data-ic="music"></span></span><span class="dk-ic" data-ic="music"></span><span class="dk-lbl">Musik</span></button>
     <div class="music-pop" id="musicPop">
@@ -1921,6 +2029,14 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
   </div>
   <div class="drawer-sec" data-ic="0">
     <h3 id="pagesSec"></h3>
+    <div class="pg-go">
+      <button class="fd-btn" id="fdTournament" type="button" title="Halaman turnamen" aria-label="Halaman turnamen"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg><span class="fd-lbl">Turnamen</span></button>
+      <button class="fd-btn" id="fdBracket" type="button" title="Halaman bagan" aria-label="Halaman bagan"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="9.5" width="6" height="5" rx="1"/><path d="M8 5.5h3v13H8M11 12h5"/></svg><span class="fd-lbl">Bagan</span></button>
+    </div>
+    <div class="row">
+      <button class="opt" id="viewList" type="button" aria-pressed="false"></button>
+      <button class="opt" id="viewFull" type="button" aria-pressed="false"></button>
+    </div>
     <div class="row page-switch" id="pageRow">
       <button class="opt" data-page="0" type="button" aria-pressed="true">1</button>
       <button class="opt" data-page="1" type="button" aria-pressed="false">2</button>
@@ -1928,12 +2044,10 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
       <button class="opt" data-page="3" type="button" aria-pressed="false">4</button>
       <button class="opt" data-page="4" type="button" aria-pressed="false">5</button>
     </div>
-  </div>
-  <div class="drawer-sec" data-ic="1">
-    <h3>Tampilan layar</h3>
+    <label class="spaced" id="oddLabel"></label>
     <div class="row">
-      <button class="opt" id="layHp" type="button" aria-pressed="false">HP</button>
-      <button class="opt" id="layWide" type="button" aria-pressed="false">Laptop / Tab</button>
+      <button class="opt" id="oddBye" type="button" aria-pressed="true"></button>
+      <button class="opt" id="oddPlay" type="button" aria-pressed="false"></button>
     </div>
   </div>
   <div class="drawer-sec" data-ic="2">
@@ -1943,26 +2057,17 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
       <button class="opt wide" id="histSaveBtn" type="button">Simpan riwayat</button>
       <button class="opt wide" id="histBtn" type="button">Riwayat</button>
       <button class="opt wide" id="remindBtn" type="button" aria-pressed="false">Pengingat: Off</button>
-      <button class="opt wide" id="themeBtn" type="button" aria-pressed="false"></button>
       <button class="opt wide" id="thirdBtn" type="button" aria-pressed="false"></button>
       <button class="opt wide" id="clearScoreBtn" type="button"></button>
-    </div>
-  </div>
-  <div class="drawer-sec" data-ic="3">
-    <h3 id="buildSec"></h3>
-    <label class="spaced" id="oddLabel"></label>
-    <div class="row">
-      <button class="opt" id="oddBye" type="button" aria-pressed="true"></button>
-      <button class="opt" id="oddPlay" type="button" aria-pressed="false"></button>
     </div>
   </div>
   <div class="drawer-sec" data-ic="4">
     <h3 id="viewSec"></h3>
     <div class="row">
-      <button class="opt" id="viewList" type="button" aria-pressed="false"></button>
-      <button class="opt" id="viewFull" type="button" aria-pressed="false"></button>
+      <button class="opt" id="layHp" type="button" aria-pressed="false">HP</button>
+      <button class="opt" id="layWide" type="button" aria-pressed="false">Laptop / Tab</button>
     </div>
-    <button class="opt wide" id="langBtn" type="button"></button>
+    <button class="opt wide" id="themeBtn" type="button" aria-pressed="false"></button>
     <label class="spaced" id="colorLabel"></label>
     <div class="color-grid">
       <label class="color-item"><input id="accentPick" type="color" value="#06d6a0"><span id="cAccent"></span></label>
@@ -1977,6 +2082,7 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
   </div>
   <div class="drawer-sec" data-ic="5">
     <h3 id="actSec"></h3>
+    <button class="opt wide" id="langBtn" type="button"></button>
     <button class="opt wide primary" id="pdfBtn" type="button"></button>
     <button class="opt wide" id="menuLogin" type="button"></button>
   </div>
@@ -3517,22 +3623,6 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
       if (!w) { window.alert(lang === "en" ? "Allow pop-ups to open the tab." : "Izinkan pop-up agar tab terbuka."); return; }
       w.document.open();
       w.document.write(`<!doctype html><html lang="${lang === "en" ? "en" : "id"}" data-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${lang === "en" ? "Combined final" : "Final gabungan"}</title>${styles}</head><body style="padding:24px;background:${theme === "dark" ? "#0F2623" : "#E9EFEC"};color:${theme === "dark" ? "#f4ece3" : "#0B1F1C"}"><div id="zoomBar" style="position:sticky;top:0;z-index:10;display:flex;gap:8px;align-items:center;margin-bottom:12px"><button type="button" id="zOut" style="padding:8px 14px;border-radius:999px;border:0;font-weight:700;cursor:pointer">−</button><span id="zVal" style="min-width:56px;text-align:center;font-weight:700">100%</span><button type="button" id="zIn" style="padding:8px 14px;border-radius:999px;border:0;font-weight:700;cursor:pointer">+</button><button type="button" id="zReset" style="padding:8px 14px;border-radius:999px;border:0;font-weight:700;cursor:pointer">${lang === "en" ? "Reset zoom" : "Atur ulang zoom"}</button></div><style>#zWrap *:not(.champion):not(.champion *):not(.stage-badge):not(.q-tag){color:${theme === "dark" ? "#f4ece3" : "#0B1F1C"} !important}body,body *{color:${theme === "dark" ? "#f4ece3" : "#0B1F1C"}}.am-expand-btn,.am-expand-btn *{display:none}#zWrap .q-tag{display:inline-block;margin-right:6px;padding:3px 8px;border-radius:999px;font-family:var(--display);font-size:12px;font-weight:800;letter-spacing:.04em;vertical-align:middle;text-shadow:none}#zWrap .q-tag{background:#00544D !important;color:#ffffff !important}#zWrap .q-tag.qt-A{background:#3C85D4 !important;color:#FFFFFF !important}#zWrap .q-tag.qt-B{background:#7FAD80 !important;color:#0B1F1C !important}#zWrap .q-tag.qt-C{background:#E0A526 !important;color:#0B1F1C !important}#zWrap .q-tag.qt-D{background:#D9577F !important;color:#FFFFFF !important}
-/* === Samakan semua popup dengan gaya panel Musik (gambar 1) === */
-#drawerDock .music-bar.open .music-pop,#floatDock{width:340px !important;max-width:calc(100vw - 24px) !important;box-sizing:border-box !important;padding:14px !important;border-radius:28px !important;gap:10px !important;display:flex !important;flex-direction:column !important;align-items:stretch !important;background:color-mix(in srgb,var(--drawer) 45%,transparent) !important;-webkit-backdrop-filter:blur(26px) saturate(160%) !important;backdrop-filter:blur(26px) saturate(160%) !important;border:1px solid rgba(255,255,255,.35) !important;box-shadow:0 18px 40px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.4) !important}
-#drawerDock .music-pop .music-btn,#floatDock .fd-btn{width:100% !important;min-height:64px !important;height:auto !important;padding:0 18px !important;border-radius:22px !important;border:1.5px solid rgba(255,255,255,.7) !important;background:rgba(255,255,255,.55) !important;color:var(--ink) !important;font:700 18px/1.2 var(--display) !important;text-shadow:0 1px 2px rgba(0,0,0,.22) !important;justify-content:center !important;box-shadow:0 4px 12px rgba(0,0,0,.12) !important;transition:background .2s var(--ease) !important}
-#drawerDock .music-pop .music-btn:hover,#floatDock .fd-btn:hover{background:rgba(255,255,255,.8) !important}
-#floatDock .fd-btn.on{background:var(--court) !important;color:#fff !important;border-color:transparent !important}
-#floatDock .fd-grip{display:none !important}
-#drawerDock .music-pop .music-info{color:var(--ink);font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.2)}
-html:not([data-theme="dark"]) #drawerDock .music-pop .music-btn,html:not([data-theme="dark"]) #floatDock .fd-btn{background:rgba(255,255,255,.78) !important;border-color:rgba(255,255,255,.95) !important}
-html[data-theme="dark"] #drawerDock .music-pop .music-btn,html[data-theme="dark"] #floatDock .fd-btn{background:rgba(255,255,255,.12) !important;border-color:rgba(255,255,255,.35) !important}
-
-/* Sembunyikan judul "Menu" dan tombol × pada panel dock; panel tetap bisa ditutup dengan menekan tombol aktifnya atau klik di luar */
-.drawer .drawer-head{display:none !important}
-
-/* Pintasan muncul di samping dock, sama seperti panel lain, dan tidak bisa digeser */
-#floatDock{top:92px !important;right:82px !important;left:auto !important;bottom:auto !important;transform:none !important;height:auto !important;max-height:calc(100vh - 112px) !important;overflow-y:auto !important}
-#floatDock.fd-off{transform:none !important}
 </style><div id="zWrap" style="transform-origin:0 0">${clone.outerHTML}</div><script>(function(){var z=1,w=document.getElementById("zWrap"),v=document.getElementById("zVal");function ap(){w.style.transform="scale("+z+")";w.style.marginBottom=(w.scrollHeight*(z-1))+"px";w.style.marginRight=(w.scrollWidth*(z-1))+"px";v.textContent=Math.round(z*100)+"%";}function st(n){z=Math.max(0.5,Math.min(2.5,Math.round(n*100)/100));ap();}document.getElementById("zIn").onclick=function(){st(z+0.1);};document.getElementById("zOut").onclick=function(){st(z-0.1);};document.getElementById("zReset").onclick=function(){st(1);};document.addEventListener("wheel",function(e){if(e.ctrlKey){e.preventDefault();st(z+(e.deltaY<0?0.1:-0.1));}},{passive:false});})();<\/script></body></html>`);
       w.document.close();
       return;
@@ -5750,7 +5840,7 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     set("buildSec", t.buildSec);
     { const cb = document.getElementById("clearScoreBtn"); if (cb) cb.textContent = t === T.en ? "Reset all scores" : "Reset semua skor"; }
     { const ml = document.getElementById("menuLogin"); if (ml) ml.textContent = t === T.en ? "Sign in" : "Masuk"; }
-    { const dl = t === T.en ? ["Pages","Screen","Features","Bracket","View","Actions","Shortcut"] : ["Halaman","Layar","Fitur","Bagan","Tampilan","Aksi","Pintasan"]; dl.forEach((x, i) => { const el = document.getElementById("dk" + i); if (el) el.textContent = x; }); const sc = document.querySelector("#dkShortcut .dk-lbl"); if (sc) sc.textContent = dl[6]; }
+    { const dl = t === T.en ? ["Bracket settings","Screen","Features","Bracket","View","Settings","Chat"] : ["Pengaturan bagan","Layar","Fitur","Bagan","Tampilan","Setting","Chat"]; dl.forEach((x, i) => { const el = document.getElementById("dk" + i); if (el) el.textContent = x; }); const sc = document.querySelector("#dkShortcut .dk-lbl"); if (sc) sc.textContent = dl[6]; }
     // Label tombol pintasan (dok melayang) ikut bahasa yang dipilih.
     { const fl = t === T.en ? { fdTournament: "Tournament", fdBracket: "Bracket", fdChat: "Chat", fdLogin: "Log in" } : { fdTournament: "Turnamen", fdBracket: "Bagan", fdChat: "Chat", fdLogin: "Masuk" };
       Object.keys(fl).forEach(id => { const b = document.getElementById(id); if (!b) return; const lb = b.querySelector(".fd-lbl"); if (lb) lb.textContent = fl[id]; b.title = fl[id]; b.setAttribute("aria-label", fl[id]); }); }
@@ -6166,7 +6256,7 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
   // Klik berikutnya membuka panel lagi.
   btns.forEach((b, i) => b.addEventListener("click", () => {
     if (b.id === "musicOne") return; // tombol musik punya penanganan sendiri
-    if (b.id === "dkShortcut") { window.padelCloseOthers && window.padelCloseOthers("shortcut"); window.padelToggleShortcut(b); return; }
+    if (b.id === "dkShortcut") { const cs0 = document.getElementById("chatScrim"); if (cs0 && !cs0.hidden) { cs0.hidden = true; return; } window.padelCloseOthers && window.padelCloseOthers("chat"); const fc = document.getElementById("fdChat"); fc && fc.click(); return; }
     window.padelCloseOthers && window.padelCloseOthers("menu");
     const isOpen = drawer.classList.contains("open");
     if (isOpen && current === i) { const cm = document.getElementById("closeMenu"); cm && cm.click(); apply(-1); return; }
@@ -6251,6 +6341,7 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     if (keep !== "music") closeMusicPop();
     if (keep !== "menu") closeMenuPanel();
     if (keep !== "shortcut" && window.padelHideShortcut) window.padelHideShortcut();
+    if (keep !== "chat") { const cs = document.getElementById("chatScrim"); if (cs) cs.hidden = true; }
   };
   function toggleShortcut(sb){
     if (!visible) {
