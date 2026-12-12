@@ -568,7 +568,7 @@ body.view-full .third-area{margin-top:30px}
 .alpha-row input{width:100%;accent-color:var(--ok)}
 .alpha-row output{text-align:right;font-variant-numeric:tabular-nums}
 .board-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:0 0 16px;padding:0 4px 6px}
-.clock{display:flex;flex-direction:column;line-height:1.15}
+.clock,#footerText{display:flex;flex-direction:column;line-height:1.15}
 .clock-time{font:800 28px/1 var(--display);font-variant-numeric:tabular-nums}
 .clock-date{font-size:13px;opacity:.85}
 .loc{display:flex;align-items:center;gap:8px;flex:1;min-width:180px;font:800 18px/1 var(--display);text-transform:uppercase}
@@ -1424,6 +1424,116 @@ html body :not([data-theme="dark"]) > #clockTime, html body #clockTime, html bod
 #chatToast.show{transform:translate(-50%,0)}
 #chatToast b{font:800 12px/1 var(--display);letter-spacing:.06em;display:block;margin-bottom:4px;opacity:.85}
 .drawer-sec[hidden]{display:none !important}
+
+/* Stage: A kiri atas, B kanan atas, C kiri bawah, D kanan bawah. Klasemen semua stage di bawah. */
+.am-stages{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 24px;align-items:start;width:100%}
+.am-stages .am-stage{margin:0}
+.am-stages .am-wrap{grid-template-columns:minmax(0,1fr)}
+.am-standings-all{margin:28px 0 40px;width:100%}
+.am-standings-all > .stage-badge{justify-self:start}
+.am-stand-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 24px;align-items:start}
+.am-stand-grid .am-side{position:static}
+.bracket:has(> .am-stages){flex-direction:column;align-items:stretch;min-width:0}
+.bracket > .am-stages, .bracket > .am-standings-all{width:100%;flex:none}
+@media (max-width:760px){.am-stages,.am-stand-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Garis pemisah antar stage: satu garis horizontal dan satu vertikal yang saling bertemu di tengah. */
+.am-stages{position:relative;row-gap:0}
+.am-stages .am-stage{padding-bottom:0}
+.am-stages .am-sep-h{grid-column:1 / -1;height:2px;margin:26px 0;background:rgba(127,127,127,.4);border-radius:2px}
+.am-stages .am-sep-v{position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:rgba(127,127,127,.4);border-radius:2px;pointer-events:none}
+@media (max-width:760px){.am-stages .am-sep-v{display:none}}
+
+/* Warna tiap stage: A biru, B hijau sage, C kuning, D merah muda. */
+html body .am-stages > section.am-stage:nth-of-type(1) > .stage-badge{background:#3C85D4 !important;color:#FFFFFF !important}
+html body .am-stages > section.am-stage:nth-of-type(2) > .stage-badge{background:#7FAD80 !important;color:#0B1F1C !important}
+html body .am-stages > section.am-stage:nth-of-type(3) > .stage-badge{background:#E0A526 !important;color:#0B1F1C !important}
+html body .am-stages > section.am-stage:nth-of-type(4) > .stage-badge{background:#D9577F !important;color:#FFFFFF !important}
+
+/* Warna label stage di final: A biru, B hijau, C kuning, D merah muda (tema terang dan gelap). Judul ronde di tengah. */
+html body #bracket .q-tag.qt-A, html body #boardSection #bracket .match-cell .q-tag.qt-A, html[data-theme="dark"] body #boardSection #bracket .match-cell .q-tag.qt-A{background:#3C85D4 !important;color:#FFFFFF !important}
+html body #bracket .q-tag.qt-B, html body #boardSection #bracket .match-cell .q-tag.qt-B, html[data-theme="dark"] body #boardSection #bracket .match-cell .q-tag.qt-B{background:#7FAD80 !important;color:#0B1F1C !important}
+html body #bracket .q-tag.qt-C, html body #boardSection #bracket .match-cell .q-tag.qt-C, html[data-theme="dark"] body #boardSection #bracket .match-cell .q-tag.qt-C{background:#E0A526 !important;color:#0B1F1C !important}
+html body #bracket .q-tag.qt-D, html body #boardSection #bracket .match-cell .q-tag.qt-D, html[data-theme="dark"] body #boardSection #bracket .match-cell .q-tag.qt-D{background:#D9577F !important;color:#FFFFFF !important}
+html body #bracket .am-round h3, html body .am-round > h3{text-align:center;font-size:22px !important;margin:0 0 10px}
+
+/* Kotak skor Americano/RR tidak terlalu transparan; kotak ronde dibuat melengkung. */
+html body #amScrim .dialog{background:var(--night) !important;opacity:1 !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html body .am-round{border-radius:22px}
+
+/* Dok menu: vertikal, dari atas ke bawah, di bagian atas panel menu. */
+.drawer-dock{position:sticky;top:12px;bottom:auto;left:auto;right:auto;margin:12px 16px 14px;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;padding:8px;border-radius:24px;z-index:2}
+.drawer-dock .dk{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:12px;padding:10px 14px;width:100%;border-radius:16px}
+.drawer-dock .dk-lbl{font-size:14px;letter-spacing:0;max-width:none;text-align:left}
+.drawer-dock .dk-ic{width:20px;height:20px}
+.drawer-dock .dk-bub{display:none}
+.drawer-dock .dk[aria-pressed="true"]{background:var(--court);color:#FFFFFF}
+
+/* Tombol menu dihilangkan. Dok kategori berada di luar panel dan membuka menu sesuai kategori. */
+#menuBtn{display:none !important}
+#drawerDock.drawer-dock{position:fixed;left:12px;top:50%;transform:translateY(-50%);margin:0;width:auto;max-height:calc(100vh - 40px);overflow:visible;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;padding:8px;border-radius:24px;z-index:35;background:color-mix(in srgb,var(--drawer) 50%,transparent)}
+#drawerDock.drawer-dock .dk{flex-direction:column;justify-content:center;gap:4px;padding:10px 10px;width:76px;border-radius:16px}
+#drawerDock.drawer-dock .dk-lbl{font-size:11px;text-align:center}
+#drawerDock.drawer-dock .dk-ic{width:22px;height:22px}
+#drawerDock.drawer-dock .dk-bub{display:none}
+
+/* Dok di kanan atas, di bawah tombol bantuan. Panel fitur keluar di sisi kiri dok. */
+#drawerDock.drawer-dock{top:150px !important;right:16px !important;left:auto !important;bottom:auto !important;transform:none !important}
+.drawer{top:150px !important;bottom:auto !important;right:112px !important;left:auto !important;height:calc(100vh - 170px) !important;width:min(360px,calc(100vw - 150px)) !important;border-radius:24px;border:1px solid rgba(255,255,255,.2)}
+
+/* Dok kapsul, lebih kecil, naik ke atas. Panel keluar di sisi kirinya. Tombol bantuan dan chat juga dikecilkan. */
+#drawerDock.drawer-dock{top:92px !important;right:14px !important;padding:6px !important;border-radius:999px !important;gap:2px !important}
+#drawerDock.drawer-dock .dk{width:56px !important;padding:8px 4px !important;border-radius:999px !important}
+#drawerDock.drawer-dock .dk-lbl{font-size:10px !important}
+#drawerDock.drawer-dock .dk-ic{width:18px !important;height:18px !important}
+.drawer{top:92px !important;right:82px !important;height:calc(100vh - 112px) !important}
+#floatToggle{width:44px !important;height:44px !important}
+#floatToggle svg{width:20px !important;height:20px !important}
+
+/* Footer putih. Tombol Fitur (Simpan PNG, Riwayat, Pengingat, Mode gelap) disusun mendatar. */
+html body footer#footerText[id], html:not([data-theme="dark"]) body footer#footerText[id]{color:#FFFFFF !important;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+/* Tombol melayang: transparan, ikon putih */
+/* Tombol melayang sudah dipindah ke menu */
+#floatToggle{display:none !important}
+.dk-ic[data-ic="6"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")}
+#shortcutBtn::before{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/contain no-repeat}
+/* Perluas klasemen dan final gabungan */
+.am-standings-all,.am-final{position:relative}
+.am-expand-btn{position:absolute;top:10px;right:10px;z-index:5;width:30px;height:30px;padding:6px;display:grid;place-items:center;border:0;border-radius:8px;background:rgba(127,127,127,.18);color:inherit;cursor:pointer}
+.am-expand-btn svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.am-expanded{position:fixed !important;inset:12px !important;z-index:60;overflow:auto !important;margin:0 !important;padding:20px !important;border-radius:24px;background:var(--drawer,#0B1F1C);box-shadow:0 20px 60px rgba(0,0,0,.45);width:auto !important;max-width:none !important}
+.am-expanded .am-expand-btn{position:fixed;top:24px;right:24px}
+/* Tombol melayang: kaca transparan seperti dock, warna ikon mengikuti tema */
+#floatToggle{background:color-mix(in srgb,var(--drawer) 45%,transparent) !important;color:#0B1F1C !important;border:1px solid rgba(255,255,255,.35) !important;box-shadow:0 8px 20px rgba(0,0,0,.18) !important;-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%)}
+[data-theme="dark"] #floatToggle{color:#FFFFFF !important}
+/* Menu: kotak menyesuaikan isinya */
+.drawer{height:auto !important;max-height:calc(100vh - 112px) !important}
+/* Dock menu: mode HP di bawah layar, mode Laptop/Tab tetap di posisi semula */
+body.lay-phone #drawerDock.drawer-dock{top:auto !important;bottom:12px !important;left:50% !important;right:auto !important;transform:translateX(-50%) !important;flex-direction:row !important;width:auto !important;max-height:none !important;border-radius:999px !important;padding:6px !important;gap:2px !important;overflow:visible}
+body.lay-phone #drawerDock .dk{width:auto !important;min-width:48px;padding:6px 4px !important;border-radius:999px !important;flex-direction:column !important}
+body.lay-phone #drawerDock .dk-lbl{font-size:10px !important}
+body.lay-phone .drawer{top:84px !important;bottom:auto !important;left:8px !important;right:8px !important;width:auto !important;max-height:calc(100vh - 84px - 96px) !important;height:auto !important}
+/* Pintasan (dock melayang): satu kolom ke bawah, kotak sesuai isi */
+#floatDock{flex-direction:column !important;align-items:stretch !important;border-radius:24px !important;padding:8px !important;width:max-content;height:auto !important;gap:4px !important}
+#floatDock .fd-btn{width:44px;height:44px}
+/* Americano: papan memakai panjang dan sudut membulat seperti kotak papan */
+html body #boardSection:has(.am-stages), html body #boardSection:has(.am-round){width:1192px !important;max-width:none !important;min-width:1192px;flex:none;border-radius:24px !important;overflow:visible}
+@media (max-width:600px){html body #boardSection:has(.am-stages), html body #boardSection:has(.am-round){width:342px !important;min-width:342px;max-width:none !important}}
+html body #boardSection:has(.am-stages) .am-stages, html body #boardSection:has(.am-round) .am-stages{min-width:0;max-width:100%}
+.drawer-sec[data-ic="2"] > div{display:grid !important;grid-template-columns:1fr;gap:8px}
+.drawer-sec[data-ic="2"] > div > .opt{width:100% !important;min-height:46px;margin:0;padding:8px 12px;white-space:normal;line-height:1.2;font-size:15px;display:flex;align-items:center;justify-content:flex-start;gap:10px;text-align:left;background:transparent !important;color:#0B1F1C}
+[data-theme="dark"] .drawer-sec[data-ic="2"] > div > .opt{color:#FFFFFF}
+.drawer-sec[data-ic="2"] > div > .opt::before{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--bi) center/contain no-repeat;mask:var(--bi) center/contain no-repeat}
+#pngBtn{--bi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='M21 15l-5-5L5 21'/%3E%3C/svg%3E")}
+#histSaveBtn{--bi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z'/%3E%3Cpath d='M17 21v-8H7v8M7 3v5h8'/%3E%3C/svg%3E")}
+#histBtn{--bi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E")}
+#remindBtn{--bi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0'/%3E%3C/svg%3E")}
+#themeBtn{--bi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/%3E%3C/svg%3E")}
+#thirdBtn{--bi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3'/%3E%3C/svg%3E")}
+#clearScoreBtn{--bi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3C/svg%3E")}
+/* Riwayat: panel turun dari atas */
+#histScrim:not([hidden]) .dialog{animation:histSlide .35s ease-out}
+@keyframes histSlide{from{transform:translateY(-60px);opacity:0}to{transform:none;opacity:1}}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -1656,8 +1766,18 @@ html body :not([data-theme="dark"]) > #clockTime, html body #clockTime, html bod
     <form class="chat-form" id="chatForm"><input id="chatInput" type="text" maxlength="1000" autocomplete="off" placeholder="Tulis pesan"><button type="submit" id="chatSend">Kirim</button></form>
   </div>
 </div>
+  <nav class="drawer-dock" id="drawerDock" aria-label="Kategori menu">
+    <button class="dk" data-dk="0" type="button" aria-pressed="true"><span class="dk-bub"><span class="dk-ic" data-ic="0"></span></span><span class="dk-ic" data-ic="0"></span><span class="dk-lbl" id="dk0"></span></button>
+    <button class="dk" data-dk="1" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="1"></span></span><span class="dk-ic" data-ic="1"></span><span class="dk-lbl" id="dk1"></span></button>
+    <button class="dk" data-dk="2" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="2"></span></span><span class="dk-ic" data-ic="2"></span><span class="dk-lbl" id="dk2"></span></button>
+    <button class="dk" data-dk="3" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="3"></span></span><span class="dk-ic" data-ic="3"></span><span class="dk-lbl" id="dk3"></span></button>
+    <button class="dk" data-dk="4" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="4"></span></span><span class="dk-ic" data-ic="4"></span><span class="dk-lbl" id="dk4"></span></button>
+    <button class="dk" data-dk="5" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="5"></span></span><span class="dk-ic" data-ic="5"></span><span class="dk-lbl" id="dk5"></span></button>
+    <button class="dk" id="dkShortcut" data-dk="6" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="6"></span></span><span class="dk-ic" data-ic="6"></span><span class="dk-lbl">Pintasan</span></button>
+  </nav>
 <div class="drawer-scrim" id="drawerScrim"></div>
 <aside class="drawer" id="drawer" aria-label="Menu">
+
   <div class="drawer-head">
     <h2 id="menuTitle"></h2>
     <button class="close-btn" id="closeMenu" type="button">×</button>
@@ -1687,6 +1807,8 @@ html body :not([data-theme="dark"]) > #clockTime, html body #clockTime, html bod
       <button class="opt wide" id="histBtn" type="button">Riwayat</button>
       <button class="opt wide" id="remindBtn" type="button" aria-pressed="false">Pengingat: Off</button>
       <button class="opt wide" id="themeBtn" type="button" aria-pressed="false"></button>
+      <button class="opt wide" id="thirdBtn" type="button" aria-pressed="false"></button>
+      <button class="opt wide" id="clearScoreBtn" type="button"></button>
     </div>
   </div>
   <div class="drawer-sec" data-ic="3">
@@ -1703,7 +1825,6 @@ html body :not([data-theme="dark"]) > #clockTime, html body #clockTime, html bod
       <button class="opt" id="viewList" type="button" aria-pressed="false"></button>
       <button class="opt" id="viewFull" type="button" aria-pressed="false"></button>
     </div>
-    <button class="opt wide" id="thirdBtn" type="button" aria-pressed="false"></button>
     <button class="opt wide" id="langBtn" type="button"></button>
     <label class="spaced" id="colorLabel"></label>
     <div class="color-grid">
@@ -1720,17 +1841,8 @@ html body :not([data-theme="dark"]) > #clockTime, html body #clockTime, html bod
   <div class="drawer-sec" data-ic="5">
     <h3 id="actSec"></h3>
     <button class="opt wide primary" id="pdfBtn" type="button"></button>
-    <button class="opt wide" id="clearScoreBtn" type="button"></button>
-      <button class="opt wide" id="menuLogin" type="button"></button>
+    <button class="opt wide" id="menuLogin" type="button"></button>
   </div>
-  <nav class="drawer-dock" id="drawerDock" aria-label="Kategori menu">
-    <button class="dk" data-dk="0" type="button" aria-pressed="true"><span class="dk-bub"><span class="dk-ic" data-ic="0"></span></span><span class="dk-ic" data-ic="0"></span><span class="dk-lbl" id="dk0"></span></button>
-    <button class="dk" data-dk="1" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="1"></span></span><span class="dk-ic" data-ic="1"></span><span class="dk-lbl" id="dk1"></span></button>
-    <button class="dk" data-dk="2" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="2"></span></span><span class="dk-ic" data-ic="2"></span><span class="dk-lbl" id="dk2"></span></button>
-    <button class="dk" data-dk="3" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="3"></span></span><span class="dk-ic" data-ic="3"></span><span class="dk-lbl" id="dk3"></span></button>
-    <button class="dk" data-dk="4" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="4"></span></span><span class="dk-ic" data-ic="4"></span><span class="dk-lbl" id="dk4"></span></button>
-    <button class="dk" data-dk="5" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="5"></span></span><span class="dk-ic" data-ic="5"></span><span class="dk-lbl" id="dk5"></span></button>
-  </nav>
 </aside>
 
 <div class="scrim" id="scrim" hidden>
@@ -2690,11 +2802,20 @@ html body :not([data-theme="dark"]) > #clockTime, html body #clockTime, html bod
   function tournamentHtml(){
     amTeams = {};
     if (!S.split){ amSetStage(0); return amBlock(S.n); }
-    let html = S.split.counts.map((c, si) => {
+    // Susunan: A kiri atas, B kanan atas, C kiri bawah, D kanan bawah. Klasemen semua stage di bawah.
+    const asides = [];
+    const stages = S.split.counts.map((c, si) => {
       amSetStage(si + 1);
-      return `<section class="am-stage"><h2 class="stage-badge">STAGE ${"ABCD"[si]}</h2>${amBlock(c)}</section>`;
-    }).join("");
+      const blk = amBlock(c).replace(/<aside class="am-side">[\s\S]*?<\/aside>/g, m => { asides.push(m); return ""; });
+      return `<section class="am-stage"><h2 class="stage-badge">STAGE ${"ABCD"[si]}</h2>${blk}</section>`;
+    });
     amSetStage(0);
+    const en = lang === "en";
+    const sepH = '<div class="am-sep-h" aria-hidden="true"></div>';
+    const sepV = '<div class="am-sep-v" aria-hidden="true"></div>';
+    const grid = stages.length === 4 ? [stages[0], stages[1], sepH, stages[2], stages[3]].join("") : stages.join("");
+    let html = `<div class="am-stages">${grid}${stages.length === 4 ? sepV : ""}</div>`;
+    html += `<section class="am-standings-all"><h2 class="stage-badge">${en ? "Standings" : "Klasemen"}</h2><div class="am-stand-grid">${asides.join("")}</div></section>`;
     if (S.split.counts.length === 4) html += amFinalHtml();
     return html;
   }
@@ -2737,7 +2858,7 @@ html body :not([data-theme="dark"]) > #clockTime, html body #clockTime, html bod
     amTeams[`5|2|0`] = wrap(FI);
     const card = (r, m, pair) => {
       const sc = scoreOf(r, m), ready = !!pair;
-      const nm = i => (i == null ? (en ? "Waiting" : "Menunggu") : `<span class="q-tag">${"ABCD"[Math.floor(i / 2)]}${i % 2 + 1}</span>${esc(amFinNames[i])}`);
+      const nm = i => (i == null ? (en ? "Waiting" : "Menunggu") : `<span class="q-tag qt-${"ABCD"[Math.floor(i / 2)]}">${"ABCD"[Math.floor(i / 2)]}${i % 2 + 1}</span>${esc(amFinNames[i])}`);
       const a = pair ? pair[0] : null, b = pair ? pair[1] : null;
       const key = `am:5:${r}:${m}`;
       return `<div class="match-wrap">${miHtml(key)}<div class="match" role="button" tabindex="0"${ready ? ` data-amopen="${r}|${m}|5"` : ""}><div class="team"><span class="name"${ready ? ` data-amteam="${r}|${m}|0|5" role="button" tabindex="0"` : ""}>${nm(a)}</span><span class="sc">${sc[0] ?? "–"}</span></div><div class="team"><span class="name"${ready ? ` data-amteam="${r}|${m}|1|5" role="button" tabindex="0"` : ""}>${nm(b)}</span><span class="sc">${sc[1] ?? "–"}</span></div></div></div>`;
@@ -2745,7 +2866,7 @@ html body :not([data-theme="dark"]) > #clockTime, html body #clockTime, html bod
     const col = (title, cells) => `<div class="round"><div class="round-title">${title}</div><div class="slot-col">${cells}</div></div>`;
     const champ = winOf(2, 0);
     const champBox = `<div class="champion${champ != null ? " celebrate" : ""}"><div class="label">${en ? "Champion" : "Juara"}</div><div class="winner">${champ != null ? esc(amFinNames[champ]) : (en ? "Not yet" : "Belum ada")}</div></div>`;
-    const html = `<section class="am-stage am-final"><h2 class="stage-badge">Final gabungan</h2><div class="am-final-row">`
+    const html = `<section class="am-stage am-final"><button class="am-expand-btn" type="button" aria-expanded="false" aria-label="${en ? 'Expand' : 'Perluas'}" title="${en ? 'Expand' : 'Perluas'}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><h2 class="stage-badge">Final gabungan</h2><div class="am-final-row">`
       + col(en ? "Quarterfinal" : "Perempat final", QF.map((p, m) => cell(card(0, m, p), false, true, m)).join(""))
       + col("Semifinal", SF.map((p, m) => cell(card(1, m, p), true, true, m)).join(""))
       + col("Final", cell(card(2, 0, FI), true, true, 0, true))
@@ -3253,7 +3374,24 @@ html body :not([data-theme="dark"]) > #clockTime, html body #clockTime, html bod
     try { await navigator.clipboard.writeText(link); window.alert((lang === "en" ? "Link copied:\n" : "Tautan disalin:\n") + link); }
     catch (e) { window.prompt(lang === "en" ? "Share link:" : "Tautan bersama:", link); }
   });
+  // Perluas klasemen dan final gabungan: panel melebar menutupi layar, klik lagi untuk kembali.
+  // Perluas final gabungan: dibuka di tab baru dengan gaya yang sama.
   document.addEventListener("click", e => {
+    const xb = e.target.closest(".am-expand-btn");
+    if (xb) {
+      const sec = xb.closest("section");
+      const styles = [...document.querySelectorAll("style, link[rel=stylesheet]")].map(n => n.outerHTML).join("");
+      const clone = sec.cloneNode(true);
+      clone.querySelectorAll(".am-expand-btn").forEach(n => n.remove());
+      clone.classList.remove("am-expanded");
+      const theme = document.documentElement.getAttribute("data-theme") || "light";
+      const w = window.open("", "_blank");
+      if (!w) { window.alert(lang === "en" ? "Allow pop-ups to open the tab." : "Izinkan pop-up agar tab terbuka."); return; }
+      w.document.open();
+      w.document.write(`<!doctype html><html lang="id" data-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Final gabungan</title>${styles}</head><body style="padding:24px;background:var(--drawer,#0B1F1C)">${clone.outerHTML}</body></html>`);
+      w.document.close();
+      return;
+    }
     const b = e.target.closest(".exp-btn");
     if (b) openExpanded(b.dataset.exp, b);
   });
@@ -3661,10 +3799,18 @@ html body :not([data-theme="dark"]) > #clockTime, html body #clockTime, html bod
   document.getElementById("oddPlay").addEventListener("click", () => setOddMode("play"));
 
   // Reset skor keseluruhan: skor di semua halaman dan semua tahap dihapus, nama pemain tetap.
+  // Konfirmasi dengan dua kali klik (window.confirm bisa diblokir di pratinjau).
+  let resetArmed = null;
   document.getElementById("clearScoreBtn").addEventListener("click", () => {
+    const cb = document.getElementById("clearScoreBtn");
     const en = typeof lang !== "undefined" && lang === "en";
-    const msg = en ? "Reset ALL scores on all pages and stages? Player names stay." : "Reset SEMUA skor di semua halaman dan tahap? Nama pemain tetap.";
-    if (!window.confirm(msg)) return;
+    if (!resetArmed) {
+      const orig = cb.textContent;
+      cb.textContent = en ? "Tap again to confirm" : "Klik lagi untuk konfirmasi";
+      resetArmed = setTimeout(() => { resetArmed = null; cb.textContent = orig; }, 3000);
+      return;
+    }
+    clearTimeout(resetArmed); resetArmed = null;
     try {
       const keys = [];
       for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf("padelState") === 0) keys.push(k); }
@@ -5682,7 +5828,7 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
         if(!hasText) continue;
         const cs=getComputedStyle(el);
         if(cs.display==="none" || cs.visibility==="hidden") continue;
-        if(el.closest(".art-bg,.gate-art,.wl-hero,.wl-photo,.hero,.clock")) continue;
+        if(el.closest(".art-bg,.gate-art,.wl-hero,.wl-photo,.hero,.clock,#footerText")) continue;
         const bg=bgOf(el); if(!bg) continue;
         const fg=parse(cs.color); if(!fg) continue;
         const fgB = blend(fg, bg);
@@ -5719,7 +5865,15 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     btns.forEach((b, k) => b.setAttribute("aria-pressed", k === i ? "true" : "false"));
     drawer.scrollTop = 0;
   }
-  btns.forEach((b, i) => b.addEventListener("click", () => apply(current === i ? -1 : i)));
+  // Klik kategori: panel terbuka dan menampilkan bagian itu. Klik kategori yang sama saat terbuka: panel ditutup.
+  // Klik berikutnya membuka panel lagi.
+  btns.forEach((b, i) => b.addEventListener("click", () => {
+    if (b.id === "dkShortcut") { window.padelToggleShortcut(b); return; }
+    const isOpen = drawer.classList.contains("open");
+    if (isOpen && current === i) { const cm = document.getElementById("closeMenu"); cm && cm.click(); apply(-1); return; }
+    if (!isOpen) { const mb = document.getElementById("menuBtn"); mb && mb.click(); }
+    apply(i);
+  }));
   apply(-1);
 })();
 </script>
@@ -5784,6 +5938,20 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
   });
 
   $("menuLogin") && $("menuLogin").addEventListener("click", () => { $("authBtn") && $("authBtn").click(); });
+  // Pintasan dipindah ke menu Fitur. Tombol melayang disembunyikan, dock muncul dekat tombol Pintasan.
+  function toggleShortcut(sb){
+    if (!visible) {
+      const sr = sb.getBoundingClientRect();
+      const dw = dock.offsetWidth || 300, dh = dock.offsetHeight || 60;
+      let x = sr.left - dw - 10 < 8 ? sr.right + 10 : sr.left - dw - 10;
+      let y = sr.top + sr.height / 2 - dh / 2;
+      x = clamp(x, 8, innerWidth - dw - 8); y = clamp(y, 8, innerHeight - dh - 8);
+      dock.style.left = x + "px"; dock.style.top = y + "px";
+      dock.style.transformOrigin = "0 0";
+    }
+    setVisible(!visible);
+  }
+  window.padelToggleShortcut = toggleShortcut;
   tog.addEventListener("click", () => {
     if (tog.dataset.justDragged === "1") { tog.dataset.justDragged = ""; return; }
     if (!visible) anchorDock();
@@ -5810,7 +5978,11 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
   }
   try {
     const tp = JSON.parse(localStorage.getItem("padelToggPos") || "null");
+    // Posisi awal: di bawah dock menu, bisa dipindahkan lagi.
+    const dk = document.getElementById("drawerDock");
+    const dkr = dk && dk.getBoundingClientRect();
     if (tp) placeToggle(tp.x, tp.y);
+    else if (dkr && dkr.height) placeToggle(dkr.left, dkr.bottom + 12);
     else placeToggle(innerWidth - 72, innerHeight - 72);
   } catch (e) {}
   let tDrag = null, tMoved = false;
