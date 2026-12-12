@@ -598,6 +598,10 @@ body.view-full .third-area{margin-top:30px}
 .spin-stage{position:relative}
 .spin-pop{position:absolute;left:50%;top:50%;width:min(340px,100%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;font:800 clamp(24px,5vw,38px)/1.1 var(--display);text-align:center;color:#002421;background:hsl(var(--wh,40) 85% 62%);box-shadow:0 18px 40px rgba(0,0,0,.45);pointer-events:none;z-index:5;overflow-wrap:anywhere;animation:spinIn .25s var(--ease) both}
 .spin-pop[hidden]{display:none}
+.spin-body .spin-next{grid-column:1 / -1;}
+.spin-next{text-align:center;font:800 22px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
+.spin-pop-tag{display:block;width:100%;font:800 24px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;opacity:.9;margin-bottom:6px}
+.spin-pop > span{display:block;width:100%;font:800 40px/1.15 var(--display);overflow-wrap:anywhere}
 .page-load{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:rgba(0,36,33,.82);backdrop-filter:blur(4px)}
 .page-load[hidden]{display:none}
 .pl-box{display:flex;flex-direction:column;align-items:center;gap:10px;color:#ffffff}
@@ -1540,6 +1544,12 @@ body.lay-phone .am-final-row{grid-template-columns:repeat(5,230px);overflow-x:au
 .am-final-row .round.mirror .match-cell.has-out::after{right:auto;left:0}
 .am-final-row .round.mirror .vb{right:auto;left:0}
 .am-final-row .match-cell.both-in::after{content:"";position:absolute;right:0;top:50%;width:14px;height:2px;margin-top:calc(var(--mid-y,0px) - 1px);background:var(--line)}
+/* Final gabungan: baris jadwal dibuat muat di kolomnya agar tidak menimpa kartu dan garis. */
+.am-final-row .match-wrap{min-width:0;max-width:100%}
+.am-final-row .mi{width:100%;min-width:0;max-width:100%;height:auto;min-height:36px;flex-wrap:wrap;justify-content:center;gap:2px 6px;padding:4px 6px;box-sizing:border-box;overflow:hidden}
+.am-final-row .mi-date{flex-wrap:wrap;justify-content:center;gap:2px 4px;margin:0;max-width:100%}
+.am-final-row .mi-date-sel,.am-final-row .mi select,.am-final-row .mi input{font-size:11px !important;padding:2px 2px;min-width:0;max-width:100%}
+.am-final-row .mi input[type=time]{width:auto;max-width:6em}
 /* Klasemen: juara 1 emas, juara 2 perak */
 .am-side .am-table tbody tr:nth-child(1) td{background:#D4AF37 !important;color:#1A1400 !important;font-weight:800}
 .am-side .am-table tbody tr:nth-child(2) td{background:#C9CED6 !important;color:#14181E !important;font-weight:800}
@@ -1963,6 +1973,7 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
       <button class="tool-btn" id="rosterPair" type="button" aria-pressed="false"></button>
       <button class="tool-btn" id="rosterReset" type="button"></button>
       <button class="tool-btn" id="rosterCustom" type="button"></button>
+      <button class="tool-btn" id="rosterImport" type="button">Impor</button>
     </div>
     <div class="roster-list" id="rosterList"></div>
     <div class="stage-row">
@@ -2009,6 +2020,7 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
       <span class="round-name" id="spinCount"></span>
     </div>
     <div class="spin-body">
+      <div class="spin-next" id="spinNext" aria-live="polite"></div>
       <label class="spin-lbl" id="spinLbl" for="spinInput"></label>
       <div class="spin-left">
       <p class="spin-note" id="spinNote" hidden></p>
@@ -2211,30 +2223,22 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
       authIn: "Masuk", authOut: "Keluar", authTitle: "Masuk ke akun", authEmailLbl: "Email", authPassLbl: "Kata sandi (minimal 6 karakter)", authLogin: "Masuk", authSignup: "Daftar", authClose: "Tutup",
       authFill: "Isi email dan kata sandi.", authShort: "Kata sandi minimal 6 karakter.", authCheck: "Akun dibuat. Cek email Anda, lalu klik tautan konfirmasi sebelum masuk.", authFail: "Gagal. Coba lagi.", authNoConfig: "Login belum tersedia (pustaka tidak termuat).",
       helpItems: [
-        ["Membuat bagan", "Jumlah tim diatur di Daftar pemain: tekan Daftar pemain, lalu Custom pemain untuk memilih jumlah tim dan mode ganda atau solo. Tekan Selesai untuk membuat bagan. Jumlah tim bisa dari 1 sampai 50."],
-        ["Halaman 1 sampai 5", "Ada 5 halaman bagan. Pilih nomor 1 sampai 5 di atas tombol zoom atau di menu. Setiap halaman punya nama, tim, pemain, skor, stage, juara 3, jam, dan lokasi sendiri."],
-        ["Mengisi skor", "Klik kotak pertandingan untuk membuka papan skor. Tekan tanda plus untuk menambah poin dan tanda minus untuk mengurangi. Pemenang ditentukan otomatis sesuai aturan padel."],
+        ["Langkah 1: Buat daftar pemain", "Tekan Daftar pemain di atas bagan. Tekan Custom pemain untuk mengatur jumlah tim (1 sampai 50) dan mode Ganda atau Solo, lalu tekan Terapkan. Tekan Selesai untuk memasukkan daftar ke bagan."],
+        ["Langkah 2: Ketik nama", "Klik kolom nama. Teks default seperti Pemain A1 langsung hilang, jadi kamu bisa langsung mengetik. Tekan Enter untuk pindah ke pemain berikutnya: di Solo ke baris bawah, di Ganda ke pasangannya. Tombol G untuk jenis kelamin, R untuk rank."],
+        ["Impor dari Google Sheets atau Excel", "Di Daftar pemain, tekan Impor. Pilih file CSV, atau tempel data langsung dari Google Sheets atau Excel. Mode Solo: satu kolom nama. Mode Ganda: dua kolom per baris untuk satu pasangan. Baris judul seperti nama atau pemain otomatis dilewati. Untuk file Excel, simpan dulu sebagai CSV."],
+        ["Acak dan Reset", "Acak mengocok urutan pemain. Reset pemain mengembalikan nama ke awal. Jika Tim pasangan aktif, dua pemain dalam satu tim tetap bersama saat diacak."],
+        ["Pilih tipe dan format", "Di aturan turnamen, pilih tipe seperti Americano, Mexicano, Round Robin, atau Tim. Untuk Round Robin Opsi A, setiap laga best of 3 dan jumlah ronde bisa diatur, misalnya 3 ronde. Opsi B memakai target poin per laga."],
+        ["Batas waktu per laga", "Di format pertandingan, nyalakan timer jika setiap laga punya batas waktu, misalnya 15 menit. Tekan Mulai di kartu laga untuk menjalankan timer."],
+        ["Bagi stage A sampai D", "Di Daftar pemain, pilih 2 stage (A-B) atau 4 stage (A-D). Setiap stage punya bagan dan klasemennya sendiri. Stage C dan D tampil di bawah stage A dan B."],
+        ["Isi skor", "Klik kotak laga untuk membuka papan skor. Tekan plus untuk menambah poin dan minus untuk mengurangi. Pemenang dihitung otomatis. Skor yang lebih tinggi berwarna emas."],
         ["Langsung menang", "Tahan nama tim selama 1 detik untuk langsung menjadikannya pemenang."],
-        ["Mengganti nama tim", "Klik dua kali nama tim atau judul untuk mengubahnya. Untuk tim dari daftar pemain, ubah namanya di Daftar pemain lalu tekan Selesai lagi."],
-        ["Daftar pemain", "Tekan tombol Daftar pemain di atas bagan. Isi nama setiap pemain. Mode ganda berisi dua pemain per tim, mode solo satu pemain. Tekan Selesai untuk memasukkan daftar ke bagan dan ke roda Spin."],
-        ["Gender dan rank", "Tombol G untuk memilih laki-laki atau perempuan. Tombol R untuk memilih rank Bronze, Silver, Gold, atau Platinum. Logonya muncul di samping nama pemain."],
-        ["Acak, Reset, dan Tim pasangan", "Di Daftar pemain ada tombol Acak untuk mengacak pemain dan Reset pemain untuk mengembalikan nama ke awal. Tim pasangan: jika aktif, dua pemain dalam satu tim tetap bersama saat Acak, sehingga yang berpindah hanya posisi tim."],
-        ["Spin", "Tombol Spin di samping Daftar pemain membuka roda undian. Nama dari daftar pemain yang sudah Selesai masuk ke roda, dan kamu juga bisa mengetik nama sendiri sampai 100 nama. Tekan Putar: nama yang terpilih masuk ke posisi bagan berikutnya dari atas ke bawah, lalu hilang dari roda."],
-        ["Kategori umur", "Tombol Junior, Dewasa, dan Veteran di atas tombol zoom menyala saat diklik, sebagai penanda saja. Klik lagi untuk mematikannya. Bagan dan nama pemain tidak berubah."],
-        ["Perbesar", "Tombol plus dan minus memperbesar atau memperkecil bagan. Tombol Atur ulang kembali ke ukuran awal."],
-        ["Bagan lengkap dan daftar pemain", "Di menu, pilih Bagan lengkap untuk melihat semua babak sekaligus, atau Daftar pemain untuk melihat daftar tim. Jika stage A dan B aktif, daftar dipisah per stage."],
-        ["Tim ganjil", "Jika jumlah tim tidak pas pangkat 2, pilih Lolos otomatis atau Babak penyisihan di menu."],
-        ["Undo dan Redo", "Tombol Undo dan Redo di atas bagan membatalkan dan mengulang perubahan: skor, nama, daftar pemain, stage, serta jam dan court. Shortcut: Ctrl+Z untuk undo, Ctrl+Y atau Ctrl+Shift+Z untuk redo. Riwayat dipisah per halaman, dan tidak aktif saat kursor ada di kolom isian."],
-        ["Ekspor PDF", "Di menu, tekan Ekspor PDF untuk menyimpan seluruh bagan jadi satu file PDF. Walau sedang membuka Daftar pemain, PDF tetap berisi bagan lengkap. Jika gagal, pilih Cetak ke PDF lalu simpan sebagai PDF."],
-        ["Penyimpanan otomatis", "Bagan, skor, dan daftar pemain tersimpan otomatis di browser ini. Data tidak ikut ke perangkat lain."],
-        ["Tanggal pertandingan", "Di atas oval jam dan court ada tiga pilihan tanggal: hari, bulan, dan tahun. Gulir atau pilih dari daftarnya. Isi awalnya tanggal hari ini. Tiap pertandingan punya tanggal sendiri dan ikut tercetak di PDF."],
-        ["Jam dan court", "Setiap kotak pertandingan punya oval berisi jam dan nomor court. Jam awalnya mengikuti waktu sekarang. Ketuk jam untuk mengubahnya, dan pilih court 1 sampai 20. Tiap pertandingan dan tiap halaman punya jam dan court sendiri."],
-        ["Jadwal pertandingan", "Di atas kotak bagan ada kolom Jadwal pertandingan. Ketuk lalu tulis jadwal, misalnya tanggal dan jam main. Tiap halaman punya jadwal sendiri, dan ikut tercetak di PDF."],
-        ["Jam, tanggal, dan lokasi", "Di atas bagan ada jam dan tanggal yang berjalan langsung sesuai wilayah perangkatmu. Di sebelahnya ada kolom Lokasi: ketuk lalu tulis nama tempat. Tiap halaman punya lokasi sendiri."],
-        ["Stage A dan B", "Di Daftar pemain ada tombol A dan B. Tekan A atau B untuk membagi bagan jadi dua: STAGE A di kiri, STAGE B di kanan, final di tengah, dan juara di bawah final. Tim A adalah separuh pertama daftar. Tekan Hapus stage untuk kembali ke bagan biasa. Membagi atau menghapus stage mengulang skor di halaman itu."],
-        ["Juara 3", "Di menu, tekan Tampilkan juara 3 untuk memunculkan perebutan tempat ketiga di bawah bagan. Tekan lagi untuk menyembunyikan. Pilihan ini tersimpan per halaman."],
-        ["Warna", "Di menu, bagian Warna, ada empat kotak: Tema (warna tombol dan aksen), Kotak bagan (warna kotak pertandingan), Oval jam, dan Oval court (warna oval di atas kotak). Garis kotak selalu putih. Warna tulisan di kotak berganti otomatis: gelap kalau latar terang, dan putih kalau latar gelap. Penggeser Transparan membuat kotak bagan, kotak jam, dan kotak court makin bening saat digeser ke kanan. Ketuk kotaknya lalu pilih warna. Tekan Kembalikan semua warna untuk reset."],
-        ["Bahasa dan mode gelap", "Di menu, pilih tombol Bahasa untuk ganti Indonesia dan English, atau Mode gelap untuk tampilan gelap."],
+        ["Klasemen", "Setiap stage punya klasemen sendiri. Juara 1 berwarna emas dan juara 2 berwarna perak."],
+        ["Final gabungan", "Dua teratas dari setiap stage masuk ke Final gabungan. Semifinal kiri dan kanan bertemu di final tengah. Tekan tombol perluas di pojok kanan atas untuk membuka tab baru. Di tab itu ada zoom: tombol minus, plus, Atur ulang zoom, atau Ctrl sambil scroll."],
+        ["Spin: undi pemain", "Tombol Spin di samping Daftar pemain membuka roda undian. Teks Berikutnya menunjukkan stage tempat pemain berikutnya akan masuk. Tekan Putar: pemain yang terpilih muncul di pop-up berlabel STAGE, lalu masuk ke kotak pertandingan. Di mode ganda, aktifkan Keep pairs untuk memutar per pasangan. Reset mengembalikan daftar awal."],
+        ["Logo dan nama turnamen", "Tekan judul atau nama turnamen untuk mengubahnya. Di dialog nama, pilih logo turnamen. Logo tampil di samping judul bagan."],
+        ["Tombol ? dan menu", "Tombol ? membuka panduan ini. Dock di bawah berisi Pintasan untuk membuka atau menutup dock kecil, dan menu lain. Di menu juga ada pilihan bahasa Indonesia atau English, tema terang atau gelap, dan suara on atau off."],
+        ["Riwayat", "Tombol Riwayat membuka panel yang turun dari atas. Di sana ada catatan perubahan yang pernah dilakukan."],
+        ["Undo dan Redo", "Tombol Undo dan Redo membatalkan atau mengulang perubahan skor dan nama. Shortcut: Ctrl+Z untuk undo, Ctrl+Y atau Ctrl+Shift+Z untuk redo."]
       ]
     },
     en: {
@@ -2274,30 +2278,22 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
       authIn: "Log in", authOut: "Log out", authTitle: "Log in to your account", authEmailLbl: "Email", authPassLbl: "Password (at least 6 characters)", authLogin: "Log in", authSignup: "Sign up", authClose: "Close",
       authFill: "Enter email and password.", authShort: "Password must be at least 6 characters.", authCheck: "Account created. Check your email and click the confirmation link before logging in.", authFail: "Failed. Try again.", authNoConfig: "Login is unavailable (library did not load).",
       helpItems: [
-        ["Building a bracket", "Set the number of teams in Player list: press Player list, then Custom players to choose the number of teams and doubles or singles. Press Done to build the bracket. You can use 1 to 50 teams."],
-        ["Pages 1 to 5", "There are 5 bracket pages. Pick a number from 1 to 5 above the zoom buttons or in the menu. Each page has its own name, teams, players, scores, stage, 3rd place, time, and location."],
-        ["Enter scores", "Click a match box to open the score panel. Press plus to add a point and minus to remove one. The winner is decided automatically by padel rules."],
-        ["Win instantly", "Hold a team name for 1 second to make it the winner right away."],
-        ["Rename a team", "Double-click a team name or the title to change it. For teams from the player list, change the names in Player list and press Done again."],
-        ["Player list", "Press Player list above the bracket. Enter each player's name. Doubles has two players per team, singles has one. Press Done to put the list into the bracket and the Spin wheel."],
-        ["Gender and rank", "The G button picks male or female. The R button picks rank Bronze, Silver, Gold, or Platinum. The logos appear next to the player name."],
-        ["Shuffle, reset, and keep pairs", "In Player list there is a Shuffle button to mix the players and a Reset players button to return names to the start. Keep pairs: when on, two players in one team stay together during Shuffle, so only the team positions move."],
-        ["Spin", "The Spin button next to Player list opens a random wheel. Names from the player list that are done go into the wheel, and you can also type your own names, up to 100. Press Spin: the picked name goes into the next bracket position, from top to bottom, and leaves the wheel."],
-        ["Age groups", "The Junior, Dewasa, and Veteran buttons above the zoom buttons light up when clicked, as a marker only. Click again to turn them off. The bracket and player names do not change."],
-        ["Zoom", "The plus and minus buttons enlarge or shrink the bracket. Reset returns to the original size."],
-        ["Full bracket and player list", "In the menu, choose Full bracket to see every round at once, or Player list to see the teams. If stage A and B are on, the list is split per stage."],
-        ["Odd number of teams", "If the number of teams is not a power of 2, choose Automatic advance or Preliminary round in the menu."],
-        ["Undo and Redo", "The Undo and Redo buttons above the bracket cancel and redo changes: scores, names, player list, stage, and time and court. Shortcuts: Ctrl+Z to undo, Ctrl+Y or Ctrl+Shift+Z to redo. History is kept per page, and it is off while the cursor is in a text field."],
-        ["Export PDF", "In the menu, press Export PDF to save the whole bracket as one PDF file. Even when Player list is open, the PDF still contains the full bracket. If it fails, choose Print to PDF and save as PDF."],
-        ["Automatic saving", "The bracket, scores, and player list are saved automatically in this browser. The data does not move to other devices."],
-        ["Match date", "Above the time and court oval there are three date pickers: day, month, and year. Scroll or choose from each list. It starts with today's date. Each match has its own date, and it is included in the PDF."],
-        ["Time and court", "Every match box has an oval with its time and court number. The time starts at the current time. Tap it to change it, and pick a court from 1 to 20. Each match and each page has its own time and court."],
-        ["Match schedule", "Above the bracket box there is a Match schedule field. Tap it and type the schedule, for example the date and play times. Each page has its own schedule, and it is included in the PDF."],
-        ["Time, date, and location", "Above the bracket is a live clock and date for your device region. Next to it is a Location field: tap and type the venue. Each page has its own location."],
-        ["Stage A and B", "In Player list there are buttons A and B. Press A or B to split the bracket in two: STAGE A on the left, STAGE B on the right, the final in the middle, and the champion below the final. Team A is the first half of the list. Press Remove stage to go back to a normal bracket. Splitting or removing a stage resets the scores on that page."],
-        ["3rd place", "In the menu, press Show 3rd place to show the third-place match below the bracket. Press again to hide it. The choice is saved per page."],
-        ["Colours", "In the menu, under Colours, there are four boxes: Theme (buttons and accents), Bracket boxes (the match boxes), Time oval, and Court oval. Outlines are always white. Text colour switches automatically: dark on light backgrounds and white on dark ones. The Transparency slider makes all the boxes more see-through as you slide right. Press Reset all colours to go back."],
-        ["Language and dark mode", "In the menu, use the Language button to switch between Indonesia and English, or Dark mode for a dark display."],
+        ["Step 1: Make the player list", "Press Player list above the bracket. Press Custom players to set the number of teams (1 to 50) and Doubles or Singles mode, then press Apply. Press Done to put the list into the bracket."],
+        ["Step 2: Type names", "Click a name box. The default text such as Player A1 disappears, so you can type straight away. Press Enter to move to the next player: in Singles to the row below, in Doubles to the partner. G sets gender, R sets rank."],
+        ["Import from Google Sheets or Excel", "In Player list, press Import. Choose a CSV file, or paste data straight from Google Sheets or Excel. Singles: one name column. Doubles: two columns per row for one pair. Header rows such as name or player are skipped. For Excel files, save as CSV first."],
+        ["Shuffle and Reset", "Shuffle reorders the players. Reset players puts the names back to the start. If Keep pairs is on, two players in one team stay together while shuffling."],
+        ["Pick a type and format", "In the tournament rules, choose a type such as Americano, Mexicano, Round Robin, or Team. For Round Robin Option A, each match is best of 3 and the number of rounds can be set, for example 3 rounds. Option B uses a points target per match."],
+        ["Time limit per match", "In the match format, turn on the timer if each match has a time limit, for example 15 minutes. Press Start on a match card to run the timer."],
+        ["Split into stages A to D", "In Player list, choose 2 stages (A-B) or 4 stages (A-D). Each stage has its own bracket and standings. Stages C and D appear below A and B."],
+        ["Enter scores", "Click a match box to open the score pad. Press plus to add points and minus to remove them. The winner is worked out automatically. The higher score is shown in gold."],
+        ["Instant win", "Hold a team name for 1 second to make it the winner straight away."],
+        ["Standings", "Each stage has its own standings. Rank 1 is gold and rank 2 is silver."],
+        ["Combined final", "The top two from each stage go into the Combined final. The left and right semifinals meet in the final in the middle. Press the expand button at the top right to open a new tab. That tab has zoom: minus, plus, Reset zoom, or Ctrl with scroll."],
+        ["Spin: draw players", "The Spin button next to Player list opens the wheel. The Next label shows which stage the next player goes to. Press Spin: the picked player appears in a pop-up with the STAGE label, then goes into the match box. In Doubles, turn on Keep pairs to spin by pair. Reset puts the list back to the start."],
+        ["Logo and tournament name", "Press the title or tournament name to change it. In the name dialog, pick a tournament logo. The logo appears beside the bracket title."],
+        ["The ? button and menu", "The ? button opens this guide. The dock below has Shortcut to open or close the small dock, plus other items. The menu also has Bahasa Indonesia or English, light or dark theme, and sound on or off."],
+        ["History", "The History button opens a panel that slides down from the top, listing earlier changes."],
+        ["Undo and Redo", "Undo and Redo buttons undo or redo score and name changes. Shortcuts: Ctrl+Z for undo, Ctrl+Y or Ctrl+Shift+Z for redo."]
       ]
     }
   };
@@ -4374,7 +4370,13 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
     const el = document.getElementById("spinPtr");
     if (el) el.setAttribute("fill", `hsl(${spinHueAt(ang, spinN)} 80% 60%)`);
   }
+  function paintNext(){
+    const el = spinEl("spinNext"); if (!el) return;
+    const en = lang === "en";
+    el.textContent = `${en ? "Next" : "Berikutnya"}: STAGE ${"ABCD"[spinPickNo % 4]}`;
+  }
   function paintWheel(){
+    paintNext();
     paintSpinList();
     const t = tr();
     const names = spinEntries().map(e => e.label), n = names.length;
@@ -4397,7 +4399,7 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
         const fs = n > 60 ? 5 : n > 30 ? 7 : n > 15 ? 9 : n > 8 ? 11 : 13;
         const shortOf = t => esc(t.length > 16 ? t.slice(0, 15) + "…" : t);
         const parts = names[i].split(" / ");
-        segs += `<path d="M0 0 L${x0.toFixed(2)} ${y0.toFixed(2)} A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="hsl(${hue} 65% 82%)" stroke="#ffffff" stroke-width=".6" data-i="${i}"/>`;
+        segs += `<path d="M0 0 L${x0.toFixed(2)} ${y0.toFixed(2)} A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="hsl(${hue} 72% 74%)" stroke="#ffffff" stroke-opacity=".9" stroke-width=".8" data-i="${i}"/>`;
         const lblStyle = `font-size:${fs}px;font-family:var(--body-sport);font-weight:700`;
         if (n <= 40 && parts.length === 2) segs += `<text transform="rotate(${mid.toFixed(2)})" text-anchor="end" style="${lblStyle}" fill="#03100e"><tspan x="92" y="${(-fs * 0.55).toFixed(2)}">${shortOf(parts[0])}</tspan><tspan x="92" dy="${(fs * 1.1).toFixed(2)}">${shortOf(parts[1])}</tspan></text>`;
         else if (n <= 40) segs += `<text transform="rotate(${mid.toFixed(2)})" x="92" y="${(fs * 0.35).toFixed(2)}" text-anchor="end" style="${lblStyle}" fill="#03100e">${shortOf(names[i])}</text>`;
@@ -4419,12 +4421,14 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
       <linearGradient id="woodRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b98550"/><stop offset=".5" stop-color="#7a4a22"/><stop offset="1" stop-color="#c79a62"/></linearGradient>
       <filter id="woodGrain" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.015 0.35" numOctaves="3" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 0.32  0 0 0 0 0.18  0 0 0 0 0.06  0 0 0 -2.2 1.35"/></filter>
       <clipPath id="wheelClip"><circle r="104"/></clipPath>
+      <linearGradient id="rimG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3d38"/><stop offset="1" stop-color="#03100e"/></linearGradient>
+      <filter id="rimShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity=".35"/></filter>
       <radialGradient id="hubG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e8c08a"/><stop offset="1" stop-color="#7a4a22"/></radialGradient>
       <linearGradient id="pointerG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ffb0"/><stop offset="1" stop-color="#b8e000"/></linearGradient>
     </defs>`;
-    const wood = `<g clip-path="url(#wheelClip)"><circle r="104" fill="#ffffff"/><rect x="-110" y="-110" width="220" height="220" fill="#ffffff"/></g>`;
-    const grain = `<g clip-path="url(#wheelClip)" style="pointer-events:none"><rect x="-110" y="-110" width="220" height="220" fill="#000" filter="url(#woodGrain)" opacity=".18"/></g>`;
-    const hub = `<circle r="13" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.5"/><circle r="5" fill="#ffffff" stroke="#e2e2e2" stroke-width="1"/>`;
+    const wood = `<circle r="108" fill="url(#rimG)" filter="url(#rimShadow)"/><circle r="104" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.2"/>`;
+    const grain = "";
+    const hub = `<circle r="15" fill="#0B1F1C" stroke="#D4F53C" stroke-width="2"/><circle r="5" fill="#D4F53C"/>`;
     const pointer = `<g transform="translate(0,-88) rotate(90)"><path id="spinPtr" d="M0 0 C-6 -4 -18 -12 -23 -11 Q-26 -10 -23 -6 Q-21 -3 -22 0 Q-21 3 -23 6 Q-26 10 -23 11 C-18 12 -6 4 0 0 Z" fill="hsl(${spinHueAt(spinAngle, n)} 80% 60%)" stroke="#03100e" stroke-width="3" stroke-linejoin="round"/></g>`;
     spinEl("spinWheel").innerHTML = `${defs}${wood}<g id="spinG" style="transform:rotate(${spinAngle}deg)">${segs}${grain}</g>${hub}${pointer}`;
   }
@@ -4443,7 +4447,7 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
       if (!spinAC) spinAC = new (window.AudioContext || window.webkitAudioContext)();
       if (spinAC.state === "suspended") spinAC.resume();
       const t = spinAC.currentTime, o = spinAC.createOscillator(), gn = spinAC.createGain();
-      o.type = "square";
+      o.type = "triangle";
       o.frequency.setValueAtTime(freq || 1400, t);
       if (!freq) o.frequency.exponentialRampToValueAtTime(600, t + 0.03);
       gn.gain.setValueAtTime(0.0001, t);
@@ -4453,7 +4457,7 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
       o.start(t); o.stop(t + (freq ? 0.28 : 0.06));
     } catch (e) {}
   }
-  let spinPopT = 0, spinOrig = null, spinHalf = null, spinSeqPending = false, spinTeamPend = null;
+  let spinPickNo = 0, spinPopT = 0, spinOrig = null, spinHalf = null, spinSeqPending = false, spinTeamPend = null;
   // Bunyi "VS" ala game fighting: hentakan bas, desis noise, dan sapuan nada tinggi (dibuat di browser).
   function spinSpeak(text){
     if (localStorage.getItem("padelMute") === "1") return;
@@ -4462,7 +4466,11 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
       speechSynthesis.cancel();
       const en = lang === "en";
       const u = new SpeechSynthesisUtterance(String(text).replace(/\s+vs\.?\s+/i, en ? " versus " : " lawan "));
-      u.lang = en ? "en-US" : "id-ID"; u.rate = 0.8; u.pitch = 0.55; u.volume = 1; /* nada rendah, lambat: mendekati gaya pembaca pertandingan */
+      u.lang = en ? "en-US" : "id-ID"; u.rate = 1.1; u.pitch = 0.9; u.volume = 1; /* intonasi pembaca pertandingan: lebih cepat dan bertenaga */
+      const vs = speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith(en ? "en" : "id"));
+      /* Suara pria: cari nama suara laki-laki yang tersedia di perangkat, lalu cadangan. */
+      const pick = vs.find(v => /male|pria|david|daniel|guy|ardi|reza|bambang|mark|james/i.test(v.name) && !/female|wanita/i.test(v.name)) || vs.find(v => /natural|neural|google/i.test(v.name)) || vs[0];
+      if (pick) u.voice = pick;
       setTimeout(() => speechSynthesis.speak(u), 750); /* beri jeda setelah stinger VS */
     } catch (e) {}
   }
@@ -4488,10 +4496,12 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
       hi.connect(hg); hg.connect(spinAC.destination); hi.start(t + 0.05); hi.stop(t + 0.55);
     } catch (e) {}
   }
-  function showSpinPop(name, hue, ms){
+  function showSpinPop(name, hue, ms, tag){
     const el = spinEl("spinPop"); if (!el) return;
     clearTimeout(spinPopT);
-    el.textContent = name;
+    el.textContent = "";
+    if (tag){ const t = document.createElement("small"); t.className = "spin-pop-tag"; t.textContent = tag; el.appendChild(t); }
+    const nmEl = document.createElement("span"); nmEl.textContent = name; el.appendChild(nmEl);
     el.style.setProperty("--wh", hue);
     el.hidden = false;
     spinEl("spinGo").disabled = true; /* tombol Spin mati selama pop-up tampil */
@@ -4510,7 +4520,7 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
   spinEl("spinReset").addEventListener("click", () => {
     if (spinBusy) return;
     if (spinOrig) spinEl("spinInput").value = spinOrig.join("\n");
-    spinOrig = null; spinHalf = null; spinTeamPend = null; spinSeqPending = false; saveSpin(); paintWheel();
+    spinOrig = null; spinHalf = null; spinTeamPend = null; spinSeqPending = false; spinPickNo = 0; saveSpin(); paintWheel();
     spinEl("spinResult").textContent = "";
     spinEl("spinPop").hidden = true;
   });
@@ -4611,22 +4621,23 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
         else if (spinHalf){ twoStep = { first: nm, vs: `${spinHalf} vs ${nm}` }; spinHalf = null; }
       }
       const pickHue = Math.round((w * 137.508) % 360);
+      spinPickNo++; paintNext();
+      const pickTag = `STAGE ${"ABCD"[(spinPickNo - 1) % 4]}`;
       if (twoStep){
-        // Pop-up pertama: nama pick ini. Lalu pop-up kedua: pemain vs pemain, disertai bunyi VS.
-        spinSeqPending = true;
-        showSpinPop(twoStep.first, pickHue, 1500);
-        setTimeout(() => { spinSeqPending = false; showSpinPop(twoStep.vs, pickHue, 3000); spinVsSound(); spinSpeak(twoStep.vs); }, 1600);
+        // Pop-up VS dihilangkan: hanya nama pick ini yang tampil dan dibacakan.
+        showSpinPop(twoStep.first, pickHue, 3000, pickTag);
+        spinTick(0.6, 660); spinSpeak(pickTag + ", " + twoStep.first);
       } else {
-        showSpinPop(popText, pickHue, 3000);
+        showSpinPop(popText, pickHue, 3000, pickTag);
         if (ent.names.length === 2 && !teamOnly){
-          // Mode ganda tanpa Keep pairs: pick pasangan (tim) juga berbunyi VS dan dibacakan.
-          spinVsSound(); spinSpeak(`${ent.names[0]} vs ${ent.names[1]}`);
+          // Pick pasangan: tampil dan dibacakan tanpa kata VS.
+          spinTick(0.6, 660); spinSpeak(pickTag + ", " + popText);
         } else if (teamOnly){
           // Keep pairs, pick ganjil: hanya nama tim yang dibacakan, tanpa VS.
-          spinTick(0.6, 660); spinSpeak(popText);
+          spinTick(0.6, 660); spinSpeak(pickTag + ", " + popText);
         } else {
           // Pemain terpilih (ganjil): bunyi pendek dan nama dibacakan.
-          spinTick(0.6, 660); spinSpeak(popText);
+          spinTick(0.6, 660); spinSpeak(pickTag + ", " + popText);
         }
       }
       document.querySelectorAll('#spinWheel [data-i="' + w + '"]').forEach(el => { el.style.setProperty("--wh", Math.round((w * 137.508) % 360)); el.classList.remove("spin-win"); void el.getBBox; el.classList.add("spin-win"); setTimeout(() => el.classList.remove("spin-win"), 1300); });
@@ -5358,6 +5369,73 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
     s.name = el.value;
     saveState();
   });
+  // Ketik langsung: nama default "Pemain N" dihapus saat kolom dipilih; Enter pindah ke kolom berikutnya
+  // (solo: pemain di bawah; ganda: pasangannya).
+  document.getElementById("rosterList").addEventListener("focusin", e => {
+    const el = e.target.closest(".field");
+    if (!el || !/^(Pemain|Player) [A-Z]?\d+$/.test(el.value)) return;
+    el.value = "";
+    roster.slots[+el.dataset.idx].name = "";
+    saveState();
+  });
+  document.getElementById("rosterList").addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    const el = e.target.closest(".field");
+    if (!el) return;
+    e.preventDefault();
+    const next = document.querySelector(`#rosterList .field[data-idx="${+el.dataset.idx + 1}"]`);
+    if (next){ next.focus(); next.select(); } else el.blur();
+  });
+  // Impor daftar pemain dari CSV/TSV (hasil Ekspor dari Google Sheets atau Excel, atau tempel langsung dari sel).
+  document.body.insertAdjacentHTML("beforeend", `<div class="scrim" id="importScrim" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+      <div class="dlg-head"><h2 id="importTitle">Impor pemain</h2></div>
+      <p class="dlg-sub" id="importSub">Pilih file CSV, atau tempel data dari Google Sheets / Excel. Satu baris satu pemain (solo), atau dua kolom per baris untuk pasangan (ganda).</p>
+      <input type="file" id="importFile" accept=".csv,.tsv,.txt">
+      <textarea class="field" id="importText" rows="8" placeholder="Nama pemain"></textarea>
+      <p class="round-name" id="importMsg"></p>
+      <div class="dlg-foot">
+        <button class="tool-btn" id="importCancel" type="button">Batal</button>
+        <button class="done-btn" id="importApply" type="button">Terapkan</button>
+      </div>
+    </div></div>`);
+  function parseImport(text){
+    const rows = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => {
+      const d = l.includes("\t") ? "\t" : l.includes(";") ? ";" : ",";
+      return l.split(d).map(c => c.replace(/^"|"$/g, "").trim());
+    });
+    if (rows.length && /^(nama|name|pemain|player)$/i.test(rows[0][0] || "")) rows.shift();
+    return rows;
+  }
+  function applyImport(){
+    const rows = parseImport(document.getElementById("importText").value);
+    const per = roster.mode === "ganda" ? 2 : 1;
+    const names = [];
+    rows.forEach(r => {
+      const cells = r.filter(Boolean);
+      if (!cells.length) return;
+      if (per === 2) names.push(...cells.slice(0, 2)); else names.push(cells[0]);
+    });
+    const cap = roster.slots.length;
+    names.slice(0, cap).forEach((nm, i) => { roster.slots[i].name = nm.slice(0, 40); });
+    renderRoster();
+    document.getElementById("importMsg").textContent = `${Math.min(names.length, cap)} / ${cap} pemain dimasukkan`;
+    document.getElementById("importScrim").hidden = true;
+  }
+  document.getElementById("rosterImport").addEventListener("click", () => {
+    document.getElementById("importText").value = "";
+    document.getElementById("importMsg").textContent = "";
+    document.getElementById("importScrim").hidden = false;
+  });
+  document.getElementById("importFile").addEventListener("change", e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { document.getElementById("importText").value = String(rd.result || ""); };
+    rd.readAsText(f);
+  });
+  document.getElementById("importApply").addEventListener("click", applyImport);
+  document.getElementById("importCancel").addEventListener("click", () => { document.getElementById("importScrim").hidden = true; });
+  document.getElementById("importScrim").addEventListener("click", e => { if (e.target.id === "importScrim") e.target.hidden = true; });
   document.getElementById("pickScrim").addEventListener("click", e => { if (e.target.id === "pickScrim") closePick(); });
   document.getElementById("pickOpts").addEventListener("click", e => {
     const b = e.target.closest("button[data-val]");
