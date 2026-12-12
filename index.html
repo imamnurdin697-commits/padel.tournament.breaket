@@ -5405,7 +5405,19 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
   // Impor daftar pemain dari CSV/TSV (hasil Ekspor dari Google Sheets atau Excel, atau tempel langsung dari sel).
   document.body.insertAdjacentHTML("beforeend", `<div class="scrim" id="importScrim" hidden>
     <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="importTitle">
-      <div class="dlg-head"><h2 id="importTitle">Impor pemain</h2></div>
+      <div class="dlg-head"><h2 id="importTitle">Impor pemain</h2><button class="tool-btn" id="importHelp" type="button" aria-label="Syarat impor" aria-expanded="false" title="Syarat impor" style="min-width:36px;border-radius:999px;font-weight:800">!</button></div>
+      <div id="importReq" hidden style="font-size:13px;line-height:1.5;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.12);margin:0 0 8px">
+        <b>Syarat agar pemain masuk otomatis:</b>
+        <ul style="margin:6px 0 0 18px;padding:0">
+          <li>Format file CSV atau TSV. Excel: simpan dulu sebagai CSV. File .xlsx belum didukung.</li>
+          <li>Solo: satu nama per baris, atau nama di kolom pertama.</li>
+          <li>Ganda: dua nama per baris (kolom pertama dan kedua) untuk satu pasangan.</li>
+          <li>Pemisah kolom boleh koma, titik koma, atau tab. Hindari koma di dalam nama.</li>
+          <li>Baris judul di paling atas (nama, name, pemain, player) dilewati otomatis.</li>
+          <li>Sel kosong dilewati. Nama dipotong sampai 40 karakter.</li>
+          <li>Jumlah pemain yang masuk mengikuti kapasitas daftar. Sisanya diabaikan.</li>
+        </ul>
+      </div>
       <p class="dlg-sub" id="importSub">Pilih file CSV, atau tempel data dari Google Sheets / Excel. Satu baris satu pemain (solo), atau dua kolom per baris untuk pasangan (ganda).</p>
       <input type="file" id="importFile" accept=".csv,.tsv,.txt">
       <textarea class="field" id="importText" rows="8" placeholder="Nama pemain"></textarea>
@@ -5467,6 +5479,10 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
     rd.readAsText(f);
   });
   document.getElementById("importApply").addEventListener("click", applyImport);
+  document.getElementById("importHelp").addEventListener("click", e => {
+    const box = document.getElementById("importReq"), open = box.hidden;
+    box.hidden = !open; e.currentTarget.setAttribute("aria-expanded", String(open));
+  });
   document.getElementById("importCancel").addEventListener("click", () => { document.getElementById("importScrim").hidden = true; });
   document.getElementById("importScrim").addEventListener("click", e => { if (e.target.id === "importScrim") e.target.hidden = true; });
   document.getElementById("pickScrim").addEventListener("click", e => { if (e.target.id === "pickScrim") closePick(); });
