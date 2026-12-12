@@ -1503,6 +1503,17 @@ html body footer#footerText[id], html:not([data-theme="dark"]) body footer#foote
 .logo-row{display:flex;align-items:center;gap:10px}
 .logo-pick{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px;padding:6px 12px;border-radius:12px;background:rgba(127,127,127,.14)}
 .logo-pick img{height:40px;width:auto;max-width:120px;object-fit:contain;border-radius:8px}
+/* Final gabungan: 5 kolom (semifinal kiri, final kiri, final tengah, final kanan, semifinal kanan) muat di layar */
+.am-final-row{display:grid !important;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;overflow:visible !important;align-items:center}
+.am-final-row .round{width:auto !important;min-width:0 !important}
+.am-final-row .match-cell{padding:8px 6px !important;min-width:0}
+.am-final-row .round:last-child .match-cell{position:static !important;top:auto !important;padding:8px 6px !important}
+.am-final-row .team .name{white-space:normal;overflow-wrap:anywhere}
+/* Klasemen: juara 1 emas, juara 2 perak */
+.am-side .am-table tbody tr:nth-child(1) td{background:#D4AF37 !important;color:#1A1400 !important;font-weight:800}
+.am-side .am-table tbody tr:nth-child(2) td{background:#C9CED6 !important;color:#14181E !important;font-weight:800}
+html[data-theme="dark"] .am-side .am-table tbody tr:nth-child(1) td{color:#1A1400 !important}
+html[data-theme="dark"] .am-side .am-table tbody tr:nth-child(2) td{color:#14181E !important}
 /* Perluas klasemen dan final gabungan */
 .am-standings-all,.am-final{position:relative}
 .am-expand-btn{position:absolute;top:10px;right:10px;z-index:5;width:30px;height:30px;padding:6px;display:grid;place-items:center;border:0;border-radius:8px;background:rgba(127,127,127,.18);color:inherit;cursor:pointer}
@@ -2865,7 +2876,10 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
     qual.forEach(list => { for (let k = 0; k < 2; k++) amFinNames.push(list[k] || "?"); });
     amSetStage(5);
     const at = (si, k) => si * 2 + k;
-    const QF = [[at(0,0), at(1,1)], [at(1,0), at(0,1)], [at(2,0), at(3,1)], [at(3,0), at(2,1)]];
+    // Tanpa perempat final: juara tiap stage bertemu di semifinal kiri (A lawan B) dan kanan (C lawan D).
+    // 8 tim (2 teratas tiap stage). Kiri: 2 semifinal (A lawan B). Kanan: 2 semifinal (C lawan D).
+    const SFL = [[at(0,0), at(1,1)], [at(1,0), at(0,1)]];
+    const SFR = [[at(2,0), at(3,1)], [at(3,0), at(2,1)]];
     const scoreOf = (r, m) => amStore()[`${amPg()}|${r}|${m}`] || [null, null];
     const winOf = (r, m) => {
       const t = amTeams[`5|${r}|${m}`]; if (!t) return null;
@@ -2873,12 +2887,11 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
       if (sc[0] === null || sc[1] === null || Math.max(sc[0], sc[1]) < amTarget() || sc[0] === sc[1]) return null;
       return sc[0] > sc[1] ? t[0][0] : t[1][0];
     };
-    // amTeams berisi daftar indeks per sisi (seperti klasemen), angka peserta dipakai untuk kartu.
     const wrap = pair => (pair[0] != null && pair[1] != null ? [[pair[0]], [pair[1]]] : null);
-    QF.forEach((pair, m) => { amTeams[`5|0|${m}`] = wrap(pair); });
-    // Pemenang perempat final naik sesuai garis bagan: QF 1 dan 2 ke semifinal 1, QF 3 dan 4 ke semifinal 2.
-    const SF = [[winOf(0, 0), winOf(0, 1)], [winOf(0, 2), winOf(0, 3)]];
-    SF.forEach((pair, m) => { amTeams[`5|1|${m}`] = wrap(pair); });
+    [...SFL, ...SFR].forEach((pair, m) => { amTeams[`5|0|${m}`] = wrap(pair); });
+    // Pemenang semifinal tiap sisi naik ke final sisi, lalu dua final sisi bertemu di tengah.
+    const FL = [winOf(0, 0), winOf(0, 1)], FR = [winOf(0, 2), winOf(0, 3)];
+    amTeams[`5|1|0`] = wrap(FL); amTeams[`5|1|1`] = wrap(FR);
     const FI = [winOf(1, 0), winOf(1, 1)];
     amTeams[`5|2|0`] = wrap(FI);
     const card = (r, m, pair) => {
@@ -2892,10 +2905,11 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
     const champ = winOf(2, 0);
     const champBox = `<div class="champion${champ != null ? " celebrate" : ""}"><div class="label">${en ? "Champion" : "Juara"}</div><div class="winner">${champ != null ? esc(amFinNames[champ]) : (en ? "Not yet" : "Belum ada")}</div></div>`;
     const html = `<section class="am-stage am-final"><button class="am-expand-btn" type="button" aria-expanded="false" aria-label="${en ? 'Expand' : 'Perluas'}" title="${en ? 'Expand' : 'Perluas'}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><h2 class="stage-badge">${lang === "en" ? "Combined final" : "Final gabungan"}</h2><div class="am-final-row">`
-      + col(en ? "Quarterfinal" : "Perempat final", QF.map((p, m) => cell(card(0, m, p), false, true, m)).join(""))
-      + col("Semifinal", SF.map((p, m) => cell(card(1, m, p), true, true, m)).join(""))
-      + col("Final", cell(card(2, 0, FI), true, true, 0, true))
-      + col(en ? "Champion" : "Juara", cell(champBox, true, false, 0))
+      + col(en ? "Semifinal left" : "Semifinal kiri", cell(card(0, 0, SFL[0]), true, true, 0) + cell(card(0, 1, SFL[1]), true, true, 1))
+      + col(en ? "Final left" : "Final kiri", cell(card(1, 0, FL), true, true, 0))
+      + col("Final", cell(card(2, 0, FI), true, true, 0, true) + cell(champBox, true, false, 0))
+      + col(en ? "Final right" : "Final kanan", cell(card(1, 1, FR), true, true, 1))
+      + col(en ? "Semifinal right" : "Semifinal kanan", cell(card(0, 2, SFR[0]), true, true, 2) + cell(card(0, 3, SFR[1]), true, true, 3))
       + `</div></section>`;
     amSetStage(0);
     return html;
