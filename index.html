@@ -1513,6 +1513,14 @@ body.lay-phone #drawerDock.drawer-dock{top:auto !important;bottom:12px !importan
 body.lay-phone #drawerDock .dk{width:auto !important;min-width:48px;padding:6px 4px !important;border-radius:999px !important;flex-direction:column !important}
 body.lay-phone #drawerDock .dk-lbl{font-size:10px !important}
 body.lay-phone .drawer{top:84px !important;bottom:auto !important;left:8px !important;right:8px !important;width:auto !important;max-height:calc(100vh - 84px - 96px) !important;height:auto !important}
+/* HP: bagan Americano disusun satu kolom dan bisa digeser ke samping, tidak terpotong */
+body.lay-phone .am-stages{grid-template-columns:minmax(0,1fr) !important;gap:18px !important}
+body.lay-phone .am-stages .am-sep-v{display:none !important}
+body.lay-phone .am-stages .am-sep-h{display:none !important}
+body.lay-phone #bracket{overflow-x:auto;-webkit-overflow-scrolling:touch}
+body.lay-phone .am-round,body.lay-phone .am-stage{min-width:0;width:100%}
+body.lay-phone .am-round .match{min-width:0}
+body.lay-phone .am-round .team .name{white-space:normal;overflow-wrap:anywhere}
 @media (max-width:600px){
 body:not(.lay-wide) #drawerDock.drawer-dock{top:auto !important;bottom:12px !important;left:50% !important;right:auto !important;transform:translateX(-50%) !important;flex-direction:row !important;width:auto !important;max-height:none !important;border-radius:999px !important;padding:6px !important;gap:2px !important;overflow:visible}
 body:not(.lay-wide) #drawerDock .dk{width:auto !important;min-width:48px;padding:6px 4px !important;border-radius:999px !important;flex-direction:column !important}
