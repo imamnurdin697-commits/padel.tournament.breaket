@@ -1507,8 +1507,38 @@ html body footer#footerText[id], html:not([data-theme="dark"]) body footer#foote
 .am-final-row{display:grid !important;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;overflow:visible !important;align-items:center}
 .am-final-row .round{width:auto !important;min-width:0 !important}
 .am-final-row .match-cell{padding:8px 6px !important;min-width:0}
-.am-final-row .round:last-child .match-cell{position:static !important;top:auto !important;padding:8px 6px !important}
+.am-final-row .round:last-child .match-cell{top:auto !important;padding:8px 6px !important}
 .am-final-row .team .name{white-space:normal;overflow-wrap:anywhere}
+/* Final gabungan: judul sejajar di atas, kartu tiap kolom berbagi tinggi yang sama, juara di bawah final */
+.am-final-row{display:grid !important;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto 1fr;gap:0 0;align-items:stretch;overflow:visible !important}
+.am-final-row > .round{display:contents}
+.am-final-row > .round:nth-child(1) > .round-title{grid-column:1;grid-row:1}
+.am-final-row > .round:nth-child(1) > .slot-col{grid-column:1;grid-row:2}
+.am-final-row > .round:nth-child(2) > .round-title{grid-column:2;grid-row:1}
+.am-final-row > .round:nth-child(2) > .slot-col{grid-column:2;grid-row:2}
+.am-final-row > .round:nth-child(3) > .round-title{grid-column:3;grid-row:1}
+.am-final-row > .round:nth-child(3) > .slot-col{grid-column:3;grid-row:2}
+.am-final-row > .round:nth-child(4) > .round-title{grid-column:4;grid-row:1}
+.am-final-row > .round:nth-child(4) > .slot-col{grid-column:4;grid-row:2}
+.am-final-row > .round:nth-child(5) > .round-title{grid-column:5;grid-row:1}
+.am-final-row > .round:nth-child(5) > .slot-col{grid-column:5;grid-row:2}
+.am-final-row .round-title{text-align:center;margin-bottom:10px}
+.am-final-row .slot-col{display:flex;flex-direction:column;justify-content:space-around;min-height:100%}
+.am-final-row .match-cell{position:relative !important}
+.am-final-row .round.mirror .match-cell.has-out::after{left:-14px !important;right:auto !important;width:14px !important}
+.am-final-row .round.mirror .vb{left:-14px !important;right:auto !important}
+.am-final-row .round::before,.am-final-row .round::after,.am-final::before,.am-final::after,.am-final-row::before,.am-final-row::after{display:none !important}
+.am-final-champ{display:flex;justify-content:center;margin-top:28px}
+.am-final-champ .champion{min-width:220px}
+body.lay-phone .am-final-row{grid-template-columns:repeat(5,230px);overflow-x:auto !important}
+/* Final gabungan: garis penghubung simetris, kiri ke kanan */
+.am-final-row .slot-col{display:flex;flex-direction:column;justify-content:space-around;gap:0}
+.am-final-row .round .match-cell{width:100%}
+.am-final-row .match-cell.has-in::before,.am-final-row .match-cell.has-out::after{width:14px}
+.am-final-row .round.mirror .match-cell.has-in::before{left:auto;right:0}
+.am-final-row .round.mirror .match-cell.has-out::after{right:auto;left:0}
+.am-final-row .round.mirror .vb{right:auto;left:0}
+.am-final-row .match-cell.both-in::after{content:"";position:absolute;right:0;top:50%;width:14px;height:2px;margin-top:-1px;background:var(--line)}
 /* Klasemen: juara 1 emas, juara 2 perak */
 .am-side .am-table tbody tr:nth-child(1) td{background:#D4AF37 !important;color:#1A1400 !important;font-weight:800}
 .am-side .am-table tbody tr:nth-child(2) td{background:#C9CED6 !important;color:#14181E !important;font-weight:800}
@@ -2901,16 +2931,16 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
       const key = `am:5:${r}:${m}`;
       return `<div class="match-wrap">${miHtml(key)}<div class="match" role="button" tabindex="0"${ready ? ` data-amopen="${r}|${m}|5"` : ""}><div class="team"><span class="name"${ready ? ` data-amteam="${r}|${m}|0|5" role="button" tabindex="0"` : ""}>${nm(a)}</span><span class="sc">${sc[0] ?? "–"}</span></div><div class="team"><span class="name"${ready ? ` data-amteam="${r}|${m}|1|5" role="button" tabindex="0"` : ""}>${nm(b)}</span><span class="sc">${sc[1] ?? "–"}</span></div></div></div>`;
     };
-    const col = (title, cells) => `<div class="round"><div class="round-title">${title}</div><div class="slot-col">${cells}</div></div>`;
+    const col = (title, cells, mirror) => `<div class="round${mirror ? " mirror" : ""}"><div class="round-title">${title}</div><div class="slot-col">${cells}</div></div>`;
     const champ = winOf(2, 0);
     const champBox = `<div class="champion${champ != null ? " celebrate" : ""}"><div class="label">${en ? "Champion" : "Juara"}</div><div class="winner">${champ != null ? esc(amFinNames[champ]) : (en ? "Not yet" : "Belum ada")}</div></div>`;
     const html = `<section class="am-stage am-final"><button class="am-expand-btn" type="button" aria-expanded="false" aria-label="${en ? 'Expand' : 'Perluas'}" title="${en ? 'Expand' : 'Perluas'}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><h2 class="stage-badge">${lang === "en" ? "Combined final" : "Final gabungan"}</h2><div class="am-final-row">`
-      + col(en ? "Semifinal left" : "Semifinal kiri", cell(card(0, 0, SFL[0]), true, true, 0) + cell(card(0, 1, SFL[1]), true, true, 1))
-      + col(en ? "Final left" : "Final kiri", cell(card(1, 0, FL), true, true, 0))
-      + col("Final", cell(card(2, 0, FI), true, true, 0, true) + cell(champBox, true, false, 0))
-      + col(en ? "Final right" : "Final kanan", cell(card(1, 1, FR), true, true, 1))
-      + col(en ? "Semifinal right" : "Semifinal kanan", cell(card(0, 2, SFR[0]), true, true, 2) + cell(card(0, 3, SFR[1]), true, true, 3))
-      + `</div></section>`;
+      + col(en ? "Semifinal left" : "Semifinal kiri", cell(card(0, 0, SFL[0]), false, true, 0) + cell(card(0, 1, SFL[1]), false, true, 1))
+      + col(en ? "Final left" : "Final kiri", cell(card(1, 0, FL), true, true, 0, true))
+      + col("Final", cell(card(2, 0, FI), true, false, 0, true).replace("match-cell has-in", "match-cell has-in both-in"))
+      + col(en ? "Final right" : "Final kanan", cell(card(1, 1, FR), true, true, 1, true), true)
+      + col(en ? "Semifinal right" : "Semifinal kanan", cell(card(0, 2, SFR[0]), false, true, 2) + cell(card(0, 3, SFR[1]), false, true, 3), true)
+      + `</div><div class="am-final-champ">${champBox}</div></section>`;
     amSetStage(0);
     return html;
   }
