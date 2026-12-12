@@ -1497,6 +1497,12 @@ html body footer#footerText[id], html:not([data-theme="dark"]) body footer#foote
 #floatToggle{display:none !important}
 .dk-ic[data-ic="6"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")}
 #shortcutBtn::before{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/contain no-repeat}
+/* Logo turnamen: di samping nama turnamen dan di dialog nama */
+.title-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.title-logo{height:56px;width:auto;max-width:140px;object-fit:contain;border-radius:10px}
+.logo-row{display:flex;align-items:center;gap:10px}
+.logo-pick{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px;padding:6px 12px;border-radius:12px;background:rgba(127,127,127,.14)}
+.logo-pick img{height:40px;width:auto;max-width:120px;object-fit:contain;border-radius:8px}
 /* Perluas klasemen dan final gabungan */
 .am-standings-all,.am-final{position:relative}
 .am-expand-btn{position:absolute;top:10px;right:10px;z-index:5;width:30px;height:30px;padding:6px;display:grid;place-items:center;border:0;border-radius:8px;background:rgba(127,127,127,.18);color:inherit;cursor:pointer}
@@ -1674,7 +1680,7 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
 
 <section class="hero">
   <div class="hero-inner">
-    <h1 id="title"></h1>
+    <div class="title-row"><img id="titleLogo" class="title-logo" alt="" hidden><h1 id="title"></h1></div>
     <p class="hero-lead" id="heroLead"></p>
   </div>
 </section>
@@ -1689,6 +1695,8 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
       <input class="auth-input" id="dlgSched" type="text" maxlength="90" autocomplete="off">
       <label class="auth-lbl" for="dlgLoc" id="lblDlgLoc"></label>
       <input class="auth-input" id="dlgLoc" type="text" maxlength="60" autocomplete="off">
+      <label class="auth-lbl" id="lblDlgLogo"></label>
+      <div class="logo-row"><label class="sp-photo logo-pick" id="logoPick"><img id="logoPrev" alt="" hidden><span id="logoPickTxt"></span><input type="file" accept="image/*" id="dlgLogo" hidden></label><button class="sp-del" type="button" id="logoClear" aria-label="×">×</button></div>
     </div>
     <div id="sponsorFields" hidden>
       <label class="auth-lbl" for="dlgSponsor" id="lblDlgSponsor"></label>
@@ -3407,7 +3415,7 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
       const w = window.open("", "_blank");
       if (!w) { window.alert(lang === "en" ? "Allow pop-ups to open the tab." : "Izinkan pop-up agar tab terbuka."); return; }
       w.document.open();
-      w.document.write(`<!doctype html><html lang="${lang === "en" ? "en" : "id"}" data-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${lang === "en" ? "Combined final" : "Final gabungan"}</title>${styles}</head><body style="padding:24px;background:${theme === "dark" ? "#0F2623" : "#E9EFEC"};color:${theme === "dark" ? "#f4ece3" : "#0B1F1C"}"><div id="zoomBar" style="position:sticky;top:0;z-index:10;display:flex;gap:8px;align-items:center;margin-bottom:12px"><button type="button" id="zOut" style="padding:8px 14px;border-radius:999px;border:0;font-weight:700;cursor:pointer">−</button><span id="zVal" style="min-width:56px;text-align:center;font-weight:700">100%</span><button type="button" id="zIn" style="padding:8px 14px;border-radius:999px;border:0;font-weight:700;cursor:pointer">+</button><button type="button" id="zReset" style="padding:8px 14px;border-radius:999px;border:0;font-weight:700;cursor:pointer">${lang === "en" ? "Reset zoom" : "Atur ulang zoom"}</button></div><style>body,body *{color:${theme === "dark" ? "#f4ece3" : "#0B1F1C"}}.am-expand-btn,.am-expand-btn *{display:none}</style><div id="zWrap" style="transform-origin:0 0">${clone.outerHTML}</div><script>(function(){var z=1,w=document.getElementById("zWrap"),v=document.getElementById("zVal");function ap(){w.style.transform="scale("+z+")";w.style.marginBottom=(w.scrollHeight*(z-1))+"px";w.style.marginRight=(w.scrollWidth*(z-1))+"px";v.textContent=Math.round(z*100)+"%";}function st(n){z=Math.max(0.5,Math.min(2.5,Math.round(n*100)/100));ap();}document.getElementById("zIn").onclick=function(){st(z+0.1);};document.getElementById("zOut").onclick=function(){st(z-0.1);};document.getElementById("zReset").onclick=function(){st(1);};document.addEventListener("wheel",function(e){if(e.ctrlKey){e.preventDefault();st(z+(e.deltaY<0?0.1:-0.1));}},{passive:false});})();<\/script></body></html>`);
+      w.document.write(`<!doctype html><html lang="${lang === "en" ? "en" : "id"}" data-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${lang === "en" ? "Combined final" : "Final gabungan"}</title>${styles}</head><body style="padding:24px;background:${theme === "dark" ? "#0F2623" : "#E9EFEC"};color:${theme === "dark" ? "#f4ece3" : "#0B1F1C"}"><div id="zoomBar" style="position:sticky;top:0;z-index:10;display:flex;gap:8px;align-items:center;margin-bottom:12px"><button type="button" id="zOut" style="padding:8px 14px;border-radius:999px;border:0;font-weight:700;cursor:pointer">−</button><span id="zVal" style="min-width:56px;text-align:center;font-weight:700">100%</span><button type="button" id="zIn" style="padding:8px 14px;border-radius:999px;border:0;font-weight:700;cursor:pointer">+</button><button type="button" id="zReset" style="padding:8px 14px;border-radius:999px;border:0;font-weight:700;cursor:pointer">${lang === "en" ? "Reset zoom" : "Atur ulang zoom"}</button></div><style>#zWrap *:not(.champion):not(.champion *):not(.stage-badge){color:${theme === "dark" ? "#f4ece3" : "#0B1F1C"} !important}body,body *{color:${theme === "dark" ? "#f4ece3" : "#0B1F1C"}}.am-expand-btn,.am-expand-btn *{display:none}</style><div id="zWrap" style="transform-origin:0 0">${clone.outerHTML}</div><script>(function(){var z=1,w=document.getElementById("zWrap"),v=document.getElementById("zVal");function ap(){w.style.transform="scale("+z+")";w.style.marginBottom=(w.scrollHeight*(z-1))+"px";w.style.marginRight=(w.scrollWidth*(z-1))+"px";v.textContent=Math.round(z*100)+"%";}function st(n){z=Math.max(0.5,Math.min(2.5,Math.round(n*100)/100));ap();}document.getElementById("zIn").onclick=function(){st(z+0.1);};document.getElementById("zOut").onclick=function(){st(z-0.1);};document.getElementById("zReset").onclick=function(){st(1);};document.addEventListener("wheel",function(e){if(e.ctrlKey){e.preventDefault();st(z+(e.deltaY<0?0.1:-0.1));}},{passive:false});})();<\/script></body></html>`);
       w.document.close();
       return;
     }
@@ -3748,6 +3756,7 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
     titleEl.textContent = tournamentName;
     document.getElementById("exportTitle").textContent = tournamentName;
     document.title = tournamentName;
+    paintTitleLogo();
     saveState();
   }
   titleEl.addEventListener("dblclick", () => {
@@ -5489,6 +5498,8 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     set("lblDlgSched", en2 ? "Match schedule" : "Jadwal pertandingan");
     set("lblDlgLoc", en2 ? "Location" : "Lokasi");
     set("lblDlgSponsor", en2 ? "Sponsors (name and optional photo)" : "Sponsor (nama dan foto opsional)");
+    set("lblDlgLogo", en2 ? "Tournament logo (optional)" : "Logo turnamen (opsional)");
+    set("logoPickTxt", en2 ? "Choose logo" : "Pilih logo");
     set("infoCancel", en2 ? "Cancel" : "Batal");
     set("infoSave", en2 ? "Save" : "Simpan");
     set("sponsorAdd", en2 ? "+ Add sponsor" : "+ Tambah sponsor");
@@ -5667,6 +5678,7 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
       document.getElementById("dlgName").value = tournamentName === T[lang].defaultTitle ? "" : tournamentName;
       document.getElementById("dlgSched").value = document.getElementById("schedInput").value;
       document.getElementById("dlgLoc").value = document.getElementById("locInput").value;
+      logoDraft = loadLogo(); paintLogoPick();
     } else {
       sponsorDraft = loadSponsors().map(x => ({ name: x.name, img: x.img || "" }));
       if (!sponsorDraft.length) sponsorDraft.push({ name: "", img: "" });
@@ -5681,6 +5693,25 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
   document.getElementById("infoCancel").addEventListener("click", closeInfo);
   document.getElementById("infoScrim").addEventListener("click", e => { if (e.target.id === "infoScrim") closeInfo(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !document.getElementById("infoScrim").hidden) closeInfo(); });
+  // Logo turnamen: disimpan per halaman, tampil di samping nama turnamen.
+  let logoDraft = "";
+  function loadLogo(){ try { return localStorage.getItem(storeKey() + ":logo") || ""; } catch (e) { return ""; } }
+  function paintLogoPick(){
+    const im = document.getElementById("logoPrev");
+    im.src = logoDraft || ""; im.hidden = !logoDraft;
+    document.getElementById("logoPickTxt").hidden = !!logoDraft;
+  }
+  function paintTitleLogo(){
+    const im = document.getElementById("titleLogo"); if (!im) return;
+    const src = loadLogo();
+    im.src = src || ""; im.hidden = !src;
+  }
+  document.getElementById("dlgLogo").addEventListener("change", async e => {
+    const f = e.target.files && e.target.files[0];
+    if (f) { logoDraft = await resizeImg(f); paintLogoPick(); }
+    e.target.value = "";
+  });
+  document.getElementById("logoClear").addEventListener("click", () => { logoDraft = ""; paintLogoPick(); });
   document.getElementById("infoSave").addEventListener("click", () => {
     if (infoMode === "name"){
       const nm = document.getElementById("dlgName").value.trim();
@@ -5688,6 +5719,7 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
       const sc = document.getElementById("schedInput"), lc = document.getElementById("locInput");
       sc.value = document.getElementById("dlgSched").value.trim(); sc.dispatchEvent(new Event("input"));
       lc.value = document.getElementById("dlgLoc").value.trim(); lc.dispatchEvent(new Event("input"));
+      try { if (logoDraft) localStorage.setItem(storeKey() + ":logo", logoDraft); else localStorage.removeItem(storeKey() + ":logo"); } catch (e) {}
       applyTitle();
     } else {
       const clean = sponsorDraft.map(x => ({ name: (x.name || "").trim(), img: x.img || "" })).filter(x => x.name);
