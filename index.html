@@ -1550,6 +1550,14 @@ body.lay-phone .am-final-row{grid-template-columns:repeat(5,230px);overflow-x:au
 .am-final-row .mi-date{flex-wrap:wrap;justify-content:center;gap:2px 4px;margin:0;max-width:100%}
 .am-final-row .mi-date-sel,.am-final-row .mi select,.am-final-row .mi input{font-size:11px !important;padding:2px 2px;min-width:0;max-width:100%}
 .am-final-row .mi input[type=time]{width:auto;max-width:6em}
+/* Final gabungan di layar sempit: nama tidak pecah per huruf, label lapangan tidak terpotong. */
+.am-final-row .team .name{white-space:normal;overflow-wrap:break-word;word-break:normal}
+.am-final-row .mi{min-width:0;max-width:100%}
+.am-final-row .mi-court,.am-final-row .mi select,.am-final-row .mi .mi-court-sel{font-size:10px !important;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:clip}
+body.lay-phone .am-final-row .team .name{font-size:13px}
+/* Final gabungan: ukuran dan jenis font seragam (nama, skor, jadwal, lapangan, dan label). */
+.am-final-row .mi,.am-final-row .mi *,.am-final-row .mi-court,.am-final-row .team .name,.am-final-row .team .sc,.am-final-row .q-tag,.am-final-row .round-title{font-family:var(--body-sport,inherit) !important;font-size:13px !important;font-weight:700 !important;letter-spacing:normal !important;text-transform:none !important}
+.am-final-row .mi-court{font-size:13px !important}
 /* Klasemen: juara 1 emas, juara 2 perak */
 .am-side .am-table tbody tr:nth-child(1) td{background:#D4AF37 !important;color:#1A1400 !important;font-weight:800}
 .am-side .am-table tbody tr:nth-child(2) td{background:#C9CED6 !important;color:#14181E !important;font-weight:800}
