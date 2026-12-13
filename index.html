@@ -1786,6 +1786,95 @@ html[data-theme="dark"]{--pop-ink:#fff}
 /* Jarak timer dengan kotak match dan jadwal */
 #bracket .match-wrap > .mi-timer,.am-final .match-wrap > .mi-timer{margin:10px 0 14px !important;padding:0 !important;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
 #bracket .match-wrap > .mi-timer[hidden],.am-final .match-wrap > .mi-timer[hidden]{display:none !important}
+
+/* Animasi popup dock: popup meluncur halus, isinya muncul satu per satu */
+.drawer{transform:translateX(26px) scale(.95) !important;opacity:0;transform-origin:right top;transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .3s ease,visibility .42s !important}
+.drawer.open{transform:none !important;opacity:1}
+@keyframes dkItemIn{from{opacity:0;transform:translateX(18px) scale(.94)}to{opacity:1;transform:none}}
+.drawer.pop-go .drawer-sec:not([hidden]) .stg{animation:dkItemIn .46s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0) * 55ms + 90ms)}
+#drawerDock .music-bar.open .music-pop{animation:dkItemIn .42s cubic-bezier(.22,1,.36,1) both;transform-origin:right top}
+#drawerDock .music-bar.open .music-pop > *{animation:dkItemIn .46s cubic-bezier(.22,1,.36,1) both}
+#drawerDock .music-bar.open .music-pop > *:nth-child(1){animation-delay:.10s}
+#drawerDock .music-bar.open .music-pop > *:nth-child(2){animation-delay:.16s}
+#drawerDock .music-bar.open .music-pop > *:nth-child(3){animation-delay:.22s}
+#drawerDock .music-bar.open .music-pop > *:nth-child(4){animation-delay:.28s}
+#drawerDock .music-bar.open .music-pop > *:nth-child(5){animation-delay:.34s}
+#drawerDock .music-bar.open .music-pop > *:nth-child(n+6){animation-delay:.4s}
+@media (prefers-reduced-motion: reduce){.drawer.pop-go .drawer-sec .stg,#drawerDock .music-bar.open .music-pop,#drawerDock .music-bar.open .music-pop > *{animation:none !important}}
+
+/* Kotak popup tumbuh bertahap dari atas, mengikuti item yang muncul satu per satu */
+@keyframes dkBoxGrow{from{clip-path:inset(0 0 100% 0 round 28px)}to{clip-path:inset(0 0 -2px 0 round 28px)}}
+.drawer.pop-go{animation:dkBoxGrow var(--grow,.6s) cubic-bezier(.22,1,.36,1) both}
+#drawerDock .music-bar.open .music-pop{animation:dkItemIn .42s cubic-bezier(.22,1,.36,1) both,dkBoxGrow .6s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion: reduce){.drawer.pop-go{animation:none !important}}
+
+/* Popup meluncur dari kanan (sisi dock) ke kiri */
+@keyframes dkBoxGrow{from{clip-path:inset(0 0 0 100% round 28px);transform:translateX(90px);opacity:0}60%{opacity:1}to{clip-path:inset(0 0 0 0 round 28px);transform:translateX(0);opacity:1}}
+@keyframes dkItemIn{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+.drawer.pop-go{animation:dkBoxGrow .55s cubic-bezier(.22,1,.36,1) both}
+#drawerDock .music-bar.open .music-pop{animation:dkBoxGrow .55s cubic-bezier(.22,1,.36,1) both}
+.drawer.pop-go .drawer-sec:not([hidden]) .stg{animation-duration:.55s}
+
+/* Dialog skor (amScrim): minimalis dan modern */
+#amScrim{--am-bg:#fff;--am-ink:#16171a;--am-mut:#8a8f98;--am-line:rgba(22,23,26,.1);--am-soft:rgba(22,23,26,.05);--am-acc:#16171a;--am-acc-ink:#fff}
+html[data-theme="dark"] #amScrim{--am-bg:#17181b;--am-ink:#f2f3f5;--am-mut:#8d939d;--am-line:rgba(255,255,255,.1);--am-soft:rgba(255,255,255,.06);--am-acc:#f2f3f5;--am-acc-ink:#17181b}
+html body #amScrim .dialog{max-width:460px !important;padding:28px 28px 24px !important;border-radius:28px !important;background:var(--am-bg) !important;color:var(--am-ink) !important;border:1px solid var(--am-line) !important;box-shadow:0 30px 80px rgba(0,0,0,.28) !important}
+#amScrim .dlg-head{display:block;margin:0 0 4px}
+#amScrim .dlg-head h2{font-size:20px !important;font-weight:700;letter-spacing:-.01em;color:var(--am-ink) !important;margin:0}
+#amScrim .dlg-head .round-name{display:block;margin-top:4px;font-size:13px;font-weight:500;color:var(--am-mut) !important}
+#amScrim .dlg-sub,#amScrim .am-fmt{margin:0 0 4px;font-size:13px;line-height:1.5;color:var(--am-mut) !important;opacity:1}
+#amScrim .dlg-sub:empty,#amScrim .am-fmt:empty{display:none}
+#amScrim .dlg-timer{margin:16px 0 0 !important;display:flex;justify-content:center;align-items:center;gap:8px}
+#amScrim .mi-timer-btn{background:var(--am-soft) !important;color:var(--am-ink) !important;border:0 !important;border-radius:999px !important;padding:7px 16px !important;font-size:13px !important;font-weight:600}
+#amScrim .mi-timer-val{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;color:var(--am-ink)}
+#amScrim .dlg-teams{margin-top:22px;gap:0;grid-template-columns:1fr;border-top:1px solid var(--am-line)}
+#amScrim .side{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--am-line)}
+#amScrim .side-name{min-height:0;justify-content:flex-start;text-align:left;font-size:16px;font-weight:600;padding:0;color:var(--am-ink)}
+#amScrim .card{display:grid;grid-template-columns:44px auto 44px;align-items:center;gap:6px}
+#amScrim .tri-minus{order:1}#amScrim .pts{order:2}#amScrim .tri-plus{order:3}
+#amScrim .tri{width:44px;height:44px;border-radius:50%;background:var(--am-soft) !important;color:var(--am-ink) !important;border:0;transition:background .15s,transform .1s}
+#amScrim .tri:hover:not(:disabled){background:var(--am-line) !important}
+#amScrim .tri svg{display:none}
+#amScrim .tri-plus::before{content:"+"}#amScrim .tri-minus::before{content:"\2212"}
+#amScrim .tri::before{font-size:22px;font-weight:500;line-height:1}
+#amScrim .tri-plus:not(:disabled){background:var(--am-acc) !important;color:var(--am-acc-ink) !important}
+#amScrim .pts{margin:0;min-width:64px;padding:0;background:none !important;color:var(--am-ink) !important;font-size:40px;font-weight:700;letter-spacing:-.02em;border-radius:0;box-shadow:none}
+#amScrim .am-winrow{display:flex;gap:8px;margin-top:16px}
+#amScrim .am-winrow .seg-opt{flex:1;min-height:40px;padding:8px 10px;font-size:13px;font-weight:600;border:1px solid var(--am-line) !important;background:transparent !important;color:var(--am-mut) !important}
+#amScrim .am-winrow .seg-opt:hover{color:var(--am-ink) !important;background:var(--am-soft) !important}
+#amScrim .done-btn{display:block;width:100%;margin-top:18px;min-height:50px;border-radius:999px;background:var(--am-acc) !important;color:var(--am-acc-ink) !important;border:0 !important;font-size:16px;font-weight:600}
+#amScrim .am-expand-btn{display:none}
+
+html body #amScrim .dialog .round-name{color:var(--am-mut) !important}
+html body #amScrim .dialog .am-expand-btn,html body #amScrim .dialog > button[aria-label="Perluas"],html body #amScrim .dialog > button[aria-label="Expand"]{display:none !important}
+
+/* Dock bentuk tab melengkung dari tepi kanan (seperti pulau di sisi layar). Muncul saat kursor di tepi kanan. */
+html body.lay-wide #drawerDock.drawer-dock{--dkf:28px;--dkr:30px;position:fixed !important;right:0 !important;left:auto !important;top:64px !important;bottom:auto !important;transform:none !important;width:72px !important;box-sizing:border-box !important;padding:42px 8px !important;border-radius:0 !important;gap:2px !important;background:none !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;isolation:isolate;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+html body.lay-wide #drawerDock.drawer-dock::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--pop-bg);-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);
+  -webkit-mask:
+    linear-gradient(#000,#000) right 0 top var(--dkf)/calc(100% - var(--dkr)) calc(100% - 2*var(--dkf)) no-repeat,
+    linear-gradient(#000,#000) left 0 top calc(var(--dkf) + var(--dkr))/var(--dkr) calc(100% - 2*var(--dkf) - 2*var(--dkr)) no-repeat,
+    radial-gradient(circle at var(--dkr) var(--dkr),#000 calc(var(--dkr) - .5px),transparent var(--dkr)) left 0 top var(--dkf)/var(--dkr) var(--dkr) no-repeat,
+    radial-gradient(circle at var(--dkr) 0,#000 calc(var(--dkr) - .5px),transparent var(--dkr)) left 0 bottom var(--dkf)/var(--dkr) var(--dkr) no-repeat,
+    radial-gradient(circle at 0 0,transparent calc(var(--dkf) - .5px),#000 var(--dkf)) right 0 top 0/var(--dkf) var(--dkf) no-repeat,
+    radial-gradient(circle at 0 100%,transparent calc(var(--dkf) - .5px),#000 var(--dkf)) right 0 bottom 0/var(--dkf) var(--dkf) no-repeat;
+  mask:
+    linear-gradient(#000,#000) right 0 top var(--dkf)/calc(100% - var(--dkr)) calc(100% - 2*var(--dkf)) no-repeat,
+    linear-gradient(#000,#000) left 0 top calc(var(--dkf) + var(--dkr))/var(--dkr) calc(100% - 2*var(--dkf) - 2*var(--dkr)) no-repeat,
+    radial-gradient(circle at var(--dkr) var(--dkr),#000 calc(var(--dkr) - .5px),transparent var(--dkr)) left 0 top var(--dkf)/var(--dkr) var(--dkr) no-repeat,
+    radial-gradient(circle at var(--dkr) 0,#000 calc(var(--dkr) - .5px),transparent var(--dkr)) left 0 bottom var(--dkf)/var(--dkr) var(--dkr) no-repeat,
+    radial-gradient(circle at 0 0,transparent calc(var(--dkf) - .5px),#000 var(--dkf)) right 0 top 0/var(--dkf) var(--dkf) no-repeat,
+    radial-gradient(circle at 0 100%,transparent calc(var(--dkf) - .5px),#000 var(--dkf)) right 0 bottom 0/var(--dkf) var(--dkf) no-repeat}
+html body.lay-wide #drawerDock.drawer-dock .dk{width:56px !important}
+html body.lay-wide #drawerDock .music-bar.open .music-pop{top:var(--dkf,28px) !important}
+html body.lay-wide #drawer.drawer,html body.lay-wide #chatScrim{right:82px !important}
+#dockHandle{display:none}
+@media (hover:hover) and (pointer:fine){
+  html body.lay-wide #drawerDock.drawer-dock{transform:translateX(calc(100% + 12px)) !important}
+  html body.lay-wide #drawerDock.drawer-dock.edge-on,html body.lay-wide #drawerDock.drawer-dock:focus-within{transform:none !important}
+  html body.lay-wide #dockHandle{display:block;position:fixed;right:0;top:calc(64px + 160px);z-index:34;width:5px;height:64px;border-radius:6px 0 0 6px;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.25);opacity:.9;pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.22,1,.36,1)}
+  html body.lay-wide.dock-out #dockHandle{opacity:0;transform:translateX(8px)}
+}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -6322,11 +6411,29 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
   const secs = [...drawer.querySelectorAll(".drawer-sec[data-ic]")];
   const btns = [...dock.querySelectorAll(".dk")];
   let current = -1;
+  function stagger(){
+    if (!drawer.classList.contains("open")) { drawer.classList.remove("pop-go"); return; }
+    drawer.classList.remove("pop-go");
+    const sec = secs.find(x => !x.hidden); if (!sec) return;
+    let n = 0;
+    sec.querySelectorAll("h3, label, button, input, select, .sw").forEach(el => {
+      if (el.closest(".drawer-head")) return;
+      el.classList.add("stg"); el.style.setProperty("--i", n++);
+    });
+    drawer.style.setProperty("--grow", Math.min(1.1, 0.3 + n * 0.055) + "s");
+    void drawer.offsetWidth;
+    drawer.classList.add("pop-go");
+    mo.takeRecords();
+  }
+  let wasOpen = false;
+  const mo = new MutationObserver(() => { const o = drawer.classList.contains("open"); if (o === wasOpen) return; wasOpen = o; stagger(); });
+  mo.observe(drawer, { attributes: true, attributeFilter: ["class"] });
   function apply(i){
     current = i;
     secs.forEach((sec, k) => { sec.hidden = (i !== -1 && k !== i); });
     btns.forEach((b, k) => b.setAttribute("aria-pressed", k === i ? "true" : "false"));
     drawer.scrollTop = 0;
+    stagger();
   }
   // Klik kategori: panel terbuka dan menampilkan bagian itu. Klik kategori yang sama saat terbuka: panel ditutup.
   // Klik berikutnya membuka panel lagi.
@@ -6339,7 +6446,61 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     if (!isOpen) { const mb = document.getElementById("menuBtn"); mb && mb.click(); }
     apply(i);
   }));
+
+  // Dock tepi kanan: muncul saat kursor menyentuh tepi kanan layar, sembunyi lagi saat kursor menjauh.
+  (function(){
+    if (!(window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches)) return;
+    const h = document.createElement("div"); h.id = "dockHandle"; h.setAttribute("aria-hidden", "true"); document.body.appendChild(h);
+    let mx = -1, over = false, tmr = null;
+    const anyOpen = () => !!(document.querySelector(".drawer.open") || document.querySelector("#musicBar.open") || (document.getElementById("chatScrim") && !document.getElementById("chatScrim").hidden));
+    const set = on => { dock.classList.toggle("edge-on", on); document.body.classList.toggle("dock-out", on); };
+    document.addEventListener("mousemove", e => {
+      mx = e.clientX;
+      if (mx >= innerWidth - 12) { clearTimeout(tmr); set(true); }
+    }, { passive: true });
+    document.addEventListener("mouseleave", () => { mx = -1; });
+    setInterval(() => {
+      if (!dock.classList.contains("edge-on")) return;
+      if (dock.matches(":hover") || dock.matches(":focus-within") || anyOpen()) return;
+      if (mx >= innerWidth - 90) return;
+      set(false);
+    }, 350);
+  })();
   apply(-1);
+  // Hover (kursor/mouse): popup dock muncul saat kursor berada di tombolnya, menutup saat kursor keluar. Klik = dikunci.
+  if (window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let hoverOpen = false, synth = false, tm = null;
+    const pops = () => [dock, drawer, document.getElementById("musicBar"), document.getElementById("chatScrim")].filter(Boolean);
+    const isOpenNow = b => {
+      if (b.id === "musicOne") return b.getAttribute("aria-expanded") === "true";
+      if (b.id === "dkShortcut") { const cs = document.getElementById("chatScrim"); return !!cs && !cs.hidden; }
+      return drawer.classList.contains("open") && b.getAttribute("aria-pressed") === "true";
+    };
+    dock.addEventListener("click", e => {
+      if (synth) return;
+      if (hoverOpen && !(e.target.closest && e.target.closest("#dkShortcut"))) { hoverOpen = false; e.stopImmediatePropagation(); e.preventDefault(); }
+    }, true);
+    btns.forEach(b => b.addEventListener("mouseenter", () => {
+      clearTimeout(tm);
+      if (b.id === "dkShortcut") return; // Chat hanya dibuka dengan klik
+      if (isOpenNow(b)) return;
+      synth = true; b.click(); synth = false;
+      hoverOpen = true;
+    }));
+    const armClose = () => {
+      clearTimeout(tm);
+      tm = setTimeout(() => {
+        if (!hoverOpen) return;
+        if (pops().some(el => el.matches(":hover"))) return;
+        hoverOpen = false;
+        window.padelCloseOthers && window.padelCloseOthers("none");
+        apply(-1);
+      }, 350);
+    };
+    const keep = () => clearTimeout(tm);
+    const wire = el => { el.addEventListener("mouseleave", armClose); el.addEventListener("mouseenter", keep); };
+    pops().forEach(wire);
+  }
 })();
 </script>
 
