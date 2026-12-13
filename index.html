@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Albert+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
@@ -1775,6 +1776,13 @@ html[data-theme="dark"]{--pop-ink:#fff}
 .drawer .color-item input[type="color"]::-webkit-color-swatch-wrapper{padding:0;border-radius:999px}
 .drawer .color-item input[type="color"]::-webkit-color-swatch{border:0;border-radius:999px}
 .drawer .color-item input[type="color"]::-moz-color-swatch{border:0;border-radius:999px}
+.am-final-row.am-final-two{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+#modeScrim .dialog{width:min(880px,calc(100vw - 24px)) !important;max-width:none !important;max-height:calc(100vh - 24px);display:flex !important;flex-direction:column;overflow:hidden}
+#modeScrim .dialog .auth-form{display:grid !important;grid-template-columns:1fr 1fr;gap:14px 28px;align-items:start;overflow-y:auto;min-height:0;flex:1 1 auto}
+#modeScrim .dialog .auth-form > [hidden]{display:none !important}
+#modeScrim .dialog .auth-form > #modeErr,#modeScrim .dialog .auth-form > #modeIndBlock{grid-column:1 / -1}
+#modeScrim .dialog .dlg-foot{flex:0 0 auto;position:sticky;bottom:0}
+@media (max-width:640px){#modeScrim .dialog .auth-form{grid-template-columns:1fr}}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -2277,6 +2285,15 @@ html[data-theme="dark"]{--pop-ink:#fff}
           <button class="seg-opt" type="button" data-pts="24">24</button>
           <button class="seg-opt" type="button" data-pts="32">32</button>
         </div>
+        <p class="dlg-note">Laga berakhir saat poin kedua tim dijumlahkan mencapai angka ini. Contoh 24: 16-8, tim 1 menang. 11-13, tim 2 menang. Poin di klasemen sama dengan poin yang didapat (tim 1: 11, tim 2: 13).</p>
+      </div>
+      <div id="modeIndBlock" hidden>
+        <p class="auth-lbl">Sistem peringkat klasemen</p>
+        <div class="seg" role="radiogroup" aria-label="Sistem peringkat klasemen">
+          <button class="seg-opt" type="button" data-ind="0">Menang dan selisih</button>
+          <button class="seg-opt" type="button" data-ind="1">Total poin individu</button>
+        </div>
+        <p class="dlg-note" id="modeIndNote">Tiap laga dimainkan sampai batas poin. Jika tim menang 16-8, tiap pemain di tim itu mendapat 16 poin ke tabungan individu dan tiap lawan mendapat 8 poin. Peringkat klasemen diurutkan dari total poin seluruh ronde.</p>
       </div>
       <div id="modeFmtBlock">
         <p class="auth-lbl">Format pertandingan</p>
@@ -2758,6 +2775,7 @@ html[data-theme="dark"]{--pop-ink:#fff}
     return `<span class="st st-${state}">${L[state]}</span>`;
   }
   // Fitur 1: hitung mundur di kartu laga (Tim), diperbarui tiap detik.
+  function mTimerHtml(key){ return `<div class="mi-timer" data-tkey="${key}" hidden><button class="mi-timer-btn" type="button" data-start="${key}">${tr().startTimer}</button><span class="mi-timer-val" hidden></span><button class="mi-timer-btn" type="button" data-pause="${key}" hidden></button><button class="mi-timer-btn" type="button" data-stop="${key}" hidden>${tr().stopTimer}</button></div>`; }
   function cardTimerHtml(key){ return `<span class="card-tm" data-tk="${esc(key)}" hidden></span>`; }
   function paintCardTimers(){
     const timers = loadTimers();
@@ -2911,7 +2929,7 @@ html[data-theme="dark"]{--pop-ink:#fff}
     const sumMode = amSumMode(type), tgt = amTarget();
     const sumDone = s => s[0] !== null && s[1] !== null && s[0] + s[1] >= tgt;
     const rrMode = amRR(type);
-    const complete = rd => rd.matches.every((_, m) => { const s = score(rd.r, m); if (rrMode) return s[0] !== null && s[1] !== null && Math.max(s[0], s[1]) >= tgt; return sets ? (s[0] !== null && s[1] !== null && Math.max(s[0], s[1]) >= need) : sumMode ? sumDone(s) : (s[0] !== null && s[1] !== null); });
+    const complete = rd => rd.matches.every((_, m) => { const s = score(rd.r, m); if (rrMode) return s[0] !== null && s[1] !== null && (sumMode ? sumDone(s) : Math.max(s[0], s[1]) >= tgt); return sets ? (s[0] !== null && s[1] !== null && Math.max(s[0], s[1]) >= need) : sumMode ? sumDone(s) : (s[0] !== null && s[1] !== null); });
     const tallyP = () => {
       const tl = Array.from({ length: n }, () => ({ pts: 0, played: 0 }));
       rounds.forEach(rd => rd.matches.forEach((mt, m) => {
@@ -2927,17 +2945,17 @@ html[data-theme="dark"]{--pop-ink:#fff}
       : Array.from({ length: n / 2 }, (_, t) => [2 * t, 2 * t + 1]);
     const T = teams.length, P = T % 2 ? T + 1 : T;
     const teamSort = (list, tl0) => {
-      const w = new Map(list.map(t => [t.join(","), { wins: 0, diff: 0 }]));
+      const w = new Map(list.map(t => [t.join(","), { wins: 0, diff: 0, pf: 0 }]));
       rounds.forEach(rd => rd.matches.forEach((mt, m) => {
         if (rd.ko) return;
         const s = score(rd.r, m);
         if (s[0] === null || s[1] === null) return;
         const A = w.get(mt[0].join(",")), B = w.get(mt[1].join(","));
         if (!A || !B) return;
-        A.diff += s[0] - s[1]; B.diff += s[1] - s[0];
+        A.diff += s[0] - s[1]; B.diff += s[1] - s[0]; A.pf += s[0]; B.pf += s[1];
         if (s[0] > s[1]) A.wins++; else if (s[1] > s[0]) B.wins++;
       }));
-      return [...list].sort((x, y) => { const a = w.get(x.join(",")), b = w.get(y.join(",")); return b.wins - a.wins || b.diff - a.diff || rank[x[0]] - rank[y[0]]; });
+      return [...list].sort((x, y) => { const a = w.get(x.join(",")), b = w.get(y.join(",")); return (amIndOn() ? b.pf - a.pf : 0) || b.wins - a.wins || b.diff - a.diff || rank[x[0]] - rank[y[0]]; });
     };
     const kingR = [6, 10, 15, 20].includes(st[`${amPg()}|kingR`]) ? st[`${amPg()}|kingR`] : 6;
     const R = type === "king" ? kingR : (type === "americano" || type === "mexicano" || type === "mixicano") ? n - 1 : P - 1;
@@ -3013,11 +3031,23 @@ html[data-theme="dark"]{--pop-ink:#fff}
   function rrEvKey(r, m){ return `${amPg()}|${r}|${m}|ev`; }
   function amIsSets(type){ return false; }
   // Mixicano: total poin gabungan kedua tim per ronde = target; poin tim dibagi ke tiap pemain.
-  function amSumMode(type){ return (type || setup.type) === "mixicano"; }
+  // Total poin: laga selesai saat jumlah poin kedua tim mencapai batas (16/21/24/32); pemenang = skor lebih tinggi.
+  // Contoh batas 24: 16-8 tim 1 menang, 11-13 tim 2 menang. Berlaku untuk semua tipe berbasis poin (bukan set/game).
+  function amSumMode(type){
+    const t = type || setup.type;
+    if (t === "mixicano") return true;
+    if (!t || t === "tim" || !AM_CFG[t]) return false;
+    if (t === "rr" && setup.rrScoring === "A") return false;
+    if (amIsSets(t) && setup.mode === "poin" && setup.sets) return false;
+    return t !== "king" || !!setup.matchPts;
+  }
+  function amMatchDone(s){ if (!s || s[0] === null || s[1] === null) return false; return amSumMode() ? s[0] + s[1] >= amTarget() : Math.max(s[0], s[1]) >= amTarget(); }
   // Batas maksimum satu sisi: untuk Mixicano, sisi lain ikut mengurangi (total tidak boleh melebihi target).
   function amMaxFor(side, cur){ const t = amTarget(); return amSumMode() ? Math.max(0, t - (cur[1 - side] ?? 0)) : t; }
   function amSetsMode(){ return amIsSets() && setup.mode === "poin" && !!setup.sets; }
   function amNeed(){ return Math.ceil((setup.sets || 1) / 2); }
+  // Peringkat total poin individu (tipe tim, batas poin per laga): urut dari total poin yang dikumpulkan.
+  function amIndOn(){ return !!(AM_CFG[setup.type] && AM_CFG[setup.type].team && setup.mode === "poin" && amSumMode()); }
   function amTarget(){
     if (amSetsMode() || rrA()) return amNeed();
     return (setup.type !== "tim" && setup.matchPts) || AM_CFG[setup.type].target;
@@ -3045,7 +3075,7 @@ html[data-theme="dark"]{--pop-ink:#fff}
     const grid = stages.length === 4 ? [stages[0], stages[1], sepH, stages[2], stages[3]].join("") : stages.join("");
     let html = `<div class="am-stages">${grid}${stages.length === 4 ? sepV : ""}</div>`;
     html += `<section class="am-standings-all"><h2 class="stage-badge">${en ? "Standings" : "Klasemen"}</h2><div class="am-stand-grid">${asides.join("")}</div></section>`;
-    if (S.split.counts.length === 4) html += amFinalHtml();
+    if (S.split.counts.length === 4 || S.split.counts.length === 2) html += amFinalHtml();
     return html;
   }
   // Urutan klasemen satu stage (sama dengan klasemen di bagan stage): dipakai untuk memilih yang lolos.
@@ -3064,7 +3094,8 @@ html[data-theme="dark"]{--pop-ink:#fff}
   // Bagan final gabungan: 2 teratas dari tiap stage (8 peserta), silang: A1-B2, B1-A2, C1-D2, D1-C2.
   function amFinalHtml(){
     const en = lang === "en";
-    const qual = [1, 2, 3, 4].map(s => amRanking(s));
+    const two = S.split.counts.length === 2;
+    const qual = (two ? [1, 2] : [1, 2, 3, 4]).map(s => amRanking(s));
     amFinNames = [];
     qual.forEach(list => { for (let k = 0; k < 2; k++) amFinNames.push(list[k] || "?"); });
     amSetStage(5);
@@ -3077,32 +3108,42 @@ html[data-theme="dark"]{--pop-ink:#fff}
     const winOf = (r, m) => {
       const t = amTeams[`5|${r}|${m}`]; if (!t) return null;
       const sc = scoreOf(r, m);
-      if (sc[0] === null || sc[1] === null || Math.max(sc[0], sc[1]) < amTarget() || sc[0] === sc[1]) return null;
+      if (sc[0] === null || sc[1] === null || !amMatchDone(sc) || sc[0] === sc[1]) return null;
       return sc[0] > sc[1] ? t[0][0] : t[1][0];
     };
     const wrap = pair => (pair[0] != null && pair[1] != null ? [[pair[0]], [pair[1]]] : null);
-    [...SFL, ...SFR].forEach((pair, m) => { amTeams[`5|0|${m}`] = wrap(pair); });
+    if (two){
+      // 2 stage: 2 teratas tiap stage (4 peserta). Semifinal silang A1-B2 dan B1-A2, lalu final.
+      [SFL[0], SFL[1]].forEach((pair, m) => { amTeams[`5|0|${m}`] = wrap(pair); });
+    } else {
+      [...SFL, ...SFR].forEach((pair, m) => { amTeams[`5|0|${m}`] = wrap(pair); });
+    }
     // Pemenang semifinal tiap sisi naik ke final sisi, lalu dua final sisi bertemu di tengah.
     const FL = [winOf(0, 0), winOf(0, 1)], FR = [winOf(0, 2), winOf(0, 3)];
-    amTeams[`5|1|0`] = wrap(FL); amTeams[`5|1|1`] = wrap(FR);
-    const FI = [winOf(1, 0), winOf(1, 1)];
-    amTeams[`5|2|0`] = wrap(FI);
+    if (!two){ amTeams[`5|1|0`] = wrap(FL); amTeams[`5|1|1`] = wrap(FR); }
+    const FI = two ? [winOf(0, 0), winOf(0, 1)] : [winOf(1, 0), winOf(1, 1)];
+    amTeams[two ? `5|1|0` : `5|2|0`] = wrap(FI);
     const card = (r, m, pair) => {
       const sc = scoreOf(r, m), ready = !!pair;
       const nm = i => (i == null ? (en ? "Waiting" : "Menunggu") : `<span class="q-tag qt-${"ABCD"[Math.floor(i / 2)]}">${"ABCD"[Math.floor(i / 2)]}${i % 2 + 1}</span>${esc(amFinNames[i])}`);
       const a = pair ? pair[0] : null, b = pair ? pair[1] : null;
       const key = `am:5:${r}:${m}`;
-      return `<div class="match-wrap">${miHtml(key)}<div class="match" role="button" tabindex="0"${ready ? ` data-amopen="${r}|${m}|5"` : ""}><div class="team"><span class="name"${ready ? ` data-amteam="${r}|${m}|0|5" role="button" tabindex="0"` : ""}>${nm(a)}</span><span class="sc">${sc[0] ?? "–"}</span></div><div class="team"><span class="name"${ready ? ` data-amteam="${r}|${m}|1|5" role="button" tabindex="0"` : ""}>${nm(b)}</span><span class="sc">${sc[1] ?? "–"}</span></div></div></div>`;
+      const ftimer = (!amNoTimer() && ready) ? `<div class="mi-timer" data-tkey="${key}" hidden><button class="mi-timer-btn" type="button" data-start="${key}">${tr().startTimer}</button><span class="mi-timer-val" hidden></span><button class="mi-timer-btn" type="button" data-pause="${key}" hidden></button><button class="mi-timer-btn" type="button" data-stop="${key}" hidden>${tr().stopTimer}</button></div>` : "";
+      return `<div class="match-wrap">${miHtml(key)}${ftimer}<div class="match" role="button" tabindex="0"${ready ? ` data-amopen="${r}|${m}|5"` : ""}><div class="team"><span class="name"${ready ? ` data-amteam="${r}|${m}|0|5" role="button" tabindex="0"` : ""}>${nm(a)}</span><span class="sc">${sc[0] ?? "–"}</span></div><div class="team"><span class="name"${ready ? ` data-amteam="${r}|${m}|1|5" role="button" tabindex="0"` : ""}>${nm(b)}</span><span class="sc">${sc[1] ?? "–"}</span></div></div></div>`;
     };
     const col = (title, cells, mirror) => `<div class="round${mirror ? " mirror" : ""}"><div class="round-title">${title}</div><div class="slot-col">${cells}</div></div>`;
-    const champ = winOf(2, 0);
+    const champ = two ? winOf(1, 0) : winOf(2, 0);
     const champBox = `<div class="champion${champ != null ? " celebrate" : ""}"><div class="label">${en ? "Champion" : "Juara"}</div><div class="winner">${champ != null ? esc(amFinNames[champ]) : (en ? "Not yet" : "Belum ada")}</div></div>`;
-    const html = `<section class="am-stage am-final"><button class="am-expand-btn" type="button" aria-expanded="false" aria-label="${en ? 'Expand' : 'Perluas'}" title="${en ? 'Expand' : 'Perluas'}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><h2 class="stage-badge">${lang === "en" ? "Combined final" : "Final gabungan"}</h2><div class="am-final-row">`
-      + col(en ? "Semifinal left" : "Semifinal kiri", cell(card(0, 0, SFL[0]), false, true, 0) + cell(card(0, 1, SFL[1]), false, true, 1))
+    const html = `<section class="am-stage am-final"><button class="am-expand-btn" type="button" aria-expanded="false" aria-label="${en ? 'Expand' : 'Perluas'}" title="${en ? 'Expand' : 'Perluas'}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><h2 class="stage-badge">${lang === "en" ? "Combined final" : "Final gabungan"}</h2><div class="am-final-row${two ? ' am-final-two' : ''}">`
+      + (two
+        ? col(en ? "Semifinal 1" : "Semifinal 1", cell(card(0, 0, SFL[0]), false, true, 0, true))
+          + col("Final", cell(card(1, 0, FI), true, false, 0, true).replace("match-cell has-in", "match-cell has-in both-in"))
+          + col(en ? "Semifinal 2" : "Semifinal 2", cell(card(0, 1, SFL[1]), false, true, 1, true), true)
+        : col(en ? "Semifinal left" : "Semifinal kiri", cell(card(0, 0, SFL[0]), false, true, 0) + cell(card(0, 1, SFL[1]), false, true, 1))
       + col(en ? "Final left" : "Final kiri", cell(card(1, 0, FL), true, true, 0, true))
       + col("Final", cell(card(2, 0, FI), true, false, 0, true).replace("match-cell has-in", "match-cell has-in both-in"))
       + col(en ? "Final right" : "Final kanan", cell(card(1, 1, FR), true, true, 1, true), true)
-      + col(en ? "Semifinal right" : "Semifinal kanan", cell(card(0, 2, SFR[0]), false, true, 2) + cell(card(0, 3, SFR[1]), false, true, 3), true)
+      + col(en ? "Semifinal right" : "Semifinal kanan", cell(card(0, 2, SFR[0]), false, true, 2) + cell(card(0, 3, SFR[1]), false, true, 3), true))
       + `</div><div class="am-final-champ">${champBox}</div></section>`;
     amSetStage(0);
     return html;
@@ -3133,14 +3174,14 @@ html[data-theme="dark"]{--pop-ink:#fff}
         amTeams[`${amStg}|${r}|${m}`] = [A, B];
         const amFin = sc[0] !== null && sc[1] !== null && (amSumMode() ? sc[0] + sc[1] >= amTarget() : Math.max(sc[0], sc[1]) >= amTarget());
         const amState = amFin ? "done" : (sc[0] !== null || sc[1] !== null) ? "live" : "none";
-        ms += `<div class="match-wrap">${miHtml(`am:${amStg}:${r}:${m}`)}<div class="st-row">${stBadge(amState)}${!amNoTimer() && m === 0 ? cardTimerHtml(`am:round:${amStg}:${r}`) : ""}</div><div class="match" role="button" tabindex="0" data-amopen="${r}|${m}|${amStg}" aria-label="${en ? "Enter score" : "Isi skor"}: ${esc(amTeamName(A))} – ${esc(amTeamName(B))}">
+        ms += `<div class="match-wrap">${miHtml(`am:${amStg}:${r}:${m}`)}<div class="st-row">${stBadge(amState)}</div>${!amNoTimer() ? mTimerHtml(`am:${amStg}:${r}:${m}`) : ""}<div class="match" role="button" tabindex="0" data-amopen="${r}|${m}|${amStg}" aria-label="${en ? "Enter score" : "Isi skor"}: ${esc(amTeamName(A))} – ${esc(amTeamName(B))}">
           <div class="team"><span class="name" data-amteam="${r}|${m}|0|${amStg}" role="button" tabindex="0">${amTeamHtml(A)}</span><span class="sc${sc[0] !== null && sc[1] !== null && sc[0] > sc[1] ? " sc-win" : ""}">${sc[0] ?? "–"}</span></div>
           <div class="team"><span class="name" data-amteam="${r}|${m}|1|${amStg}" role="button" tabindex="0">${amTeamHtml(B)}</span><span class="sc${sc[0] !== null && sc[1] !== null && sc[1] > sc[0] ? " sc-win" : ""}">${sc[1] ?? "–"}</span></div>
         </div></div>`;
       });
       const rest = rd.rest ? `<p class="am-rest">${en ? "Rest" : "Istirahat"}: ${amTeamHtml(rd.rest)}</p>` : "";
       const rk = `am:round:${amStg}:${r}`;
-      const timer = amNoTimer(type) ? "" : `<div class="mi-timer" data-tkey="${rk}" hidden><button class="mi-timer-btn" type="button" data-start="${rk}">${tr().startTimer}</button><span class="mi-timer-val" hidden></span><button class="mi-timer-btn" type="button" data-pause="${rk}" hidden></button><button class="mi-timer-btn" type="button" data-stop="${rk}" hidden>${tr().stopTimer}</button></div>`;
+      const timer = "";
       const title = rd.ko ? rd.ko : `${en ? "Round" : "Ronde"} ${r + 1}`;
       cols.push({ r, html: `<section class="am-round"><h3>${title}</h3>${timer}${ms}${rest}</section>` });
     });
@@ -3155,7 +3196,7 @@ html[data-theme="dark"]{--pop-ink:#fff}
         if (rd.ko) return;
         const s = g.score(rd.r, m);
         if (s[0] === null || s[1] === null) return;
-        if (amRR() && Math.max(s[0], s[1]) < amTarget()) return;
+        if (amRR() && !amMatchDone(s)) return;
         const A = stat.get(mt[0].join(",")), B = stat.get(mt[1].join(","));
         if (!A || !B) return;
         A.played++; B.played++; A.diff += s[0] - s[1]; B.diff += s[1] - s[0]; A.pf += s[0]; B.pf += s[1];
@@ -3171,14 +3212,14 @@ html[data-theme="dark"]{--pop-ink:#fff}
           if (!((ka === kx && kb === ky) || (ka === ky && kb === kx))) return;
           const sc = g.score(rd.r, m);
           if (sc[0] === null || sc[1] === null) return;
-          if (amRR() && Math.max(sc[0], sc[1]) < amTarget()) return;
+          if (amRR() && !amMatchDone(sc)) return;
           const xs = ka === kx ? sc[0] : sc[1], ys = ka === kx ? sc[1] : sc[0];
           if (xs > ys) r = -1; else if (ys > xs) r = 1;
         }));
         return r;
       };
-      const srt = [...g.teams].sort((x, y) => { const a = stat.get(x.join(",")), b = stat.get(y.join(",")); return pk(b) - pk(a) || h2h(x, y) || b.diff - a.diff || b.pf - a.pf || x[0] - y[0]; });
-      table = `<table class="am-table"><thead><tr><th>#</th><th>${en ? "Team" : "Tim"}</th><th class="num">${en ? "Wins" : "Menang"}</th><th class="num">${en ? "Diff" : "Selisih"}</th><th class="num">${en ? "Points" : "Poin"}</th><th class="num">${en ? "Matches" : "Laga"}</th></tr></thead><tbody>${srt.map((t, k) => { const x = stat.get(t.join(",")); return `<tr><td>${k + 1}</td><td>${amTeamHtml(t)}</td><td class="num">${x.w}</td><td class="num">${x.diff}</td><td class="num">${x.w * 2}</td><td class="num">${x.played}</td></tr>`; }).join("")}</tbody></table>`;
+      const srt = [...g.teams].sort((x, y) => { const a = stat.get(x.join(",")), b = stat.get(y.join(",")); return amIndOn() ? (b.pf - a.pf || pk(b) - pk(a) || b.diff - a.diff || x[0] - y[0]) : (pk(b) - pk(a) || h2h(x, y) || b.diff - a.diff || b.pf - a.pf || x[0] - y[0]); });
+      table = `<table class="am-table"><thead><tr><th>#</th><th>${en ? "Team" : "Tim"}</th><th class="num">${en ? "Wins" : "Menang"}</th><th class="num">${en ? "Diff" : "Selisih"}</th><th class="num">${amIndOn() ? (en ? "Total pts" : "Total poin") : (en ? "Points" : "Poin")}</th><th class="num">${en ? "Matches" : "Laga"}</th></tr></thead><tbody>${srt.map((t, k) => { const x = stat.get(t.join(",")); return `<tr><td>${k + 1}</td><td>${amTeamHtml(t)}</td><td class="num">${x.w}</td><td class="num">${x.diff}</td><td class="num">${amIndOn() ? x.pf : x.w * 2}</td><td class="num">${x.played}</td></tr>`; }).join("")}</tbody></table>`;
     } else {
       const tl = g.tallyP();
       const order = Array.from({ length: n }, (_, i) => i).sort((a, b) => tl[b].pts - tl[a].pts || rank[a] - rank[b]);
@@ -3218,7 +3259,7 @@ html[data-theme="dark"]{--pop-ink:#fff}
     const target = amTarget();
     document.getElementById("amTitle").textContent = amFormat(setup.type);
     document.getElementById("amRound").textContent = `${en ? "Round" : "Ronde"} ${r + 1} · ${en ? "Court" : "Lapangan"} ${m + 1}`;
-    if (!rrA()) document.getElementById("amSub").textContent = amSetsMode() ? (en ? `First to ${target} set` : `Menang di ${target} set`) : (en ? `Target ${target} points` : `Target ${target} poin`);
+    if (!rrA()) document.getElementById("amSub").textContent = amSetsMode() ? (en ? `First to ${target} set` : `Menang di ${target} set`) : (amSumMode() ? (en ? `Game ends when both teams total ${target} points` : `Laga selesai saat total poin kedua tim mencapai ${target}`) : (en ? `Target ${target} points` : `Target ${target} poin`));
     document.getElementById("amFmt").textContent = AM_CFG[setup.type].team ? (en ? "Winner: higher score." : "Pemenang: skor lebih tinggi.") : (en ? "Points are counted for every player of the team." : "Poin dihitung untuk tiap pemain tim.");
     document.getElementById("amNameA").innerHTML = amTeamHtml(teams[0]);
     document.getElementById("amNameB").innerHTML = amTeamHtml(teams[1]);
@@ -3407,13 +3448,26 @@ html[data-theme="dark"]{--pop-ink:#fff}
     });
   }
   ensureExpBtns();
+  // Tangkap elemen jadi canvas. html-to-image memakai render browser sendiri, jadi mengerti CSS modern (color-mix dan sejenisnya).
+  // html2canvas lama gagal pada CSS itu, jadi hanya dipakai sebagai cadangan.
+  window.padelSnap = async function(el, o){
+    o = o || {};
+    if (window.htmlToImage && window.htmlToImage.toCanvas){
+      const base = { pixelRatio: o.scale || 1, backgroundColor: o.backgroundColor || undefined, cacheBust: false };
+      if (o.width) base.width = o.width;
+      if (o.height) base.height = o.height;
+      try { return await window.htmlToImage.toCanvas(el, base); }
+      catch (e1) { return await window.htmlToImage.toCanvas(el, Object.assign({}, base, { skipFonts: true })); }
+    }
+    return window.html2canvas(el, Object.assign({ useCORS: true }, o));
+  };
   // Simpan PNG: gambar seluruh area papan (bagan dan klasemen) ke berkas PNG.
   document.getElementById("pngBtn").addEventListener("click", async () => {
     const t = document.getElementById("pngBtn");
-    if (typeof html2canvas !== "function"){ window.alert(lang === "en" ? "Image library could not load. Check your connection." : "Pustaka gambar belum termuat. Periksa koneksi internet."); return; }
+    if (!(window.htmlToImage || typeof html2canvas === "function")){ window.alert(lang === "en" ? "Image library could not load. Check your connection." : "Pustaka gambar belum termuat. Periksa koneksi internet."); return; }
     t.disabled = true;
     try {
-      const canvas = await html2canvas(document.getElementById("exportArea"), { scale: 2, backgroundColor: null, useCORS: true });
+      const canvas = await window.padelSnap(document.getElementById("exportArea"), { scale: 2, backgroundColor: getComputedStyle(document.body).backgroundColor });
       canvas.toBlob(blob => {
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
@@ -3623,7 +3677,20 @@ html[data-theme="dark"]{--pop-ink:#fff}
       if (!w) { window.alert(lang === "en" ? "Allow pop-ups to open the tab." : "Izinkan pop-up agar tab terbuka."); return; }
       w.document.open();
       w.document.write(`<!doctype html><html lang="${lang === "en" ? "en" : "id"}" data-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${lang === "en" ? "Combined final" : "Final gabungan"}</title>${styles}</head><body style="padding:24px;background:${theme === "dark" ? "#0F2623" : "#E9EFEC"};color:${theme === "dark" ? "#f4ece3" : "#0B1F1C"}"><div id="zoomBar" style="position:sticky;top:0;z-index:10;display:flex;gap:8px;align-items:center;margin-bottom:12px"><button type="button" id="zOut" style="padding:8px 14px;border-radius:999px;border:0;font-weight:700;cursor:pointer">−</button><span id="zVal" style="min-width:56px;text-align:center;font-weight:700">100%</span><button type="button" id="zIn" style="padding:8px 14px;border-radius:999px;border:0;font-weight:700;cursor:pointer">+</button><button type="button" id="zReset" style="padding:8px 14px;border-radius:999px;border:0;font-weight:700;cursor:pointer">${lang === "en" ? "Reset zoom" : "Atur ulang zoom"}</button></div><style>#zWrap *:not(.champion):not(.champion *):not(.stage-badge):not(.q-tag){color:${theme === "dark" ? "#f4ece3" : "#0B1F1C"} !important}body,body *{color:${theme === "dark" ? "#f4ece3" : "#0B1F1C"}}.am-expand-btn,.am-expand-btn *{display:none}#zWrap .q-tag{display:inline-block;margin-right:6px;padding:3px 8px;border-radius:999px;font-family:var(--display);font-size:12px;font-weight:800;letter-spacing:.04em;vertical-align:middle;text-shadow:none}#zWrap .q-tag{background:#00544D !important;color:#ffffff !important}#zWrap .q-tag.qt-A{background:#3C85D4 !important;color:#FFFFFF !important}#zWrap .q-tag.qt-B{background:#7FAD80 !important;color:#0B1F1C !important}#zWrap .q-tag.qt-C{background:#E0A526 !important;color:#0B1F1C !important}#zWrap .q-tag.qt-D{background:#D9577F !important;color:#FFFFFF !important}
-</style><div id="zWrap" style="transform-origin:0 0">${clone.outerHTML}</div><script>(function(){var z=1,w=document.getElementById("zWrap"),v=document.getElementById("zVal");function ap(){w.style.transform="scale("+z+")";w.style.marginBottom=(w.scrollHeight*(z-1))+"px";w.style.marginRight=(w.scrollWidth*(z-1))+"px";v.textContent=Math.round(z*100)+"%";}function st(n){z=Math.max(0.5,Math.min(2.5,Math.round(n*100)/100));ap();}document.getElementById("zIn").onclick=function(){st(z+0.1);};document.getElementById("zOut").onclick=function(){st(z-0.1);};document.getElementById("zReset").onclick=function(){st(1);};document.addEventListener("wheel",function(e){if(e.ctrlKey){e.preventDefault();st(z+(e.deltaY<0?0.1:-0.1));}},{passive:false});})();<\/script></body></html>`);
+
+/* Mode gelap: kartu pertandingan berwarna putih, jadi semua teks di dalamnya harus gelap */
+html[data-theme="dark"] #zWrap .match,html[data-theme="dark"] #zWrap .match .team,html[data-theme="dark"] #zWrap .match .name,html[data-theme="dark"] #zWrap .match .sc,html[data-theme="dark"] #zWrap .match .name *:not(.q-tag):not(.q-tag *),html[data-theme="dark"] #zWrap .match-cell .team span:not(.q-tag):not(.q-tag *){color:#0B1F1C !important;text-shadow:none !important}
+html[data-theme="dark"] #zWrap .mi .mi-time,html[data-theme="dark"] #zWrap .mi .mi-court,html[data-theme="dark"] #zWrap .mi .mi-court *,html[data-theme="dark"] #zWrap .mi .mi-num{color:#0B1F1C !important;-webkit-text-fill-color:#0B1F1C !important;opacity:1 !important}
+html[data-theme="dark"] #zWrap .mi-timer-btn,html[data-theme="dark"] #zWrap .am-final .mi-timer-btn{color:#0B1F1C !important;background:#fff !important}
+html[data-theme="dark"] #zWrap .st,html[data-theme="dark"] #zWrap .st-row *{text-shadow:none}
+html[data-theme="dark"] #zoomBar button{color:#0B1F1C !important;background:#fff !important}
+html[data-theme="dark"] #zWrap .mi-date-sel,html[data-theme="dark"] #zWrap .mi-date-sel option{color:#f4ece3 !important}
+html[data-theme="dark"] #zWrap .mi-date-sel option{background:#0F2623 !important}
+html[data-theme="dark"] #zWrap .round-title,html[data-theme="dark"] #zWrap .am-final h2,html[data-theme="dark"] #zWrap .am-final h3{color:#f4ece3 !important}
+html[data-theme="dark"] #zWrap .champion,html[data-theme="dark"] #zWrap .champion *{color:#1c1b1a !important}
+html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] body #zWrap .mi-timer button{color:#0B1F1C !important;background:#fff !important}
+#zWrap .mq-in{animation:none !important;transform:none !important}
+</style><div id="zWrap" style="transform-origin:0 0">${clone.outerHTML}</div><script>(function(){if(document.documentElement.getAttribute("data-theme")==="dark"){document.querySelectorAll("#zWrap .mi-timer-btn").forEach(function(b){b.style.setProperty("color","#0B1F1C","important");b.style.setProperty("-webkit-text-fill-color","#0B1F1C","important")})}var z=1,w=document.getElementById("zWrap"),v=document.getElementById("zVal");function ap(){w.style.transform="scale("+z+")";w.style.marginBottom=(w.scrollHeight*(z-1))+"px";w.style.marginRight=(w.scrollWidth*(z-1))+"px";v.textContent=Math.round(z*100)+"%";}function st(n){z=Math.max(0.5,Math.min(2.5,Math.round(n*100)/100));ap();}document.getElementById("zIn").onclick=function(){st(z+0.1);};document.getElementById("zOut").onclick=function(){st(z-0.1);};document.getElementById("zReset").onclick=function(){st(1);};document.addEventListener("wheel",function(e){if(e.ctrlKey){e.preventDefault();st(z+(e.deltaY<0?0.1:-0.1));}},{passive:false});})();<\/script></body></html>`);
       w.document.close();
       return;
     }
@@ -4117,14 +4184,14 @@ html[data-theme="dark"]{--pop-ink:#fff}
     pdfBtn.textContent = t.pdfPrep;
     let printing = false, flashMsg = null;
     try {
-      if (!window.jspdf || !window.html2canvas) throw new Error("library belum siap");
+      if (!window.jspdf || !(window.htmlToImage || window.html2canvas)) throw new Error("library belum siap");
       await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
       const fullW = Math.ceil(Math.max(st.area.scrollWidth, st.area.offsetWidth, st.wrapEl.scrollWidth + st.wrapEl.getBoundingClientRect().left - st.area.getBoundingClientRect().left));
       const fullH = Math.ceil(Math.max(st.area.scrollHeight, st.area.offsetHeight));
       // Skala menyesuaikan ukuran bagan. Canvas yang terlalu besar (terutama di HP) bisa terpotong atau kosong.
       const scale = Math.max(1, Math.min(2, Math.sqrt(12000000 / (fullW * fullH))));
-      const canvas = await window.html2canvas(st.area, {
-        backgroundColor: "#E6FBF6", scale, useCORS: true,
+      const canvas = await window.padelSnap(st.area, {
+        backgroundColor: "#E6FBF6", scale,
         width: fullW, height: fullH,
         windowWidth: Math.max(fullW + 40, 1100), windowHeight: Math.max(fullH + 40, 900),
         scrollX: 0, scrollY: -window.scrollY
@@ -5166,7 +5233,7 @@ html[data-theme="dark"]{--pop-ink:#fff}
   function modeSummaryText(){
     if (setup.mode === "waktu") return "Berdasarkan waktu, " + setup.minutes + " menit.";
     if (setup.mode === "poin" && setup.type === "rr" && setup.rrScoring === "A" && setup.sets) return "Opsi A, set / game: " + setsLabel(setup.sets) + ".";
-    if (setup.mode === "poin" && setup.type === "rr" && setup.matchPts) return "Opsi B, total poin " + setup.matchPts + " per laga" + (setup.rrRounds > 0 ? ", " + setup.rrRounds + " ronde" : "") + (setup.rrTimer === true ? ", hitung mundur " + (setup.minutes || 60) + " menit per ronde." : ", tanpa hitung mundur.");
+    if (setup.mode === "poin" && setup.type === "rr" && setup.matchPts) return "Opsi B, total poin " + setup.matchPts + " per laga" + (setup.indPts === true ? ", peringkat total poin individu" : "") + (setup.rrRounds > 0 ? ", " + setup.rrRounds + " ronde" : "") + (setup.rrTimer === true ? ", hitung mundur " + (setup.minutes || 60) + " menit per ronde." : ", tanpa hitung mundur.");
     if (setup.mode === "poin" && amIsSets(setup.type) && setup.sets) return "Jumlah poin tetap, " + setsLabel(setup.sets) + (amNoTimer() ? "." : ", timer " + (setup.minutes || 60) + " menit per ronde.");
     if (setup.mode === "poin" && setup.type !== "tim" && setup.matchPts) return "Poin per match " + setup.matchPts + ", timer " + (setup.minutes || 60) + " menit per ronde.";
     if (setup.mode === "poin" && setup.sets) return "Jumlah poin tetap, " + setsLabel(setup.sets) + ".";
@@ -5193,6 +5260,9 @@ html[data-theme="dark"]{--pop-ink:#fff}
     document.getElementById("modeFmtBlock").hidden = isTime || pts;
     document.getElementById("modePtsBlock").hidden = !pts;
     document.getElementById("modeRrBlock").hidden = !isRr;
+    const indShow = false; // Peringkat selalu total poin yang didapat; pilihan terpisah tidak diperlukan lagi
+    document.getElementById("modeIndBlock").hidden = !indShow;
+    document.querySelectorAll("[data-ind]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.ind === "1") === (modeDraft.ind === true))));
     document.getElementById("modeRounds").value = modeDraft.rounds ? String(modeDraft.rounds) : "";
     document.querySelectorAll("[data-rrs]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.rrs === (modeDraft.rrs || "B"))));
     document.getElementById("modeMin").value = String(modeDraft.minutes || 60);
@@ -5201,11 +5271,12 @@ html[data-theme="dark"]{--pop-ink:#fff}
     document.getElementById("modeErr").textContent = "";
   }
   function openModePop(mode){
-    modeDraft = { mode: mode, sets: setup.sets, minutes: setup.minutes, pts: setup.matchPts, timerOn: setup.type === "rr" ? setup.rrTimer === true : setup.timerOn !== false, rrs: setup.rrScoring === "A" ? "A" : "B", rounds: setup.rrRounds || "" };
+    modeDraft = { mode: mode, sets: setup.sets, minutes: setup.minutes, pts: setup.matchPts, timerOn: setup.type === "rr" ? setup.rrTimer === true : setup.timerOn !== false, rrs: setup.rrScoring === "A" ? "A" : "B", rounds: setup.rrRounds || "", ind: setup.indPts === true };
     paintModePop();
     document.getElementById("modeScrim").hidden = false;
     (mode === "waktu" ? document.getElementById("modeMin") : document.querySelector("[data-sets2]")).focus();
   }
+  document.querySelectorAll("[data-ind]").forEach(b => b.addEventListener("click", () => { modeDraft.ind = b.dataset.ind === "1"; paintModePop(); }));
   document.getElementById("modeTimerOn").addEventListener("click", () => {
     modeDraft.timerOn = !(modeDraft.timerOn !== false);
     paintModePop();
@@ -5240,6 +5311,7 @@ html[data-theme="dark"]{--pop-ink:#fff}
       if (!rrNoTimer && !(mins >= 1 && mins <= 600)){ document.getElementById("modeErr").textContent = t.timeErr; return; }
       setup.mode = "poin";
       setup.matchPts = modeDraft.pts;
+      setup.indPts = ["rr", "teamam", "teammex"].includes(setup.type) && modeDraft.ind === true;
       if (!rrNoTimer) setup.minutes = mins;
     } else {
       if (!modeDraft.sets){ document.getElementById("modeErr").textContent = t.fmtErr; return; }
@@ -5252,6 +5324,7 @@ html[data-theme="dark"]{--pop-ink:#fff}
       setup.rrRounds = rv ? Number(rv) : 0;
     }
     if (setup.type === "rr") setup.rrTimer = modeDraft.timerOn === true;
+    if (isTime || !(setup.type !== "tim" && !amIsSets(setup.type) && !(setup.type === "rr" && modeDraft.rrs === "A"))) setup.indPts = false;
     setup.timerOn = isTime ? true : (setup.type === "rr" ? modeDraft.timerOn === true : modeDraft.timerOn !== false);
     saveSetup();
     closeModePop();
@@ -5342,7 +5415,7 @@ html[data-theme="dark"]{--pop-ink:#fff}
     document.querySelectorAll(".mi-timer").forEach(el => {
       const isDlg = el.id === "dlgTimer", isAm = el.id === "amTimer";
       if (isDlg) el.dataset.tkey = open || "";
-      if (isAm) el.dataset.tkey = amCur ? `am:round:${amStg}:${amCur[0]}` : "";
+      if (isAm) el.dataset.tkey = amCur ? `am:${amStg}:${amCur[0]}:${amCur[1]}` : "";
       el.hidden = !on || (isDlg && !open) || (isAm && !amCur);
       if (el.hidden) return;
       const key = el.dataset.tkey;
