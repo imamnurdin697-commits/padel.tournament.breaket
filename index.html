@@ -108,7 +108,7 @@ button{font:inherit;cursor:pointer}
 .tut{margin-top:20px}
 .tut-in{animation:tutIn .45s ease both}
 @keyframes tutIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.tut-in{animation:none}}
+@media not all{.tut-in{animation:none}}
 .tut-card{border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:16px 18px;background:rgba(255,255,255,.06);max-width:560px;min-height:112px}
 .tut-card h3{margin:0 0 6px;font-family:var(--font);font-size:15px;font-weight:700;letter-spacing:.01em}
 .tut-card p{margin:0;font-size:14px;line-height:1.55;opacity:.92}
@@ -120,7 +120,7 @@ button{font:inherit;cursor:pointer}
 [data-theme="dark"] .tk-item{background:transparent;color:var(--ok);border-color:var(--ok)}
 [data-theme="dark"] .tk-label{color:var(--ok)}
 @keyframes tickerR{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion: reduce){.ticker-track{animation:none}}
+@media not all{.ticker-track{animation:none}}
 
 .hero::before{content:"";position:absolute;inset:0;background-image:var(--court-tex);background-size:cover;background-position:center;opacity:.45;pointer-events:none}
 .hero-inner{position:relative;max-width:1240px;margin:0 auto}
@@ -325,7 +325,7 @@ footer{margin:28px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-soft);ma
 body.lay-phone .wl-login{grid-template-columns:minmax(0,1fr)}
 body.lay-phone .wl-hero{min-height:560px}
 body.lay-phone .wl-chip{display:none}
-@media (prefers-reduced-motion: reduce){.wl-chip{transition:none}}
+@media not all{.wl-chip{transition:none}}
 
 /* Bola padel yang menggelinding terus di belakang tombol Mulai turnamen (welcome dan aturan) */
 #gateStart, #rulesStart{position:relative;overflow:hidden;isolation:isolate}
@@ -343,7 +343,7 @@ body.lay-phone .wl-chip{display:none}
   96%{opacity:1}
   100%{transform:translate(var(--travel,200px),0) rotate(1080deg);opacity:0}
 }
-@media (prefers-reduced-motion: reduce){#gateStart::before, #rulesStart::before{animation:none;display:none}}
+@media not all{#gateStart::before, #rulesStart::before{animation:none;display:none}}
 
 
 .rule-box{border:1.5px solid rgba(255,255,255,.35);border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.5;background:rgba(255,255,255,.06);min-height:72px;margin:14px 0 0}
@@ -521,7 +521,7 @@ body.view-full .third-area{margin-top:30px}
   .dialog{padding:16px;border-radius:20px}
   .pts{min-width:110px;font-size:40px}
 }
-@media (prefers-reduced-motion: reduce){
+@media not all{
   *,*::before,*::after{transition:none !important;animation:none !important}
 }
 
@@ -613,7 +613,7 @@ body.view-full .third-area{margin-top:30px}
 .pl-text{font:800 22px/1 var(--display);letter-spacing:.02em}
 @keyframes plSwing{from{transform:rotate(-4deg) translateX(-4px)}to{transform:rotate(5deg) translateX(4px)}}
 @keyframes plBall{0%{transform:translate(0,0);opacity:1}70%{transform:translate(-120px,22px);opacity:1}100%{transform:translate(-150px,30px);opacity:0}}
-@media (prefers-reduced-motion: reduce){.pl-fig,.pl-ball{animation:none}}
+@media not all{.pl-fig,.pl-ball{animation:none}}
 @keyframes spinIn{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @keyframes spinBlink{0%,100%{fill:hsl(var(--wh,40) 65% 82%)}25%,75%{fill:hsl(var(--wh,40) 100% 50%)}}
 .spin-win{animation:spinBlink 1.2s steps(1,end) 2}
@@ -635,7 +635,7 @@ body.view-full .third-area{margin-top:30px}
   .spin-body .spin-left,.spin-body .spin-stage,.spin-body .spin-result{grid-column:1;grid-row:auto}
   .spin-body .spin-list{max-height:200px}
 }
-@media (prefers-reduced-motion: reduce){.spin-pop,.spin-win,.spin-glow{animation:none}}
+@media not all{.spin-pop,.spin-win,.spin-glow{animation:none}}
 .spin-lbl{font-weight:700}
 .spin-input{width:100%;min-height:120px;resize:vertical}
 .spin-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:220px;overflow:auto;margin:0 0 10px}
@@ -648,7 +648,7 @@ body.view-full .third-area{margin-top:30px}
 .spin-stage{display:flex;justify-content:center}
 .spin-stage svg{width:min(340px,100%);height:auto;overflow:visible}
 #spinG{transform-origin:0 0;transition:transform 4s cubic-bezier(.17,.67,.2,1)}
-@media (prefers-reduced-motion: reduce){#spinG{transition-duration:.01s !important}}
+@media not all{#spinG{transition-duration:.01s !important}}
 .spin-result{min-height:26px;font-family:var(--display);font-weight:800;font-size:20px;text-align:center}
 #rosterPair[aria-pressed="true"]{background:var(--ok);color:#002421;border-color:var(--ok)}
 .player-list{display:none}
@@ -789,7 +789,7 @@ body.viewmode .exp-btn{display:none !important}
 .slide-in-r{ animation: slide-r .32s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes slide-l{ from{ transform: translateX(48px); opacity:0 } to{ transform: none; opacity:1 } }
 @keyframes slide-r{ from{ transform: translateX(-48px); opacity:0 } to{ transform: none; opacity:1 } }
-@media (prefers-reduced-motion: reduce){
+@media not all{
   *, *::before, *::after{ animation: none !important; transition: none !important; }
 }
 
@@ -1567,7 +1567,7 @@ html body .am-final-row .mi .mi-court{font-family:"Plus Jakarta Sans",ui-sans-se
 .am-final-row .mi-court{overflow:hidden;white-space:nowrap;display:inline-block;max-width:100%;vertical-align:middle}
 .am-final-row .mi-court .mq-in{display:inline-block;white-space:nowrap;animation:mqRun 9s linear infinite}
 @keyframes mqRun{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-@media (prefers-reduced-motion: reduce){.am-final-row .mi-court .mq-in{animation:none}}
+@media not all{.am-final-row .mi-court .mq-in{animation:none}}
 /* Pintasan: musik dan logo turnamen ditampilkan di dalam dock pintasan. */
 #floatDock .music-bar{flex-direction:column;align-items:stretch;gap:6px;margin:0;padding-top:6px;border-top:1px solid var(--line);width:100%}
 #floatDock .music-btn{width:100%;justify-content:center}
@@ -1800,13 +1800,13 @@ html[data-theme="dark"]{--pop-ink:#fff}
 #drawerDock .music-bar.open .music-pop > *:nth-child(4){animation-delay:.28s}
 #drawerDock .music-bar.open .music-pop > *:nth-child(5){animation-delay:.34s}
 #drawerDock .music-bar.open .music-pop > *:nth-child(n+6){animation-delay:.4s}
-@media (prefers-reduced-motion: reduce){.drawer.pop-go .drawer-sec .stg,#drawerDock .music-bar.open .music-pop,#drawerDock .music-bar.open .music-pop > *{animation:none !important}}
+@media not all{.drawer.pop-go .drawer-sec .stg,#drawerDock .music-bar.open .music-pop,#drawerDock .music-bar.open .music-pop > *{animation:none !important}}
 
 /* Kotak popup tumbuh bertahap dari atas, mengikuti item yang muncul satu per satu */
 @keyframes dkBoxGrow{from{clip-path:inset(0 0 100% 0 round 28px)}to{clip-path:inset(0 0 -2px 0 round 28px)}}
 .drawer.pop-go{animation:dkBoxGrow var(--grow,.6s) cubic-bezier(.22,1,.36,1) both}
 #drawerDock .music-bar.open .music-pop{animation:dkItemIn .42s cubic-bezier(.22,1,.36,1) both,dkBoxGrow .6s cubic-bezier(.22,1,.36,1) both}
-@media (prefers-reduced-motion: reduce){.drawer.pop-go{animation:none !important}}
+@media not all{.drawer.pop-go{animation:none !important}}
 
 /* Popup meluncur dari kanan (sisi dock) ke kiri */
 @keyframes dkBoxGrow{from{clip-path:inset(0 0 0 100% round 28px);transform:translateX(90px);opacity:0}60%{opacity:1}to{clip-path:inset(0 0 0 0 round 28px);transform:translateX(0);opacity:1}}
@@ -1904,7 +1904,7 @@ html body:not(.lay-wide) .drawer.pop-go .drawer-sec:not([hidden]) .stg{animation
 html body:not(.lay-wide) #chatScrim:not([hidden]){animation:dkUp .5s cubic-bezier(.22,1,.36,1) backwards}
 html body:not(.lay-wide) #drawerDock .music-bar.open .music-pop{animation:dkUp .5s cubic-bezier(.22,1,.36,1) backwards !important}
 html body:not(.lay-wide) #drawerDock .music-bar.open .music-pop > *{animation-name:dkItemUp !important}
-@media (prefers-reduced-motion: reduce){html body:not(.lay-wide) .drawer.pop-go,html body:not(.lay-wide) #chatScrim:not([hidden]),html body:not(.lay-wide) #drawerDock .music-bar.open .music-pop{animation:none !important}}
+@media not all{html body:not(.lay-wide) .drawer.pop-go,html body:not(.lay-wide) #chatScrim:not([hidden]),html body:not(.lay-wide) #drawerDock .music-bar.open .music-pop{animation:none !important}}
 
 /* HP: dialog Daftar pemain dan Spin lebih kecil */
 html body:not(.lay-wide) #rosterScrim,html body:not(.lay-wide) #spinScrim{padding:10px}
@@ -1985,6 +1985,15 @@ html body:not(.lay-wide) .am-final-champ .champion{min-width:0;width:100%;max-wi
 
 #dkShortcut{position:relative}
 #dkShortcut .dk-badge{top:2px;right:calc(50% - 22px);box-shadow:0 0 0 2px var(--pop-solid,#fff);z-index:3}
+
+/* HP: matikan efek yang berat (blur latar dan filter SVG) supaya tidak macet saat scroll */
+html body:not(.lay-wide) *,html body:not(.lay-wide) *::before,html body:not(.lay-wide) *::after{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+html body:not(.lay-wide) svg [filter],html body:not(.lay-wide) svg[filter]{filter:none !important}
+html body:not(.lay-wide) #drawerDock.drawer-dock,html body:not(.lay-wide) .drawer,html body:not(.lay-wide) .chat-box,html body:not(.lay-wide) #drawerDock .music-bar.open .music-pop{background:var(--pop-solid,var(--pop-bg)) !important}
+html body:not(.lay-wide) #drawerScrim{background:rgba(0,0,0,.28) !important}
+html body:not(.lay-wide) #chatScrim{background:transparent !important}
+html body:not(.lay-wide) .am-stage,html body:not(.lay-wide) .round,html body:not(.lay-wide) .match-wrap{will-change:auto !important}
+html body:not(.lay-wide) #drawerDock.drawer-dock,html body:not(.lay-wide) #drawerDock.drawer-dock::before{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -4799,7 +4808,7 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
   }
   function flickPtr(){
     const el = document.getElementById("spinPtr");
-    if (!el || !el.animate || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    if (!el || !el.animate || false) return;
     el.animate([{ transform: "rotate(-18deg)" }, { transform: "rotate(0deg)" }], { duration: 150, easing: "ease-out" });
   }
   function paintPointer(ang){
@@ -4970,7 +4979,7 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
     const base = ((-90 - center) % 360 + 360) % 360;
     const cur = ((spinAngle % 360) + 360) % 360;
     const d = (base - cur + 360) % 360;
-    const reduce = (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || n === 1; /* sisa 1 pemain: langsung terpilih */
+    const reduce = false || n === 1; /* sisa 1 pemain: langsung terpilih */
     const turns = reduce ? 0 : 2160;
     spinAngle = spinAngle + turns + d;
     const g = spinEl("spinWheel").querySelector("#spinG");
@@ -6419,14 +6428,18 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
 (function(){
   let raf = 0;
   function alignMid(){
-    document.querySelectorAll(".match-cell").forEach(c => {
+    if (document.hidden) return;
+    const cells = document.querySelectorAll(".match-cell"), ups = [];
+    cells.forEach(c => {
       const m = c.querySelector(":scope > .match-wrap > .match") || c.querySelector(".match");
-      if (!m) { c.style.removeProperty("--mid-y"); return; }
+      if (!m) { if (c.style.getPropertyValue("--mid-y")) ups.push([c, null]); return; }
       const cr = c.getBoundingClientRect(), mr = m.getBoundingClientRect();
       const k = c.offsetHeight ? cr.height / c.offsetHeight : 1; /* skala zoom */
       const dy = ((mr.top + mr.height / 2) - (cr.top + cr.height / 2)) / k;
-      c.style.setProperty("--mid-y", dy + "px");
+      const v = Math.round(dy * 10) / 10 + "px";
+      if (c.style.getPropertyValue("--mid-y") !== v) ups.push([c, v]);
     });
+    ups.forEach(([c, v]) => { if (v == null) c.style.removeProperty("--mid-y"); else c.style.setProperty("--mid-y", v); });
   }
   const queue = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(alignMid); };
   new MutationObserver(queue).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
@@ -6434,7 +6447,7 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
   window.addEventListener("resize", queue);
   window.addEventListener("load", queue);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
-  setInterval(queue, 500); /* tangkap perubahan tinggi kotak (jadwal, badge, font) yang tidak memicu mutasi */
+  setInterval(queue, 1500); /* tangkap perubahan tinggi kotak (jadwal, badge, font) yang tidak memicu mutasi */
   queue();
 })();
 </script>
