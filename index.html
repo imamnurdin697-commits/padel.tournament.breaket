@@ -1982,6 +1982,9 @@ html body:not(.lay-wide) .am-final .team,html body:not(.lay-wide) .am-final .mat
 html body:not(.lay-wide) .am-final .team .name{min-width:0;white-space:normal;overflow-wrap:anywhere}
 html body:not(.lay-wide) .am-final-champ{margin-top:16px}
 html body:not(.lay-wide) .am-final-champ .champion{min-width:0;width:100%;max-width:340px}
+
+#dkShortcut{position:relative}
+#dkShortcut .dk-badge{top:2px;right:calc(50% - 22px);box-shadow:0 0 0 2px var(--pop-solid,#fff);z-index:3}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -2216,7 +2219,7 @@ html body:not(.lay-wide) .am-final-champ .champion{min-width:0;width:100%;max-wi
     <button class="dk" data-dk="2" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="2"></span></span><span class="dk-ic" data-ic="2"></span><span class="dk-lbl" id="dk2"></span></button>
     <button class="dk" data-dk="4" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="4"></span></span><span class="dk-ic" data-ic="4"></span><span class="dk-lbl" id="dk4"></span></button>
     <button class="dk" data-dk="5" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="gear"></span></span><span class="dk-ic" data-ic="gear"></span><span class="dk-lbl" id="dk5"></span></button>
-    <button class="dk" id="dkShortcut" data-dk="6" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="chat"></span></span><span class="dk-ic" data-ic="chat"></span><span class="dk-lbl">Chat</span></button>
+    <button class="dk" id="dkShortcut" data-dk="6" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="chat"></span></span><span class="dk-ic" data-ic="chat"></span><span class="dk-lbl">Chat</span><span class="fd-badge dk-badge" id="dkBadge" hidden>0</span></button>
     <div class="music-bar" id="musicBar" role="group" aria-label="Musik">
     <button class="dk" id="musicOne" type="button" aria-expanded="false" aria-label="Musik" title="Musik"><span class="dk-bub"><span class="dk-ic" data-ic="music"></span></span><span class="dk-ic" data-ic="music"></span><span class="dk-lbl">Musik</span></button>
     <div class="music-pop" id="musicPop">
@@ -6798,6 +6801,7 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
   const sb = () => window.padelSb || null;
   const seen = new Set();
   let lastId = 0;
+  let pendingOpen = false;
   let deviceId = null, myLetter = null, myUid = null, channel = null, channelUid = null, loadedFor = null, unread = 0, toastTimer = 0;
   try { deviceId = localStorage.getItem("padelDeviceId"); if (!deviceId) { deviceId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)); localStorage.setItem("padelDeviceId", deviceId); } } catch (e) { deviceId = "dev-" + Math.random().toString(36).slice(2); }
   const letterFor = n => { let s = "", k = n; do { s = String.fromCharCode(65 + (k % 26)) + s; k = Math.floor(k / 26) - 1; } while (k >= 0); return s; };
@@ -6830,6 +6834,7 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
   function paintBadge(){
     const b = $("chatBadge");
     b.hidden = unread === 0; b.textContent = unread > 9 ? "9+" : String(unread);
+    const d = $("dkBadge"); if (d) { d.hidden = unread === 0; d.textContent = b.textContent; }
   }
   function toast(m){
     const t = $("chatToast");
@@ -6860,9 +6865,14 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
   }
   async function open(){
     const client = sb();
-    if (!client){ alert("Supabase belum terhubung."); return; }
+    if (!client){
+      $("chatScrim").hidden = false; $("chatMe").textContent = "";
+      $("chatList").innerHTML = '<div class="chat-empty">Chat belum bisa dipakai. Pastikan perangkat terhubung ke internet, lalu muat ulang halaman.</div>';
+      showErr(""); return;
+    }
     const { data } = await client.auth.getSession();
-    if (!data.session){ const a = $("authBtn"); a && a.click(); return; }
+    if (!data.session){ pendingOpen = true; const a = $("authBtn"); a && a.click(); return; }
+    pendingOpen = false;
     $("chatScrim").hidden = false;
     unread = 0; paintBadge(); $("chatToast").hidden = true;
     const uid = data.session.user.id;
@@ -6897,6 +6907,11 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
   $("chatClose").addEventListener("click", () => { $("chatScrim").hidden = true; });
   $("chatScrim").addEventListener("click", e => { if (e.target.id === "chatScrim") $("chatScrim").hidden = true; });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && chatOpen()) $("chatScrim").hidden = true; });
+  document.addEventListener("click", e => {
+    if (!chatOpen()) return;
+    if (e.target.closest && e.target.closest(".chat-box, #drawerDock, #chatToast, #authScrim, .scrim")) return;
+    $("chatScrim").hidden = true;
+  });
   $("chatForm").addEventListener("submit", async e => {
     e.preventDefault();
     const text = $("chatInput").value.trim();
@@ -6915,7 +6930,7 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
   if (client){
     client.auth.getSession().then(({ data }) => { if (data.session) ensureChannel(data.session.user.id); });
     client.auth.onAuthStateChange((_e, session) => {
-      if (session) ensureChannel(session.user.id);
+      if (session) { ensureChannel(session.user.id); if (pendingOpen) { pendingOpen = false; setTimeout(open, 150); } }
       else { if (channel) { try { client.removeChannel(channel); } catch (e) {} } channel = null; channelUid = null; myUid = null; myLetter = null; loadedFor = null; }
     });
   }
