@@ -1960,6 +1960,28 @@ html body:not(.lay-wide) #drawerDock.drawer-dock.dk-hide{transform:translateY(ca
 html body:not(.lay-wide) #dockPeek{position:fixed;left:50%;bottom:0;transform:translate(-50%,12px);z-index:34;width:96px;height:26px;border:0;background:transparent;padding:0;opacity:0;pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.22,1,.36,1);display:block}
 html body:not(.lay-wide) #dockPeek::after{content:"";position:absolute;left:50%;bottom:7px;transform:translateX(-50%);width:54px;height:5px;border-radius:5px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 html body:not(.lay-wide).dock-hid #dockPeek{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+
+/* HP: perbaiki bagian yang terpotong */
+html body:not(.lay-wide) #boardSection .sched-row{display:flex;flex-wrap:wrap;gap:4px 10px;max-width:100%}
+html body:not(.lay-wide) #boardSection .sched-row label,html body:not(.lay-wide) #boardSection .sched-row .loc{display:flex !important;flex-wrap:nowrap;width:100%;min-width:0;max-width:100%}
+html body:not(.lay-wide) #boardSection .sched-row input,html body:not(.lay-wide) #schedInput,html body:not(.lay-wide) #boardSection .sched-row .field{flex:1 1 0;min-width:0 !important;width:100% !important;max-width:100%}
+html body:not(.lay-wide) .am-table{table-layout:auto;width:100%}
+html body:not(.lay-wide) .am-side .am-table th,html body:not(.lay-wide) .am-side .am-table td,html body:not(.lay-wide) .am-table th,html body:not(.lay-wide) .am-table td{padding:6px 4px !important;font-size:12.5px !important}
+html body:not(.lay-wide) .am-table td:nth-child(2),html body:not(.lay-wide) .am-table th:nth-child(2){min-width:0 !important;white-space:normal;overflow-wrap:anywhere}
+html body:not(.lay-wide) .am-side,html body:not(.lay-wide) .am-stage{min-width:0;max-width:100%}
+/* Final gabungan di HP: susun ke bawah, satu kolom penuh, tanpa garis penghubung */
+html body.lay-phone .am-final-row,html body:not(.lay-wide) .am-final-row{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:none !important;overflow:visible !important;gap:6px 0 !important}
+html body:not(.lay-wide) .am-final-row > .round > .round-title,html body:not(.lay-wide) .am-final-row > .round > .slot-col{grid-column:1 !important;grid-row:auto !important}
+html body:not(.lay-wide) .am-final-row .round-title{margin:10px 0 2px}
+html body:not(.lay-wide) .am-final-row .match-cell{padding:6px 0 !important}
+html body:not(.lay-wide) .am-final-row .match-cell::before,html body:not(.lay-wide) .am-final-row .match-cell::after,html body:not(.lay-wide) .am-final-row .vb{display:none !important}
+html body:not(.lay-wide) .am-final-row .slot-col{gap:6px;justify-content:flex-start}
+html body:not(.lay-wide) .am-final .mi-line,html body:not(.lay-wide) .am-final .mi{flex-wrap:wrap;min-width:0;max-width:100%}
+html body:not(.lay-wide) .am-final .mi-court,html body:not(.lay-wide) .am-final .mi-half{min-width:0;max-width:100%}
+html body:not(.lay-wide) .am-final .team,html body:not(.lay-wide) .am-final .match{min-width:0;max-width:100%}
+html body:not(.lay-wide) .am-final .team .name{min-width:0;white-space:normal;overflow-wrap:anywhere}
+html body:not(.lay-wide) .am-final-champ{margin-top:16px}
+html body:not(.lay-wide) .am-final-champ .champion{min-width:0;width:100%;max-width:340px}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
