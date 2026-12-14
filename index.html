@@ -1875,6 +1875,24 @@ html body.lay-wide #drawer.drawer,html body.lay-wide #chatScrim{right:82px !impo
   html body.lay-wide #dockHandle{display:block;position:fixed;right:0;top:calc(64px + 160px);z-index:34;width:5px;height:64px;border-radius:6px 0 0 6px;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.25);opacity:.9;pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.22,1,.36,1)}
   html body.lay-wide.dock-out #dockHandle{opacity:0;transform:translateX(8px)}
 }
+
+/* Layout HP: dock selebar layar di bawah, semua popup (menu, musik, chat) sejajar tepat di atas dock */
+html body:not(.lay-wide) #drawerDock.drawer-dock{left:8px !important;right:8px !important;bottom:max(10px,env(safe-area-inset-bottom)) !important;top:auto !important;transform:none !important;width:auto !important;max-width:none !important;box-sizing:border-box;padding:6px !important;gap:0 !important;border-radius:26px !important;justify-content:space-between !important;flex-direction:row !important}
+html body:not(.lay-wide) #drawerDock.drawer-dock .dk{flex:1 1 0 !important;width:auto !important;min-width:0 !important;padding:6px 1px !important;border-radius:20px !important;gap:3px}
+html body:not(.lay-wide) #drawerDock.drawer-dock .dk-lbl{font-size:9.5px !important;line-height:1.1;text-align:center;overflow-wrap:normal !important;word-break:normal !important}
+html body:not(.lay-wide) #drawerDock.drawer-dock #dk0{font-size:8.5px !important;white-space:normal;padding:0 1px}
+html body:not(.lay-wide) #drawerDock.drawer-dock .dk-ic{width:20px !important;height:20px !important}
+html body:not(.lay-wide) .drawer{top:auto !important;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 74px) !important;left:8px !important;right:8px !important;width:auto !important;max-width:none !important;height:auto !important;max-height:calc(100dvh - 74px - 28px - max(10px,env(safe-area-inset-bottom))) !important;border-radius:26px !important;padding:12px !important;transform-origin:center bottom}
+html body:not(.lay-wide) #chatScrim{top:auto !important;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 74px) !important;left:8px !important;right:8px !important}
+html body:not(.lay-wide) #chatScrim .chat-box{width:100% !important;max-width:none !important;height:min(520px,calc(100dvh - 74px - 28px - max(10px,env(safe-area-inset-bottom)))) !important}
+html body:not(.lay-wide) #drawerDock .music-bar.open .music-pop{position:absolute !important;top:auto !important;bottom:calc(100% + 12px) !important;left:0 !important;right:0 !important;width:auto !important;max-width:none !important;transform:none !important;padding:12px !important;border-radius:26px !important;box-sizing:border-box}
+html body:not(.lay-wide) .drawer-sec{padding:0}
+html body:not(.lay-wide) .drawer :is(.opt,.fd-btn){min-height:52px !important;padding:0 12px !important;font-size:15px !important;white-space:normal;line-height:1.15}
+html body:not(.lay-wide) #layHp,html body:not(.lay-wide) #layWide{min-height:56px !important;font-size:15px !important;white-space:nowrap !important;padding:0 10px !important;gap:8px}
+html body:not(.lay-wide) .drawer .row{gap:8px}
+html body:not(.lay-wide) .drawer .feat-grid{grid-template-columns:1fr 1fr}
+html body:not(.lay-wide) .drawer .feat-grid .opt.wide{padding:8px 10px !important;font-size:14px !important;min-height:58px !important}
+html body:not(.lay-wide) #drawerDock .music-pop .music-btn{min-height:52px !important;font-size:15px !important}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -6425,6 +6443,7 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     drawer.classList.add("pop-go");
     mo.takeRecords();
   }
+  new MutationObserver(() => { if (!drawer.classList.contains("open")) btns.forEach(b => b.setAttribute("aria-pressed", "false")); }).observe(drawer, { attributes: true, attributeFilter: ["class"] });
   let wasOpen = false;
   const mo = new MutationObserver(() => { const o = drawer.classList.contains("open"); if (o === wasOpen) return; wasOpen = o; stagger(); });
   mo.observe(drawer, { attributes: true, attributeFilter: ["class"] });
