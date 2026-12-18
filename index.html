@@ -1775,6 +1775,7 @@ html{--pop-solid:rgba(246,248,247,.97)}
 html[data-theme="dark"]{--pop-solid:rgba(14,28,27,.97)}
 #drawerDock .music-bar.open .music-pop{background:var(--pop-solid) !important}
 
+.dk-ic[data-ic="profile"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E")}
 .dk-ic[data-ic="chat"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z'/%3E%3C/svg%3E")}
 #floatDock,#floatToggle{display:none !important}
 .drawer .pg-go{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
@@ -2125,6 +2126,17 @@ html body #spinScrim .spin-edit textarea{min-height:76px;max-height:112px;overfl
 html body:not(.lay-wide) #spinScrim .spin-dlg{max-height:calc(100dvh - 16px) !important;overflow:hidden !important}
 @media(prefers-reduced-transparency:reduce){html body :is(.drawer-scrim.open,.scrim:not([hidden]),#chatScrim:not([hidden]),#musicBackdrop:not([hidden])){-webkit-backdrop-filter:none !important;backdrop-filter:none !important}html body #chatScrim:not([hidden])::before{-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
+<style id="profileDrawerStyles">
+.profile-account{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--pop-line);border-radius:24px;background:var(--pop-btn);color:var(--pop-ink)}
+.profile-avatar{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:50%;background:var(--pop-act);color:var(--pop-act-ink);font-size:27px}
+.profile-identity{min-width:0;display:grid;gap:3px}.profile-identity strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 16px/1.2 var(--display)}.profile-identity span{overflow-wrap:anywhere;font:500 12px/1.35 var(--font);opacity:.78}
+.profile-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.profile-actions .opt{min-height:48px;padding:8px 10px;font-size:15px}
+.profile-list-title{display:block!important;margin:18px 0 8px!important;text-align:left!important;font:700 17px/1.2 var(--display)!important}
+.profile-tour-list{display:grid;gap:8px;max-height:min(42vh,360px);overflow:auto;overscroll-behavior:contain;padding:2px}
+.profile-tour-item{width:100%;min-width:0;display:grid;gap:4px;text-align:left;padding:12px 14px;border:1px solid var(--pop-line);border-radius:20px;background:var(--pop-btn);color:var(--pop-ink);box-shadow:inset 0 1px rgba(255,255,255,.5);cursor:pointer}
+.profile-tour-item:hover,.profile-tour-item[aria-pressed="true"]{outline:2px solid #3286dc;outline-offset:1px}.profile-tour-name{font:700 15px/1.25 var(--display);overflow-wrap:anywhere}.profile-tour-meta{font:500 11px/1.35 var(--font);opacity:.75}
+.profile-tour-list .auth-msg{padding:8px 4px;color:var(--pop-ink);opacity:.78}.drawer .profile-sec h3{display:block}
+</style>
 </head>
 <body class="view-full">
 <div class="art-bg" aria-hidden="true">
@@ -2351,7 +2363,8 @@ html body:not(.lay-wide) #spinScrim .spin-dlg{max-height:calc(100dvh - 16px) !im
     <button class="dk" data-dk="2" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="2"></span></span><span class="dk-ic" data-ic="2"></span><span class="dk-lbl" id="dk2"></span></button>
     <button class="dk" data-dk="4" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="4"></span></span><span class="dk-ic" data-ic="4"></span><span class="dk-lbl" id="dk4"></span></button>
     <button class="dk" data-dk="5" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="gear"></span></span><span class="dk-ic" data-ic="gear"></span><span class="dk-lbl" id="dk5"></span></button>
-    <button class="dk" id="dkShortcut" data-dk="6" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="chat"></span></span><span class="dk-ic" data-ic="chat"></span><span class="dk-lbl">Chat</span><span class="fd-badge dk-badge" id="dkBadge" hidden>0</span></button>
+    <button class="dk" id="dkProfile" data-dk="6" type="button" aria-pressed="false" aria-label="Profil"><span class="dk-bub"><span class="dk-ic" data-ic="profile"></span></span><span class="dk-ic" data-ic="profile"></span><span class="dk-lbl" id="dk6">Profil</span></button>
+    <button class="dk" id="dkShortcut" data-dk="7" type="button" aria-pressed="false"><span class="dk-bub"><span class="dk-ic" data-ic="chat"></span></span><span class="dk-ic" data-ic="chat"></span><span class="dk-lbl">Chat</span><span class="fd-badge dk-badge" id="dkBadge" hidden>0</span></button>
     <div class="music-bar" id="musicBar" role="group" aria-label="Musik">
     <button class="dk" id="musicOne" type="button" aria-expanded="false" aria-label="Musik" title="Musik"><span class="dk-bub"><span class="dk-ic" data-ic="music"></span></span><span class="dk-ic" data-ic="music"></span><span class="dk-lbl">Musik</span></button>
     <div class="music-pop" id="musicPop">
@@ -2432,6 +2445,13 @@ html body:not(.lay-wide) #spinScrim .spin-dlg{max-height:calc(100dvh - 16px) !im
     <button class="opt wide" id="langBtn" type="button"></button>
     <button class="opt wide primary" id="pdfBtn" type="button"></button>
     <button class="opt wide" id="menuLogin" type="button"></button>
+  </div>
+  <div class="drawer-sec profile-sec" data-ic="profile">
+    <h3 id="profileTitle">Profil</h3>
+    <div class="profile-account"><div class="profile-avatar" aria-hidden="true">♙</div><div class="profile-identity"><strong id="profileName">Belum masuk</strong><span id="profileEmail">Masuk untuk melihat turnamen tersimpan</span></div></div>
+    <div class="row profile-actions"><button class="opt" id="profileLoginBtn" type="button">Masuk</button><button class="opt" id="profileLogoutBtn" type="button" hidden>Keluar</button></div>
+    <h3 class="profile-list-title" id="profileTournamentsTitle">Turnamen tersimpan</h3>
+    <div class="profile-tour-list" id="profileTournamentList" aria-live="polite"><p class="auth-msg">Masuk ke akun untuk melihat turnamen.</p></div>
   </div>
 </aside>
 
@@ -5446,6 +5466,12 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
     const b = document.getElementById("authBtn");
     const t = tr();
     b.textContent = authUser ? t.authOut : t.authIn;
+    const pn = document.getElementById("profileName"), pe = document.getElementById("profileEmail");
+    const pl = document.getElementById("profileLoginBtn"), po = document.getElementById("profileLogoutBtn");
+    if (pn) pn.textContent = authUser ? (authUser.user_metadata && (authUser.user_metadata.full_name || authUser.user_metadata.name)) || authUser.email || (cloudEn() ? "Signed in" : "Sudah masuk") : (cloudEn() ? "Not signed in" : "Belum masuk");
+    if (pe) pe.textContent = authUser ? (authUser.email || "") : (cloudEn() ? "Sign in to view your saved tournaments" : "Masuk untuk melihat turnamen tersimpan");
+    if (pl) pl.hidden = !!authUser;
+    if (po) po.hidden = !authUser;
     b.title = authUser && authUser.email ? authUser.email : "";
     b.setAttribute("aria-label", authUser ? t.authOut + " " + (authUser.email || "") : t.authIn);
   }
@@ -5637,15 +5663,20 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
     cloudAttach(row.id); cloudList();
   }
   async function cloudList(){
-    const box = document.getElementById("cloudList"), wrap = document.getElementById("cloudBox");
-    if (!sbc || !authUser){ wrap.hidden = true; return; }
-    wrap.hidden = false;
+    const box = document.getElementById("cloudList"), wrap = document.getElementById("cloudBox"), profileBox = document.getElementById("profileTournamentList");
+    if (!sbc || !authUser){
+      if (wrap) wrap.hidden = true;
+      if (profileBox) profileBox.innerHTML = `<p class="auth-msg">${cloudEn() ? "Sign in to see saved tournaments." : "Masuk ke akun untuk melihat turnamen tersimpan."}</p>`;
+      return;
+    }
+    if (wrap) wrap.hidden = false;
     const { data: rows, error } = await sbc.from("tournaments").select("id,name,updated_at").order("updated_at", { ascending: false });
-    if (error){ box.textContent = error.message; return; }
+    if (error){ if (box) box.textContent = error.message; if (profileBox) profileBox.innerHTML = `<p class="auth-msg">${esc(error.message)}</p>`; return; }
     const cur = localStorage.getItem(CLOUD_KEY), tournaments = (rows || []).filter(r => !String(r.name || "").startsWith(CLOUD_HISTORY_PREFIX));
-    box.innerHTML = tournaments.length
-      ? tournaments.map(r => `<button class="done-btn ghost cloud-item" type="button" data-cid="${esc(r.id)}" aria-pressed="${r.id === cur}">${esc(r.name)}${r.id === cur ? (cloudEn() ? " (dibuka)" : " (sedang dibuka)") : ""} · ${esc(new Date(r.updated_at).toLocaleString(cloudEn() ? "en-GB" : "id-ID"))}</button>`).join("")
-      : `<p class="auth-msg">${cloudEn() ? "No saved tournaments yet." : "Belum ada turnamen tersimpan."}</p>`;
+    const empty = `<p class="auth-msg">${cloudEn() ? "No saved tournaments yet. Save a tournament from Features." : "Belum ada turnamen tersimpan. Simpan turnamen dari menu Fitur."}</p>`;
+    const render = compact => tournaments.length ? tournaments.map(r => `<button class="${compact ? "profile-tour-item" : "done-btn ghost cloud-item"}" type="button" data-cid="${esc(r.id)}" aria-pressed="${r.id === cur}"><span class="profile-tour-name">${esc(r.name || (cloudEn() ? "Untitled tournament" : "Turnamen tanpa nama"))}</span><span class="profile-tour-meta">${r.id === cur ? (cloudEn() ? "Currently open · " : "Sedang dibuka · ") : ""}${esc(new Date(r.updated_at).toLocaleString(cloudEn() ? "en-GB" : "id-ID"))}</span></button>`).join("") : empty;
+    if (box) box.innerHTML = render(false);
+    if (profileBox) profileBox.innerHTML = render(true);
   }
   async function cloudOpen(id){
     const { data: row, error } = await sbc.from("tournaments").update({ updated_at:new Date().toISOString() }).eq("id", id).select("id,name,data,updated_at").single();
@@ -5660,6 +5691,10 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
     cloudSuppress = false; location.reload();
   }
   document.getElementById("cloudList").addEventListener("click", e => { const b = e.target.closest("[data-cid]"); if (b) cloudOpen(b.dataset.cid); });
+  document.getElementById("profileTournamentList").addEventListener("click", e => { const b = e.target.closest("[data-cid]"); if (b) cloudOpen(b.dataset.cid); });
+  document.getElementById("profileLoginBtn").addEventListener("click", openAuth);
+  document.getElementById("profileLogoutBtn").addEventListener("click", authSignOut);
+  document.getElementById("dkProfile").addEventListener("click", () => { cloudList(); });
   document.getElementById("cloudSaveBtn").addEventListener("click", () => { clearTimeout(cloudT); cloudPush(); authMsg(cloudEn() ? "Saved." : "Tersimpan.", false); });
   document.getElementById("cloudNewBtn").addEventListener("click", cloudNew);
   // Setiap perubahan data turnamen di localStorage ikut dikirim ke akun (ditunda 0,8 detik).
@@ -6571,7 +6606,7 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     set("buildSec", t.buildSec);
     { const cb = document.getElementById("clearScoreBtn"); if (cb) cb.textContent = t === T.en ? "Reset all scores" : "Reset semua skor"; }
     { const ml = document.getElementById("menuLogin"); if (ml) ml.textContent = t === T.en ? "Sign in" : "Masuk"; }
-    { const dl = t === T.en ? ["Bracket settings","Screen","Features","Bracket","View","Settings","Chat"] : ["Pengaturan bagan","Layar","Fitur","Bagan","Tampilan","Setting","Chat"]; dl.forEach((x, i) => { const el = document.getElementById("dk" + i); if (el) el.textContent = x; }); const sc = document.querySelector("#dkShortcut .dk-lbl"); if (sc) sc.textContent = dl[6]; }
+    { const dl = t === T.en ? ["Bracket settings","Screen","Features","Bracket","View","Settings","Profile","Chat"] : ["Pengaturan bagan","Layar","Fitur","Bagan","Tampilan","Setting","Profil","Chat"]; dl.forEach((x, i) => { const el = document.getElementById("dk" + i); if (el) el.textContent = x; }); const sc = document.querySelector("#dkShortcut .dk-lbl"); if (sc) sc.textContent = dl[7]; const pt = document.getElementById("profileTitle"), ptt = document.getElementById("profileTournamentsTitle"); if (pt) pt.textContent = t === T.en ? "Profile" : "Profil"; if (ptt) ptt.textContent = t === T.en ? "Saved tournaments" : "Turnamen tersimpan"; const pb = document.getElementById("profileLoginBtn"), po = document.getElementById("profileLogoutBtn"); if (pb) pb.textContent = t === T.en ? "Sign in" : "Masuk"; if (po) po.textContent = t === T.en ? "Sign out" : "Keluar"; }
     // Label tombol pintasan (dok melayang) ikut bahasa yang dipilih.
     { const fl = t === T.en ? { fdTournament: "Tournament", fdBracket: "Bracket", fdChat: "Chat", fdLogin: "Log in" } : { fdTournament: "Turnamen", fdBracket: "Bagan", fdChat: "Chat", fdLogin: "Masuk" };
       Object.keys(fl).forEach(id => { const b = document.getElementById(id); if (!b) return; const lb = b.querySelector(".fd-lbl"); if (lb) lb.textContent = fl[id]; b.title = fl[id]; b.setAttribute("aria-label", fl[id]); }); }
