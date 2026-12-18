@@ -4025,7 +4025,7 @@ html body:not(.lay-wide) #spinScrim .spin-dlg{max-height:calc(100dvh - 16px) !im
     let list = histLoad(), cloudError = "", user = authUser;
     if (sbc && !user){ try { const { data } = await sbc.auth.getSession(); user = data.session && data.session.user; if (user) authUser = user; } catch (error) {} }
     if (sbc && user){
-      const { data:rows, error } = await sbc.from("tournaments").select("id,name,data,updated_at").like("name", `${CLOUD_HISTORY_PREFIX}%`).order("updated_at", { ascending:false }).limit(30);
+      const { data:rows, error } = await sbc.from("tournaments").select("id,name,data,updated_at").contains("data", { _padelHistory:true }).order("updated_at", { ascending:false }).limit(100);
       if (error){ cloudError = error.message; histCloudCache = []; }
       else {
         histCloudCache = (rows || []).filter(r => r.data && r.data._padelHistory === true).map(r => ({
@@ -5507,7 +5507,7 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
   }
   async function cloudSyncLocalHistory(user){
     if (!sbc || !user) return { ok:false, error:new Error("Login diperlukan") };
-    const { data:rows, error } = await sbc.from("tournaments").select("data").like("name", `${CLOUD_HISTORY_PREFIX}%`).limit(100);
+    const { data:rows, error } = await sbc.from("tournaments").select("data").contains("data", { _padelHistory:true }).limit(100);
     if (error) return { ok:false, error };
     const known = new Set((rows || []).map(r => r.data && r.data._padelHistoryId).filter(Boolean));
     for (const entry of histLoad()){
