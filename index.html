@@ -2111,6 +2111,9 @@ html body #drawerScrim{transition:opacity .2s ease !important}
 @media(prefers-reduced-motion:reduce){html body #drawerDock .music-bar.open .music-pop,html body .drawer.pop-go .drawer-sec:not([hidden]) .stg{animation:none !important}html body .drawer{transition:none !important}}
 /* Keep the transparency slider free of an extra input box. */
 html body .drawer input#boxAlpha{background:transparent !important;border:0 !important;box-shadow:none !important;padding:0 !important}
+/* Spin player list shows five rows, then scrolls within its own panel. */
+html body #spinScrim #spinList{grid-auto-rows:46px !important;max-height:254px !important;overflow-y:auto !important;overflow-x:hidden !important;overscroll-behavior:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+html body #spinScrim #spinList .spin-row{min-height:46px;box-sizing:border-box}
 @media(prefers-reduced-transparency:reduce){html body :is(.drawer-scrim.open,.scrim:not([hidden]),#chatScrim:not([hidden]),#musicBackdrop:not([hidden])){-webkit-backdrop-filter:none !important;backdrop-filter:none !important}html body #chatScrim:not([hidden])::before{-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
