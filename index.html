@@ -272,6 +272,7 @@ footer{margin:28px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-soft);ma
 .back-btn{width:46px;height:46px;padding:0}
 .auth-btn{width:auto;padding:0 18px;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.03em;height:46px;white-space:nowrap}
 .auth-form{display:grid;gap:8px;margin-top:6px}
+.auth-provider-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-width:0}.auth-provider-btn svg{width:20px;height:20px;flex:none}.auth-provider-btn span{font-family:var(--body);font-size:15px;font-weight:700}
 .auth-lbl{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.88)}
 .auth-input{width:100%;min-height:46px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:var(--white);padding:10px 14px;font:inherit;font-size:15px}
 .auth-input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
@@ -2166,6 +2167,7 @@ html body:not(.lay-wide) #spinScrim .spin-dlg{max-height:calc(100dvh - 16px) !im
         <input class="auth-input" id="gateEmail" type="email" autocomplete="email">
         <label class="auth-lbl" for="gatePass">Kata sandi (minimal 6 karakter)</label>
         <input class="auth-input" id="gatePass" type="password" autocomplete="current-password">
+        <button class="done-btn ghost auth-provider-btn" id="gateGoogleBtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.7c3.9-3.6 6-8.8 6-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5.1c-1.8 1.2-4.1 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H5.9v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.8 27.8a12 12 0 0 1 0-7.6v-5.3H5.9a20 20 0 0 0 0 18.2z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.9-5.9C34.1 5.8 29.5 4 24 4A20 20 0 0 0 5.9 14.9l6.9 5.3C14.4 15.5 18.8 12 24 12z"/></svg><span></span></button>
         <p class="auth-msg" id="gateMsg" role="status"></p>
         <div class="gate-row">
           <button class="done-btn" id="gateLogin" type="button">Masuk</button>
@@ -2576,6 +2578,7 @@ html body:not(.lay-wide) #spinScrim .spin-dlg{max-height:calc(100dvh - 16px) !im
       <input class="auth-input" id="authEmail" type="email" autocomplete="email">
       <label class="auth-lbl" for="authPass" id="authPassLbl"></label>
       <input class="auth-input" id="authPass" type="password" autocomplete="current-password">
+      <button class="done-btn ghost auth-provider-btn" id="authGoogleBtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.7c3.9-3.6 6-8.8 6-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5.1c-1.8 1.2-4.1 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H5.9v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.8 27.8a12 12 0 0 1 0-7.6v-5.3H5.9a20 20 0 0 0 0 18.2z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.9-5.9C34.1 5.8 29.5 4 24 4A20 20 0 0 0 5.9 14.9l6.9 5.3C14.4 15.5 18.8 12 24 12z"/></svg><span></span></button>
       <p class="auth-msg" id="authMsg" role="status"></p>
       <div id="cloudBox" hidden>
         <p class="auth-lbl" id="cloudTitle">Turnamen di akun ini</p>
@@ -2764,7 +2767,7 @@ html body:not(.lay-wide) #spinScrim .spin-dlg{max-height:calc(100dvh - 16px) !im
       heroMeta: (n, r) => `${n} tim, ${r} babak${r >= 2 ? ", perebutan juara 3" : ""}`,
       tbSub: "Tie-break",
       helpTitle: "Cara memakai bagan", helpDone: "Tutup", backHome: "Kembali ke aturan turnamen", timeLeft: "Sisa waktu", timeUp: "Waktu habis", fmtErr: "Pilih format pertandingan dulu.", modeErr: "Pilih cara menghitung dulu.", startTimer: "Mulai", pauseTimer: "Jeda", resumeTimer: "Lanjut", stopTimer: "Stop", timeErr: "Isi lama waktu antara 1 sampai 600 menit.", fmtOne: "1 gim", fmtBest: "Terbaik dari",
-      authIn: "Masuk", authOut: "Keluar", authTitle: "Masuk ke akun", authEmailLbl: "Email", authPassLbl: "Kata sandi (minimal 6 karakter)", authLogin: "Masuk", authSignup: "Daftar", authClose: "Tutup",
+      authIn: "Masuk", authOut: "Keluar", authTitle: "Masuk ke akun", authEmailLbl: "Email", authPassLbl: "Kata sandi (minimal 6 karakter)", authLogin: "Masuk", authSignup: "Daftar", authClose: "Tutup", authGoogle: "Lanjutkan dengan Google", authGoogleFail: "Gagal masuk dengan Google",
       authFill: "Isi email dan kata sandi.", authShort: "Kata sandi minimal 6 karakter.", authCheck: "Akun dibuat. Cek email Anda, lalu klik tautan konfirmasi sebelum masuk.", authFail: "Gagal. Coba lagi.", authNoConfig: "Login belum tersedia (pustaka tidak termuat).",
       helpItems: [
         ["Langkah 1: Buat daftar pemain", "Tekan Daftar pemain di atas bagan. Tekan Custom pemain untuk mengatur jumlah tim (1 sampai 50) dan mode Ganda atau Solo, lalu tekan Terapkan. Tekan Selesai untuk memasukkan daftar ke bagan."],
@@ -2819,7 +2822,7 @@ html body:not(.lay-wide) #spinScrim .spin-dlg{max-height:calc(100dvh - 16px) !im
       heroMeta: (n, r) => `${n} teams, ${r} rounds${r >= 2 ? ", third-place match" : ""}`,
       tbSub: "Tie-break",
       helpTitle: "How to use the bracket", helpDone: "Close", backHome: "Back to tournament rules", timeLeft: "Time left", timeUp: "Time is up", fmtErr: "Choose a match format first.", modeErr: "Choose a scoring method first.", startTimer: "Start", pauseTimer: "Pause", resumeTimer: "Resume", stopTimer: "Stop", timeErr: "Enter a time between 1 and 600 minutes.", fmtOne: "1 game", fmtBest: "best of",
-      authIn: "Log in", authOut: "Log out", authTitle: "Log in to your account", authEmailLbl: "Email", authPassLbl: "Password (at least 6 characters)", authLogin: "Log in", authSignup: "Sign up", authClose: "Close",
+      authIn: "Log in", authOut: "Log out", authTitle: "Log in to your account", authEmailLbl: "Email", authPassLbl: "Password (at least 6 characters)", authLogin: "Log in", authSignup: "Sign up", authClose: "Close", authGoogle: "Continue with Google", authGoogleFail: "Google sign-in failed",
       authFill: "Enter email and password.", authShort: "Password must be at least 6 characters.", authCheck: "Account created. Check your email and click the confirmation link before logging in.", authFail: "Failed. Try again.", authNoConfig: "Login is unavailable (library did not load).",
       helpItems: [
         ["Step 1: Make the player list", "Press Player list above the bracket. Press Custom players to set the number of teams (1 to 50) and Doubles or Singles mode, then press Apply. Press Done to put the list into the bracket."],
@@ -5485,6 +5488,20 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
       btns.forEach(b => b.disabled = false);
     }
   }
+  async function authGoogleSignIn(pre){
+    pre = pre || "auth";
+    if (!sbc){ authMsg(tr().authNoConfig, true, pre); return; }
+    const btn = document.getElementById(pre === "gate" ? "gateGoogleBtn" : "authGoogleBtn");
+    if (btn) btn.disabled = true;
+    try {
+      const redirectTo = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : "https://padeltournamentbreaket.vercel.app/";
+      const { error } = await sbc.auth.signInWithOAuth({ provider:"google", options:{ redirectTo } });
+      if (error) throw error;
+    } catch (error) {
+      authMsg(tr().authGoogleFail + ": " + (error.message || String(error)), true, pre);
+      if (btn) btn.disabled = false;
+    }
+  }
   async function authSignOut(){
     if (sbc) await sbc.auth.signOut();
     setAuthUser(null);
@@ -5656,6 +5673,7 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
   document.getElementById("authBtn").addEventListener("click", () => { if (authUser) authSignOut(); else openAuth(); });
   document.getElementById("authLoginBtn").addEventListener("click", () => authSubmit("masuk"));
   document.getElementById("authSignupBtn").addEventListener("click", () => authSubmit("daftar"));
+  document.getElementById("authGoogleBtn").addEventListener("click", () => authGoogleSignIn("auth"));
   document.getElementById("authCloseBtn").addEventListener("click", closeAuth);
   document.getElementById("authScrim").addEventListener("click", e => { if (e.target.id === "authScrim") closeAuth(); });
   document.getElementById("authPass").addEventListener("keydown", e => { if (e.key === "Enter") authSubmit("masuk"); });
@@ -6113,6 +6131,7 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
   document.getElementById("gateStart").addEventListener("click", () => showPageLoad(() => { gateShow("gateRules"); slideIn(document.getElementById("gateRules"), "slide-in-l"); }));
   document.getElementById("gateLogin").addEventListener("click", () => authSubmit("masuk", "gate"));
   document.getElementById("gateSignup").addEventListener("click", () => authSubmit("daftar", "gate"));
+  document.getElementById("gateGoogleBtn").addEventListener("click", () => authGoogleSignIn("gate"));
   document.getElementById("gatePass").addEventListener("keydown", e => { if (e.key === "Enter") authSubmit("masuk", "gate"); });
   document.getElementById("rulesBack").addEventListener("click", () => { gateShow("gateWelcome"); slideIn(document.getElementById("gateWelcome"), "slide-in-r"); });
   document.getElementById("homeBtn").addEventListener("click", () => { gateShow("gateRules"); slideIn(document.getElementById("gateRules"), "slide-in-r"); });
@@ -6599,6 +6618,7 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     document.getElementById("homeBtn").title = t.backHome;
     set("authTitle", t.authTitle); set("authEmailLbl", t.authEmailLbl); set("authPassLbl", t.authPassLbl);
     set("authLoginBtn", t.authLogin); set("authSignupBtn", t.authSignup); set("authCloseBtn", t.authClose);
+    document.querySelectorAll("#authGoogleBtn span,#gateGoogleBtn span").forEach(el => { el.textContent = t.authGoogle; });
     updateAuthBtn();
     set("spinOpen", t.spinOpen); set("spinTitle", t.spinTitle); set("spinLbl", t.spinLbl);
     set("spinGo", t.spinGo); set("spinDone", t.spinDone);
