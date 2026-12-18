@@ -4015,7 +4015,7 @@ html body:not(.lay-wide) #spinScrim .spin-dlg{max-height:calc(100dvh - 16px) !im
     if (!user) return { ok:true, cloud:false };
     if (!authUser && user) authUser = user;
     try {
-      const result = await cloudHistorySave(entry, user);
+      const result = await cloudSyncLocalHistory(user);
       if (!result.ok) return { ok:true, cloud:false, error:result.error };
       return { ok:true, cloud:true };
     } catch (error) { return { ok:true, cloud:false, error }; }
@@ -5424,10 +5424,16 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
   const SB_KEY = "sb_publishable_4Kc4b6i6PHWDrtCL0RsaaA_J8zfteiX";
   const sbc = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SB_URL, SB_KEY) : null;
   window.padelSb = sbc;
-  let authUser = null;
+  let authUser = null, histMigratedUserId = "";
   function setAuthUser(u){
     authUser = u || null; updateAuthBtn();
-    if (authUser && typeof cloudList === "function"){ cloudList(); if (!localStorage.getItem("padelCloudId")) cloudSchedule(); }
+    if (authUser && typeof cloudList === "function"){
+      cloudList(); if (!localStorage.getItem("padelCloudId")) cloudSchedule();
+      if (histMigratedUserId !== authUser.id){
+        histMigratedUserId = authUser.id;
+        cloudSyncLocalHistory(authUser).then(result => { if (!result.ok) console.warn("Riwayat lokal belum tersinkron:", result.error); });
+      }
+    } else histMigratedUserId = "";
   }
   function updateAuthBtn(){
     const b = document.getElementById("authBtn");
@@ -5498,6 +5504,19 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
     const data = { ...entry.snap, _padelHistory:true, _padelHistoryId:entry.id, _padelHistoryDate:entry.date };
     const { error } = await sbc.from("tournaments").insert({ name:CLOUD_HISTORY_PREFIX + String(entry.name || "Turnamen").slice(0, 120), data });
     return error ? { ok:false, error } : { ok:true };
+  }
+  async function cloudSyncLocalHistory(user){
+    if (!sbc || !user) return { ok:false, error:new Error("Login diperlukan") };
+    const { data:rows, error } = await sbc.from("tournaments").select("data").like("name", `${CLOUD_HISTORY_PREFIX}%`).limit(100);
+    if (error) return { ok:false, error };
+    const known = new Set((rows || []).map(r => r.data && r.data._padelHistoryId).filter(Boolean));
+    for (const entry of histLoad()){
+      if (!entry || !entry.id || known.has(entry.id)) continue;
+      const result = await cloudHistorySave(entry, user);
+      if (!result.ok) return result;
+      known.add(entry.id);
+    }
+    return { ok:true };
   }
   async function cloudPush(){
     if (!sbc || !authUser) return;
