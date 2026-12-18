@@ -327,23 +327,46 @@ body.lay-phone .wl-hero{min-height:560px}
 body.lay-phone .wl-chip{display:none}
 @media not all{.wl-chip{transition:none}}
 
-/* Bola padel yang menggelinding terus di belakang tombol Mulai turnamen (welcome dan aturan) */
-#gateStart, #rulesStart{position:relative;overflow:hidden;isolation:isolate}
-#gateStart::before, #rulesStart::before{content:"";position:absolute;z-index:-1;bottom:4px;left:0;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff 0 16%,#f3f8d2 42%,#c4dc2e 100%);box-shadow:0 0 0 1px rgba(0,0,0,.18),0 3px 6px rgba(0,0,0,.18);animation:padel-bounce 2.8s linear infinite;pointer-events:none}
-@keyframes padel-bounce{
-  0%{transform:translate(0,0) rotate(0deg);opacity:0;animation-timing-function:cubic-bezier(.2,.6,.4,1)}
-  4%{opacity:1}
-  12.5%{transform:translate(calc(var(--travel,200px) * .125),-16px) rotate(135deg);animation-timing-function:cubic-bezier(.6,0,.8,.4);}
-  25%{transform:translate(calc(var(--travel,200px) * .25),0) rotate(270deg);animation-timing-function:cubic-bezier(.2,.6,.4,1);}
-  37.5%{transform:translate(calc(var(--travel,200px) * .375),-10px) rotate(405deg);animation-timing-function:cubic-bezier(.6,0,.8,.4);}
-  50%{transform:translate(calc(var(--travel,200px) * .5),0) rotate(540deg);animation-timing-function:cubic-bezier(.2,.6,.4,1);}
-  62.5%{transform:translate(calc(var(--travel,200px) * .625),-6px) rotate(675deg);animation-timing-function:cubic-bezier(.6,0,.8,.4);}
-  75%{transform:translate(calc(var(--travel,200px) * .75),0) rotate(810deg);animation-timing-function:cubic-bezier(.2,.6,.4,1);}
-  87.5%{transform:translate(calc(var(--travel,200px) * .875),-3px) rotate(945deg);animation-timing-function:cubic-bezier(.6,0,.8,.4);}
-  96%{opacity:1}
-  100%{transform:translate(var(--travel,200px),0) rotate(1080deg);opacity:0}
+/* CTA: kilau sapuan dan bola yang memantul seperti rally singkat. */
+#gateStart, #rulesStart{position:relative;overflow:hidden;isolation:isolate;background-image:linear-gradient(110deg,transparent 34%,rgba(255,255,255,.28) 48%,transparent 62%);background-size:240% 100%;background-repeat:no-repeat;background-position:140% 0;animation:ctaShine 3.2s ease-in-out infinite;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease}
+#gateStart:hover, #rulesStart:hover{transform:translateY(-3px) scale(1.025);box-shadow:0 12px 28px rgba(0,48,44,.28),0 0 0 3px rgba(200,245,59,.22)}
+#gateStart:active, #rulesStart:active{transform:scale(.96)}
+#gateStart::before, #rulesStart::before{content:"";position:absolute;z-index:1;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#eeffc0 50%,#b8df26 100%);box-shadow:0 2px 7px rgba(0,0,0,.35),0 0 12px rgba(200,245,59,.7);animation:ctaBall 3.2s cubic-bezier(.5,0,.5,1) infinite;pointer-events:none;opacity:0}
+#gateStart::after, #rulesStart::after{content:"";position:absolute;z-index:0;left:50%;top:50%;width:24px;height:24px;margin:-12px;border:2px solid rgba(255,255,255,.8);border-radius:50%;opacity:0;pointer-events:none;animation:ctaRipple 3.2s ease-out infinite}
+@keyframes glassBall{
+  0%{transform:translate(-54px,24px) scale(.1);opacity:0;filter:blur(2px);animation-timing-function:cubic-bezier(.6,0,.9,.6)}
+  7%{opacity:1}
+  22%{filter:blur(1px)}
+  31%{transform:translate(0,0) scale(1.22);opacity:1;filter:blur(0);animation-timing-function:ease-out}
+  34%{transform:translate(0,0) scale(1.7,.7);opacity:1;animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+  40%{transform:translate(14px,-8px) scale(1.15);opacity:1;animation-timing-function:cubic-bezier(.3,.6,.5,1)}
+  54%{transform:translate(66px,-26px) scale(.78);opacity:1;animation-timing-function:cubic-bezier(.5,0,.9,.5)}
+  67%{transform:translate(100px,16px) scale(.55);opacity:1;animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+  73%{transform:translate(112px,2px) scale(.5);opacity:1;animation-timing-function:cubic-bezier(.5,0,.9,.5)}
+  80%{transform:translate(122px,18px) scale(.42);opacity:0}
+  100%{transform:translate(122px,18px) scale(.42);opacity:0}
 }
-@media not all{#gateStart::before, #rulesStart::before{animation:none;display:none}}
+@keyframes glassRipple{
+  0%,32%{transform:scale(.3);opacity:0}
+  34%{transform:scale(.6);opacity:1}
+  50%{transform:scale(1.9);opacity:.75}
+  70%{transform:scale(3);opacity:0}
+  100%{transform:scale(3);opacity:0}
+}
+@keyframes glassHit{
+  0%,31%{scale:1;background-position:130% 0;box-shadow:0 0 0 0 rgba(255,255,255,0)}
+  33%{scale:.965;box-shadow:0 0 0 3px rgba(255,255,255,.5),0 0 28px rgba(255,255,255,.55)}
+  36%{scale:1.025}
+  39%{scale:.99}
+  42%{scale:1;box-shadow:0 0 0 0 rgba(255,255,255,0),0 0 12px rgba(255,255,255,.18)}
+  34%{background-position:130% 0}
+  62%{background-position:-30% 0}
+  100%{scale:1;background-position:-30% 0;box-shadow:0 0 0 0 rgba(255,255,255,0)}
+}
+@keyframes ctaShine{0%,24%{background-position:140% 0}68%,100%{background-position:-140% 0}}
+@keyframes ctaBall{0%,16%{transform:translate(-70px,18px) scale(.35);opacity:0}24%{opacity:1}34%{transform:translate(-14px,-8px) scale(1.12)}39%{transform:translate(-8px,-13px) scale(.92)}50%{transform:translate(18px,8px) scale(1)}64%{transform:translate(68px,-15px) scale(.72);opacity:1}72%,100%{transform:translate(86px,12px) scale(.4);opacity:0}}
+@keyframes ctaRipple{0%,35%{transform:scale(.25);opacity:0}40%{opacity:.65}66%,100%{transform:scale(3.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){#gateStart,#rulesStart,#gateStart::before,#rulesStart::before,#gateStart::after,#rulesStart::after{animation:none !important;transition:none !important}}
 
 
 .rule-box{border:1.5px solid rgba(255,255,255,.35);border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.5;background:rgba(255,255,255,.06);min-height:72px;margin:14px 0 0}
@@ -604,16 +627,22 @@ body.view-full .third-area{margin-top:30px}
 .spin-next{text-align:center;font:800 22px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
 .spin-pop-tag{display:block;width:100%;font:800 24px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;opacity:.9;margin-bottom:6px}
 .spin-pop > span{display:block;width:100%;font:800 40px/1.15 var(--display);overflow-wrap:anywhere}
-.page-load{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:rgba(0,36,33,.82);backdrop-filter:blur(4px)}
+.page-load{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#171916 0%,#0b0c0b 52%,#050605 100%);backdrop-filter:blur(10px)}
+.page-load::before{content:"";position:absolute;inset:0;border:0;border-radius:0;background:radial-gradient(ellipse at 50% 48%,rgba(194,224,115,.08),transparent 42%);box-shadow:none;pointer-events:none}
 .page-load[hidden]{display:none}
-.pl-box{display:flex;flex-direction:column;align-items:center;gap:10px;color:#ffffff}
-.pl-anim{position:relative;width:min(200px,56vw);aspect-ratio:1}
-.pl-fig{position:absolute;inset:0;background:var(--ok);-webkit-mask:var(--fig) center/contain no-repeat;mask:var(--fig) center/contain no-repeat;transform-origin:50% 90%;animation:plSwing .8s ease-in-out infinite alternate}
-.pl-ball{position:absolute;right:4%;top:14%;width:14px;height:14px;border-radius:50%;background:#ffffff;box-shadow:0 0 10px rgba(212,245,60,.8);animation:plBall .8s linear infinite}
-.pl-text{font:800 22px/1 var(--display);letter-spacing:.02em}
-@keyframes plSwing{from{transform:rotate(-4deg) translateX(-4px)}to{transform:rotate(5deg) translateX(4px)}}
-@keyframes plBall{0%{transform:translate(0,0);opacity:1}70%{transform:translate(-120px,22px);opacity:1}100%{transform:translate(-150px,30px);opacity:0}}
-@media not all{.pl-fig,.pl-ball{animation:none}}
+.pl-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 30px 20px;border:1px solid rgba(220,255,143,.14);border-radius:28px;background:rgba(12,14,11,.44);box-shadow:0 24px 70px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.06);color:#f5f8ec;backdrop-filter:blur(14px)}
+.pl-anim{position:relative;width:min(250px,64vw);height:210px;overflow:visible;perspective:800px;display:grid;place-items:center}
+.pl-anim::before{content:"";position:absolute;width:142px;height:26px;left:50%;bottom:13px;transform:translateX(-50%);border-radius:50%;background:rgba(0,0,0,.8);filter:blur(12px);animation:ballShadow 2.2s ease-in-out infinite}
+.pl-anim::after{content:"";position:absolute;width:170px;height:170px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(190,226,71,.11),transparent 68%);filter:blur(8px)}
+.pl-fig{display:none}
+.pl-ball{position:absolute;z-index:2;left:50%;top:50%;width:142px;height:142px;margin:-71px 0 0 -71px;border-radius:50%;overflow:hidden;transform-style:preserve-3d;border:5px solid #f8dc79;background:radial-gradient(circle at 30% 22%,#fff4bd 0%,#edc75c 24%,#bd8425 62%,#70440f 100%);box-shadow:inset 0 0 0 3px rgba(255,249,204,.82),inset -16px -18px 26px rgba(61,34,2,.46),inset 9px 7px 17px rgba(255,255,239,.65),0 16px 30px rgba(0,0,0,.7),0 0 28px rgba(240,193,72,.32);animation:medalSpin 2.2s linear infinite}
+.pl-ball::before,.pl-ball::after{content:"";position:absolute;pointer-events:none}
+.pl-ball::before{inset:0;width:62px;height:62px;margin:auto;background:#49300b;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='black' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='25' cy='22' rx='13' ry='17' transform='rotate(35 25 22)'/%3E%3Cpath d='m34 34 16 16M30 33l7 7M19 11l14 20M12 19l20 14M44 49l5-5'/%3E%3Ccircle cx='47' cy='15' r='7' fill='black' stroke='none'/%3E%3Cpath d='M44 11c4 2 5 5 4 9'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='black' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='25' cy='22' rx='13' ry='17' transform='rotate(35 25 22)'/%3E%3Cpath d='m34 34 16 16M30 33l7 7M19 11l14 20M12 19l20 14M44 49l5-5'/%3E%3Ccircle cx='47' cy='15' r='7' fill='black' stroke='none'/%3E%3Cpath d='M44 11c4 2 5 5 4 9'/%3E%3C/svg%3E") center/contain no-repeat}
+.pl-ball::after{inset:7px;border:1px solid rgba(255,249,213,.74);border-radius:50%;background:linear-gradient(125deg,rgba(255,255,255,.34),transparent 38% 68%,rgba(65,36,2,.14));pointer-events:none}
+.pl-text{font:800 22px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;text-shadow:0 2px 14px rgba(200,245,59,.3)}
+@keyframes medalSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes ballShadow{0%,50%,100%{transform:translateX(-50%) scaleX(1);opacity:.62}25%,75%{transform:translateX(-50%) scaleX(.72);opacity:.38}}
+@media(prefers-reduced-motion:reduce){.pl-fig,.pl-ball,.pl-anim::before{animation:none !important}}
 @keyframes spinIn{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @keyframes spinBlink{0%,100%{fill:hsl(var(--wh,40) 65% 82%)}25%,75%{fill:hsl(var(--wh,40) 100% 50%)}}
 .spin-win{animation:spinBlink 1.2s steps(1,end) 2}
@@ -1654,7 +1683,13 @@ body:not(.lay-wide) .drawer{top:84px !important;bottom:auto !important;left:8px 
 .drawer-sec[data-ic="2"] > div > .opt{width:100% !important;min-height:46px;margin:0;padding:8px 12px;white-space:normal;line-height:1.2;font-size:15px;display:flex;align-items:center;justify-content:flex-start;gap:10px;text-align:left;background:transparent !important;color:#0B1F1C}
 [data-theme="dark"] .drawer-sec[data-ic="2"] > div > .opt{color:#FFFFFF}
 .drawer-sec[data-ic="2"] > div > .opt::before{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--bi) center/contain no-repeat;mask:var(--bi) center/contain no-repeat}
+.drawer-sec[data-ic="2"] > div > .opt{justify-content:center !important;text-align:center !important}
+.drawer-sec[data-ic] > h3{text-align:center}
 #pngBtn{--bi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='M21 15l-5-5L5 21'/%3E%3C/svg%3E")}
+#autoScheduleBtn{--bi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 11h18M8 15h3M8 18h7'/%3E%3C/svg%3E")}
+#scheduleCheckBtn{--bi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3M8 11h6M11 8v6'/%3E%3C/svg%3E")}
+#backupExportBtn{--bi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3'/%3E%3C/svg%3E")}
+#backupImportBtn{--bi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12'/%3E%3C/svg%3E")}
 #histSaveBtn{--bi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z'/%3E%3Cpath d='M17 21v-8H7v8M7 3v5h8'/%3E%3C/svg%3E")}
 #histBtn{--bi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E")}
 #remindBtn{--bi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0'/%3E%3C/svg%3E")}
@@ -2003,7 +2038,81 @@ html body:not(.lay-wide) #drawerDock.drawer-dock,html body:not(.lay-wide) #drawe
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script>if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol)){addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})})}</script>
+<script>if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol)){addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(e){console.warn("Service worker tidak dapat didaftarkan:",e)})})}</script>
+<style id="glassmorphismTheme">
+/* Kaca menyaring latar di belakang permukaan; teks tetap pada opasitas penuh. */
+html{--glass-line:rgba(255,255,255,.46);--glass-fill:rgba(255,255,255,.55);--glass-shadow:0 14px 38px rgba(0,30,28,.14)}
+html[data-theme="dark"]{--glass-line:rgba(255,255,255,.16);--glass-fill:rgba(18,34,32,.58);--glass-shadow:0 16px 42px rgba(0,0,0,.3)}
+body{background-attachment:fixed}
+:is(.site-head,.hero,.gate-card,.board,.dialog,.drawer,.drawer-dock,.chat-box,.spin-row,.pl-row,.sp-row,.tut-card,.ticker,.wl-ticker,.sponsor-tk,.hist-item,.stat-item,.rules-summary .rs-item,.champion,.third-box,.roster){
+  background-color:var(--glass-fill) !important;
+  border:1px solid var(--glass-line) !important;
+  box-shadow:var(--glass-shadow),inset 0 1px rgba(255,255,255,.32) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(145%) !important;
+  backdrop-filter:blur(18px) saturate(145%) !important;
+}
+:is(.opt,.done-btn,.share-btn,.exp-btn,.tk-item,.zoom-btn,.tool-btn,.seg-opt,.type-btn,.sport-opt,.cat-chip,.page-btn,.music-btn,.mi-timer-btn){
+  background-color:rgba(255,255,255,.48) !important;
+  border:1px solid var(--glass-line) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.55),0 5px 14px rgba(0,30,28,.08) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(145%) !important;
+  backdrop-filter:blur(14px) saturate(145%) !important;
+}
+html[data-theme="dark"] :is(.opt,.done-btn,.share-btn,.exp-btn,.tk-item,.zoom-btn,.tool-btn,.seg-opt,.type-btn,.sport-opt,.cat-chip,.page-btn,.music-btn,.mi-timer-btn){background-color:rgba(255,255,255,.09) !important}
+:is(input,select,textarea,.auth-input,.spin-input){background-color:rgba(255,255,255,.58) !important;border:1px solid var(--glass-line) !important;box-shadow:inset 0 1px 5px rgba(0,30,28,.06) !important;-webkit-backdrop-filter:blur(12px) !important;backdrop-filter:blur(12px) !important}
+html[data-theme="dark"] :is(input,select,textarea,.auth-input,.spin-input){background-color:rgba(255,255,255,.08) !important}
+:is(.hero,.gate-card,.board,.dialog,.drawer,.drawer-dock,.chat-box,.spin-row,.pl-row,.sp-row,.tut-card,.ticker,.wl-ticker,.sponsor-tk,.hist-item,.stat-item,.rules-summary .rs-item,.match,.team){opacity:1 !important}
+:is(.hero,.gate-card,.board,.dialog,.drawer,.drawer-dock,.chat-box,.spin-row,.pl-row,.sp-row,.tut-card,.ticker,.wl-ticker,.sponsor-tk,.hist-item,.stat-item,.rules-summary .rs-item,.match,.team){color:inherit}
+:is(button,.btn,.opt,.done-btn,.share-btn,.exp-btn,.tk-item,.zoom-btn,.tool-btn,.seg-opt,.type-btn,.sport-opt,.cat-chip,.page-btn,.music-btn,.mi-timer-btn,.auth-input,.spin-input,input[type="text"],input[type="email"],input[type="password"],input[type="number"],input[type="time"],input[type="date"],select,textarea){border-radius:999px !important}
+:is(.hero,.gate-card,.board,.dialog,.drawer,.drawer-dock,.chat-box,.spin-row,.pl-row,.sp-row,.tut-card,.ticker,.wl-ticker,.sponsor-tk,.hist-item,.stat-item,.rules-summary .rs-item,.match,.team,.am-wrap,.am-table,.roster-list,.pl-grid){border-radius:28px !important;overflow:hidden}
+:is(.site-head,.hero,.gate-card,.board,.dialog,.drawer,.drawer-dock,.chat-box,.spin-row,.pl-row,.sp-row,.tut-card,.ticker,.wl-ticker,.sponsor-tk,.hist-item,.stat-item,.rules-summary .rs-item,.match,.team){border-radius:28px !important}
+html body .site-head,html body .hero{width:calc(100% - 40px);max-width:1200px;margin-left:auto;margin-right:auto}
+html body .site-head{margin-top:10px;margin-bottom:0}
+html body .hero{margin-top:10px;margin-bottom:0;border-radius:28px !important}
+html body .site-head{border-radius:999px !important}
+html body #drawerDock .music-bar.open .music-pop{border-radius:28px !important;padding:16px !important;background:var(--pop-solid,var(--glass-fill)) !important;border:1px solid var(--glass-line) !important;box-shadow:var(--glass-shadow),inset 0 1px rgba(255,255,255,.32) !important;-webkit-backdrop-filter:blur(24px) saturate(150%) !important;backdrop-filter:blur(24px) saturate(150%) !important}
+html body #drawerDock .music-bar.open .music-pop,html body #drawer .drawer-sec[data-ic="2"] .feat-grid{box-sizing:border-box !important;padding:14px !important;gap:10px !important;border:1px solid var(--glass-line) !important;border-radius:28px !important;background:var(--glass-fill) !important;box-shadow:var(--glass-shadow),inset 0 1px rgba(255,255,255,.32) !important;-webkit-backdrop-filter:blur(22px) saturate(145%) !important;backdrop-filter:blur(22px) saturate(145%) !important}
+html body #drawerDock .music-pop .music-btn,html body #drawer .drawer-sec[data-ic="2"] .feat-grid > .opt{box-sizing:border-box !important;width:100% !important;min-height:58px !important;height:auto !important;margin:0 !important;padding:10px 16px !important;display:flex !important;align-items:center !important;justify-content:center !important;gap:10px !important;border:1px solid var(--glass-line) !important;border-radius:999px !important;background:rgba(255,255,255,.56) !important;color:var(--ink) !important;font:700 16px/1.2 var(--display) !important;text-align:center !important;white-space:normal !important;box-shadow:inset 0 1px rgba(255,255,255,.7),0 5px 14px rgba(0,30,28,.08) !important}
+html[data-theme="dark"] body #drawerDock .music-pop .music-btn,html[data-theme="dark"] body #drawer .drawer-sec[data-ic="2"] .feat-grid > .opt{background:rgba(255,255,255,.1) !important;color:#fff !important}
+html body #drawer .drawer-sec[data-ic="5"] > button{width:100% !important;min-height:58px !important;margin:8px 0 0 !important;display:flex !important;align-items:center !important;justify-content:center !important;text-align:center !important;border-radius:999px !important}
+html body .page-switch [data-page][aria-pressed="true"]{background:var(--court) !important;color:#fff !important;border-color:var(--lime) !important;box-shadow:0 0 0 3px color-mix(in srgb,var(--lime) 38%,transparent),0 6px 18px rgba(0,0,0,.2) !important}
+html body button:active,html body .opt:active,html body .zoom-btn:active,html body .page-switch [data-page]:active{background:var(--court) !important;color:#fff !important;border-color:var(--lime) !important;transform:scale(.95);box-shadow:0 0 0 3px color-mix(in srgb,var(--lime) 35%,transparent) !important}
+html body .page-load{display:none !important}
+#drawerDock.drawer-dock{z-index:35 !important}
+#musicBackdrop{position:fixed;inset:0;z-index:34;background:rgba(5,18,28,.12);-webkit-backdrop-filter:blur(10px) saturate(115%);backdrop-filter:blur(10px) saturate(115%);opacity:0;transition:opacity .28s ease;cursor:pointer}
+#musicBackdrop[hidden]{display:none}
+#musicBackdrop:not([hidden]){opacity:1}
+@media(prefers-reduced-transparency:reduce){#musicBackdrop{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(5,18,28,.42)}}
+@media(prefers-reduced-transparency:reduce){:is(.site-head,.hero,.gate-card,.board,.dialog,.drawer,.drawer-dock,.chat-box,.spin-row,.pl-row,.sp-row,.tut-card,.ticker,.wl-ticker,.sponsor-tk,.hist-item,.stat-item,.rules-summary .rs-item){-webkit-backdrop-filter:none !important;backdrop-filter:none !important;background-color:rgba(245,248,247,.96) !important}html[data-theme="dark"] :is(.site-head,.hero,.gate-card,.board,.dialog,.drawer,.drawer-dock,.chat-box,.spin-row,.pl-row,.sp-row,.tut-card,.ticker,.wl-ticker,.sponsor-tk,.hist-item,.stat-item,.rules-summary .rs-item){background-color:rgba(18,34,32,.96) !important}}
+@media(max-width:600px){html body .site-head,html body .hero{width:calc(100% - 24px);max-width:none}}
+html body.lay-phone .site-head,html body.lay-phone .hero{width:calc(100% - 40px);max-width:400px}
+/* Unified popup backdrop: consistent 30% tint and 10px blur. */
+html body :is(.drawer-scrim.open,.scrim:not([hidden]),#chatScrim:not([hidden]),#musicBackdrop:not([hidden])){background:rgba(5,18,28,.30) !important;-webkit-backdrop-filter:blur(10px) saturate(115%) !important;backdrop-filter:blur(10px) saturate(115%) !important}
+/* Chat is a corner popup on wide screens; this full-screen layer blurs the whole page beneath it. */
+html body #chatScrim:not([hidden])::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:rgba(5,18,28,.30);-webkit-backdrop-filter:blur(10px) saturate(115%);backdrop-filter:blur(10px) saturate(115%)}
+/* Remove the feature-grid container card while keeping each action pill. */
+html body #drawer .drawer-sec[data-ic="2"] .feat-grid{background:transparent !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+/* Dock menu overlay: keep blur over both the home screen and Tournament Rules. */
+html body #drawerScrim.open{position:fixed !important;inset:0 !important;z-index:31 !important;opacity:1 !important;pointer-events:auto !important;background:rgba(5,18,28,.30) !important;-webkit-backdrop-filter:blur(10px) saturate(115%) !important;backdrop-filter:blur(10px) saturate(115%) !important}
+html body #drawer.drawer{z-index:32 !important}
+/* Smooth dock popup motion: short GPU-friendly transforms, with a restrained item reveal. */
+html body .drawer{transition:transform .24s cubic-bezier(.2,.75,.25,1),opacity .2s ease,visibility .24s !important}
+html body #drawer.open{will-change:transform,opacity}
+@keyframes dockItemReveal{from{opacity:0;transform:translate3d(0,5px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+html body .drawer.pop-go .drawer-sec:not([hidden]) .stg{animation:dockItemReveal .2s ease-out both !important;animation-delay:calc(min(var(--i,0),6) * 16ms) !important}
+@keyframes dockPopupQuick{from{opacity:0;transform:translate3d(0,6px,0) scale(.99)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+html body #drawerDock .music-bar.open .music-pop{animation:dockPopupQuick .22s cubic-bezier(.2,.75,.25,1) both !important;will-change:opacity,transform}
+html body #drawerDock .music-bar.open .music-pop > *{animation:dockItemReveal .18s ease-out both !important;animation-delay:calc(min(var(--i,0),3) * 24ms) !important}
+html body #drawerDock .music-bar.open .music-pop > :nth-child(1){--i:0}
+html body #drawerDock .music-bar.open .music-pop > :nth-child(2){--i:1}
+html body #drawerDock .music-bar.open .music-pop > :nth-child(3){--i:2}
+html body #drawerDock .music-bar.open .music-pop > :nth-child(4){--i:3}
+html body #drawerScrim{transition:opacity .2s ease !important}
+@media(prefers-reduced-motion:reduce){html body #drawerDock .music-bar.open .music-pop,html body .drawer.pop-go .drawer-sec:not([hidden]) .stg{animation:none !important}html body .drawer{transition:none !important}}
+/* Keep the transparency slider free of an extra input box. */
+html body .drawer input#boxAlpha{background:transparent !important;border:0 !important;box-shadow:none !important;padding:0 !important}
+@media(prefers-reduced-transparency:reduce){html body :is(.drawer-scrim.open,.scrim:not([hidden]),#chatScrim:not([hidden]),#musicBackdrop:not([hidden])){-webkit-backdrop-filter:none !important;backdrop-filter:none !important}html body #chatScrim:not([hidden])::before{-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
 </head>
 <body class="view-full">
 <div class="art-bg" aria-hidden="true">
@@ -2215,6 +2324,7 @@ html body:not(.lay-wide) #drawerDock.drawer-dock,html body:not(.lay-wide) #drawe
 
 </nav>
 <div id="chatToast" role="status" aria-live="polite" hidden></div>
+<div id="musicBackdrop" aria-hidden="true" hidden></div>
 <div id="chatScrim" hidden>
   <div class="chat-box" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
     <div class="chat-head"><h2 id="chatTitle">Chat</h2><span class="chat-me" id="chatMe"></span><button class="opt" id="chatClose" type="button" aria-label="Tutup">×</button></div>
@@ -2275,7 +2385,12 @@ html body:not(.lay-wide) #drawerDock.drawer-dock,html body:not(.lay-wide) #drawe
       <button class="opt wide" id="pngBtn" type="button">Simpan PNG</button>
       <button class="opt wide" id="histSaveBtn" type="button">Simpan riwayat</button>
       <button class="opt wide" id="histBtn" type="button">Riwayat</button>
+      <button class="opt wide" id="backupExportBtn" type="button">Ekspor cadangan</button>
+      <button class="opt wide" id="backupImportBtn" type="button">Pulihkan cadangan</button>
+      <input id="backupImportFile" type="file" accept="application/json,.json" hidden>
+      <button class="opt wide" id="autoScheduleBtn" type="button">Jadwalkan otomatis</button>
       <button class="opt wide" id="remindBtn" type="button" aria-pressed="false">Pengingat: Off</button>
+      <button class="opt wide" id="scheduleCheckBtn" type="button">Cek bentrok jadwal</button>
       <button class="opt wide" id="thirdBtn" type="button" aria-pressed="false"></button>
       <button class="opt wide" id="clearScoreBtn" type="button"></button>
     </div>
@@ -2306,6 +2421,19 @@ html body:not(.lay-wide) #drawerDock.drawer-dock,html body:not(.lay-wide) #drawe
     <button class="opt wide" id="menuLogin" type="button"></button>
   </div>
 </aside>
+
+<div class="scrim" id="autoScheduleScrim" hidden>
+  <form class="dialog" id="autoScheduleForm" role="dialog" aria-modal="true" aria-labelledby="autoScheduleTitle" style="max-width:460px">
+    <div class="dlg-head"><h2 id="autoScheduleTitle">Jadwalkan otomatis</h2></div>
+    <p class="dlg-sub" id="autoScheduleNote">Jadwal pada halaman bagan yang sedang dibuka akan diganti, disusun per babak dan lapangan.</p>
+    <label class="auth-lbl" for="autoScheduleDate">Tanggal mulai</label><input class="auth-input" id="autoScheduleDate" type="date" required>
+    <label class="auth-lbl" for="autoScheduleTime">Jam pertandingan pertama</label><input class="auth-input" id="autoScheduleTime" type="time" required>
+    <label class="auth-lbl" for="autoScheduleDuration">Durasi tiap pertandingan (menit)</label><input class="auth-input" id="autoScheduleDuration" type="number" min="1" max="600" required>
+    <label class="auth-lbl" for="autoScheduleBreak">Jeda antar babak (menit)</label><input class="auth-input" id="autoScheduleBreak" type="number" min="0" max="240" value="10" required>
+    <p class="err" id="autoScheduleErr" role="alert"></p>
+    <div class="dlg-foot"><button class="done-btn ghost" id="autoScheduleCancel" type="button">Batal</button><button class="done-btn" id="autoScheduleApply" type="submit">Buat jadwal</button></div>
+  </form>
+</div>
 
 <div class="scrim" id="scrim" hidden>
   <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
@@ -2361,6 +2489,7 @@ html body:not(.lay-wide) #drawerDock.drawer-dock,html body:not(.lay-wide) #drawe
       <button class="tool-btn" id="rosterImport" type="button">Impor</button>
     </div>
     <div class="roster-list" id="rosterList"></div>
+    <p class="err" id="rosterValidation" role="alert" hidden></p>
     <div class="stage-row">
       <span class="stage-lbl" id="stageLbl"></span>
       <button class="tool-btn" id="stageA" type="button" aria-pressed="false">2 stage (A-B)</button>
@@ -2536,22 +2665,32 @@ html body:not(.lay-wide) #drawerDock.drawer-dock,html body:not(.lay-wide) #drawe
 </div>
 
 <script>
-  // Tautan bersama (?s=ID): ambil salinan turnamen dari Supabase dan pakai sebagai penyimpanan sementara (hanya baca).
+  // Tautan bersama (?s=ID): ambil data tanpa memblokir thread utama, lalu reload dari cache sesi.
   (function(){
     const sid = new URLSearchParams(location.search).get("s");
     if (!sid) return;
     const SHARE_URL = "https://cxufwuicombzcedkcpvp.supabase.co";
     const SHARE_KEY = "sb_publishable_4Kc4b6i6PHWDrtCL0RsaaA_J8zfteiX";
+    const cacheKey = "padelSharedSnapshot:" + sid;
     let snap = null;
-    try {
-      const x = new XMLHttpRequest();
-      x.open("GET", SHARE_URL + "/rest/v1/shared_tournaments?id=eq." + encodeURIComponent(sid) + "&select=snapshot", false);
-      x.setRequestHeader("apikey", SHARE_KEY);
-      x.setRequestHeader("Authorization", "Bearer " + SHARE_KEY);
-      x.send();
-      const rows = JSON.parse(x.responseText || "[]");
-      snap = rows[0] && rows[0].snapshot ? rows[0].snapshot : null;
-    } catch (e) { snap = null; }
+    try { snap = JSON.parse(sessionStorage.getItem(cacheKey) || "null"); } catch (e) { snap = null; }
+    if (!snap && sessionStorage.getItem("padelSharedRequested:" + sid) !== "1") {
+      sessionStorage.setItem("padelSharedRequested:" + sid, "1");
+      fetch(SHARE_URL + "/rest/v1/shared_tournaments?id=eq." + encodeURIComponent(sid) + "&select=snapshot", {
+        headers: { apikey: SHARE_KEY, Authorization: "Bearer " + SHARE_KEY }
+      }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(rows => {
+          const data = rows[0] && rows[0].snapshot ? rows[0].snapshot : null;
+          if (!data) throw new Error("Tautan tidak ditemukan atau datanya kosong.");
+          sessionStorage.setItem(cacheKey, JSON.stringify(data));
+          location.reload();
+        })
+        .catch(e => {
+          sessionStorage.removeItem("padelSharedRequested:" + sid);
+          console.error("Gagal memuat turnamen bersama:", e);
+          alert("Tautan turnamen gagal dimuat. Periksa koneksi internet atau coba lagi.");
+        });
+    }
     const mem = new Map(Object.entries(snap || {}));
     const shim = {
       getItem: k => (mem.has(k) ? mem.get(k) : null),
@@ -3690,18 +3829,27 @@ html body:not(.lay-wide) #drawerDock.drawer-dock,html body:not(.lay-wide) #drawe
       window.alert(lang === "en" ? "Could not create the image." : "Gagal membuat gambar.");
     } finally { t.disabled = false; }
   });
-  // Mode tampilan: HP (kolom sempit di tengah) atau Laptop / Tab (lebar penuh). Dipilih di menu.
-  function applyLayout(mode){
+  // Layout mengikuti ukuran layar dan orientasi perangkat; tombol menu tetap bisa mengubahnya sementara.
+  function applyLayout(mode, persist = true){
     document.body.classList.toggle("lay-phone", mode === "hp");
     document.body.classList.toggle("lay-wide", mode !== "hp");
     document.getElementById("layHp").setAttribute("aria-pressed", String(mode === "hp"));
     document.getElementById("layWide").setAttribute("aria-pressed", String(mode !== "hp"));
-    try { localStorage.setItem("padelLayout", mode === "hp" ? "hp" : "wide"); } catch (e) {}
+    if (persist) { try { localStorage.setItem("padelLayout", mode === "hp" ? "hp" : "wide"); } catch (e) {} }
   }
   document.getElementById("layHp").addEventListener("click", () => applyLayout("hp"));
   document.getElementById("layWide").addEventListener("click", () => applyLayout("wide"));
-  // Layar HP (lebar 600 px ke bawah) memakai tampilan HP jika belum pernah memilih; laptop memakai Laptop / Tab.
-  applyLayout((() => { try { return localStorage.getItem("padelLayout") || (innerWidth <= 600 ? "hp" : "wide"); } catch (e) { return innerWidth <= 600 ? "hp" : "wide"; } })());
+  const deviceLayoutQuery = window.matchMedia("(max-width: 760px), (pointer: coarse) and (max-height: 600px)");
+  let layoutFrame = 0;
+  function applyDeviceLayout(){
+    cancelAnimationFrame(layoutFrame);
+    layoutFrame = requestAnimationFrame(() => applyLayout(deviceLayoutQuery.matches ? "hp" : "wide", false));
+  }
+  applyDeviceLayout();
+  window.addEventListener("resize", applyDeviceLayout, {passive:true});
+  window.addEventListener("orientationchange", applyDeviceLayout, {passive:true});
+  if (deviceLayoutQuery.addEventListener) deviceLayoutQuery.addEventListener("change", applyDeviceLayout);
+  else deviceLayoutQuery.addListener(applyDeviceLayout);
 
   // Pengingat jadwal: 5 menit sebelum jam laga, muncul pesan, suara, dan notifikasi (jika diizinkan).
   const REMIND_LEAD_MIN = 5;
@@ -3769,6 +3917,29 @@ html body:not(.lay-wide) #drawerDock.drawer-dock,html body:not(.lay-wide) #drawe
   });
   paintRemindBtn();
   setInterval(checkReminders, 30000);
+  document.getElementById("scheduleCheckBtn").addEventListener("click", () => {
+    const en = lang === "en", items = [];
+    document.querySelectorAll("#bracket .match[data-match]").forEach(el => {
+      const key = el.dataset.match, m = matchInfo[key];
+      if (!m || !m.date || !m.time || !m.court) return;
+      const start = new Date(m.date + "T" + m.time + ":00").getTime();
+      if (!Number.isFinite(start)) return;
+      const teams = [...el.querySelectorAll(".team .name")].map(n => n.textContent.trim().toLocaleLowerCase()).filter(n => n && !n.includes("menunggu") && !n.includes("waiting"));
+      items.push({ key, m, start, end: start + (Number(setup.minutes) || 60) * 60000, teams });
+    });
+    const conflicts = new Set();
+    for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+      const a = items[i], b = items[j];
+      if (a.start >= b.end || b.start >= a.end) continue;
+      if (Number(a.m.court) === Number(b.m.court) || a.teams.some(n => b.teams.includes(n))) {
+        conflicts.add(en ? `${a.m.time} / ${b.m.time}` : `${a.m.time} / ${b.m.time}`);
+      }
+    }
+    const msg = conflicts.size
+      ? (en ? `Schedule conflicts found: ${[...conflicts].join(", ")}` : `Bentrok jadwal terdeteksi (${conflicts.size}): ${[...conflicts].join(", ")}`)
+      : (en ? "No schedule conflicts found on this bracket page." : "Tidak ditemukan bentrok jadwal di halaman bagan ini.");
+    showRemindToast(msg);
+  });
 
   // Statistik ringkas: dihitung dari papan yang tampil (laga, selesai, total poin, teratas).
   function statsPaint(){
@@ -3832,6 +4003,82 @@ html body:not(.lay-wide) #drawerDock.drawer-dock,html body:not(.lay-wide) #drawe
   document.getElementById("histSaveBtn").addEventListener("click", () => {
     const ok = histArchive();
     window.alert(ok ? (lang === "en" ? "Saved to history." : "Disimpan ke riwayat.") : (lang === "en" ? "Nothing to save yet." : "Belum ada yang bisa disimpan."));
+  });
+  document.getElementById("backupExportBtn").addEventListener("click", () => {
+    const data = { format: "padel-tournament-backup", version: 1, exportedAt: new Date().toISOString(), snapshot: tournamentSnapshot() };
+    if (!Object.keys(data.snapshot).length) { alert(lang === "en" ? "No tournament data to export yet." : "Belum ada data turnamen untuk dicadangkan."); return; }
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = `padel-backup-${todayISO()}.json`; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  document.getElementById("backupImportBtn").addEventListener("click", () => document.getElementById("backupImportFile").click());
+  document.getElementById("backupImportFile").addEventListener("change", async e => {
+    const file = e.target.files && e.target.files[0]; if (!file) return;
+    try {
+      const raw = JSON.parse(await file.text());
+      const snap = raw && raw.format === "padel-tournament-backup" ? raw.snapshot : raw;
+      if (!snap || typeof snap !== "object" || Array.isArray(snap) || !Object.keys(snap).length || !Object.entries(snap).every(([k, v]) => k.startsWith("padel") && !k.startsWith("padelLive") && !PREF_KEYS.includes(k) && typeof v === "string")) throw new Error("format");
+      histArchive();
+      const remove = [];
+      for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("padel") && !k.startsWith("padelLive") && !PREF_KEYS.includes(k)) remove.push(k); }
+      remove.forEach(k => localStorage.removeItem(k));
+      Object.entries(snap).forEach(([k, v]) => localStorage.setItem(k, v));
+      location.reload();
+    } catch (err) {
+      alert(lang === "en" ? "This backup file is invalid or unsupported." : "File cadangan tidak valid atau formatnya tidak didukung.");
+    } finally { e.target.value = ""; }
+  });
+  document.getElementById("autoScheduleBtn").addEventListener("click", () => {
+    const en = lang === "en";
+    document.getElementById("autoScheduleDate").value = todayISO();
+    document.getElementById("autoScheduleTime").value = nowHM();
+    document.getElementById("autoScheduleDuration").value = String(setup.minutes || 60);
+    document.getElementById("autoScheduleBreak").value = "10";
+    document.getElementById("autoScheduleNote").textContent = en ? "This replaces the schedule on the currently open bracket page, arranged by round and court." : "Jadwal pada halaman bagan yang sedang dibuka akan diganti, disusun per babak dan lapangan.";
+    document.getElementById("autoScheduleErr").textContent = "";
+    document.getElementById("autoScheduleScrim").hidden = false;
+    document.getElementById("autoScheduleDate").focus();
+  });
+  document.getElementById("autoScheduleCancel").addEventListener("click", () => { document.getElementById("autoScheduleScrim").hidden = true; });
+  document.getElementById("autoScheduleScrim").addEventListener("click", e => { if (e.target.id === "autoScheduleScrim") e.currentTarget.hidden = true; });
+  document.getElementById("autoScheduleForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const en = lang === "en", date = document.getElementById("autoScheduleDate").value;
+    const start = document.getElementById("autoScheduleTime").value;
+    const duration = Number(document.getElementById("autoScheduleDuration").value);
+    const rest = Number(document.getElementById("autoScheduleBreak").value);
+    if (!date || !start || !Number.isInteger(duration) || duration < 1 || duration > 600 || !Number.isInteger(rest) || rest < 0 || rest > 240) {
+      document.getElementById("autoScheduleErr").textContent = en ? "Check the date, time, duration and break values." : "Periksa tanggal, jam, durasi, dan jeda yang diisi."; return;
+    }
+    const byRound = new Map();
+    document.querySelectorAll("#bracket .match[data-match]").forEach(el => {
+      const key = el.dataset.match, roundNo = Number(key.split(":")[0]);
+      if (!Number.isInteger(roundNo)) return;
+      if (!byRound.has(roundNo)) byRound.set(roundNo, []);
+      byRound.get(roundNo).push(key);
+    });
+    const rounds = [...byRound.entries()].sort((a, b) => a[0] - b[0]).map(([, keys]) => keys.sort((a, b) => Number(a.split(":")[1]) - Number(b.split(":")[1])));
+    const third = document.querySelector('#thirdArea .match[data-match="third"]');
+    if (third) rounds.push(["third"]);
+    if (!rounds.length) { document.getElementById("autoScheduleErr").textContent = en ? "No matches found on this bracket page." : "Tidak ada pertandingan di halaman bagan ini."; return; }
+
+    let cursor = new Date(date + "T" + start + ":00");
+    const courts = Math.max(1, Number(setup.courts) || 1);
+    const slot = duration * 60000, gap = rest * 60000;
+    rounds.forEach((keys, roundIndex) => {
+      for (let offset = 0; offset < keys.length; offset += courts) {
+        const batch = keys.slice(offset, offset + courts);
+        batch.forEach((key, i) => {
+          const at = new Date(cursor.getTime());
+          matchInfo[key] = { ...(matchInfo[key] || {}), date: `${at.getFullYear()}-${String(at.getMonth()+1).padStart(2,"0")}-${String(at.getDate()).padStart(2,"0")}`, time: `${String(at.getHours()).padStart(2,"0")}:${String(at.getMinutes()).padStart(2,"0")}`, court: i + 1 };
+        });
+        cursor = new Date(cursor.getTime() + slot);
+      }
+      if (roundIndex < rounds.length - 1) cursor = new Date(cursor.getTime() + gap);
+    });
+    saveMI(); render();
+    document.getElementById("autoScheduleScrim").hidden = true;
   });
   document.getElementById("histBtn").addEventListener("click", () => { histPaint(); document.getElementById("histScrim").hidden = false; });
   document.getElementById("histClose").addEventListener("click", () => { document.getElementById("histScrim").hidden = true; });
@@ -3965,21 +4212,29 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
     if (done && !liveWasDone) playLiveAlarm();
     liveWasDone = done;
   }
+  // Transien pendek menyerupai bola padel mengenai raket, tanpa aset audio eksternal.
+  function padelHit(ac, at, level = 0.18, pitch = 1){
+    const n = Math.floor(ac.sampleRate * 0.045), buf = ac.createBuffer(1, n, ac.sampleRate), data = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6);
+    const src = ac.createBufferSource(), filter = ac.createBiquadFilter(), ng = ac.createGain();
+    src.buffer = buf; filter.type = "bandpass"; filter.frequency.setValueAtTime(1850 * pitch, at); filter.Q.value = 0.9;
+    ng.gain.setValueAtTime(0.0001, at); ng.gain.exponentialRampToValueAtTime(level, at + 0.002); ng.gain.exponentialRampToValueAtTime(0.0001, at + 0.05);
+    src.connect(filter); filter.connect(ng); ng.connect(ac.destination); src.start(at);
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(235 * pitch, at); o.frequency.exponentialRampToValueAtTime(105 * pitch, at + 0.065);
+    g.gain.setValueAtTime(level * 0.42, at); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.075);
+    o.connect(g); g.connect(ac.destination); o.start(at); o.stop(at + 0.08);
+  }
   function playLiveAlarm(){
+    if (localStorage.getItem("padelMute") === "1") return;
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
       const ac = playLiveAlarm.ac || (playLiveAlarm.ac = new Ctx());
       if (ac.state === "suspended") ac.resume();
-      for (let i = 0; i < 3; i++){
-        const o = ac.createOscillator(), g = ac.createGain(), t0 = ac.currentTime + i * 0.5;
-        o.type = "square"; o.frequency.value = 880;
-        g.gain.setValueAtTime(0.0001, t0);
-        g.gain.exponentialRampToValueAtTime(0.3, t0 + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.4);
-        o.connect(g); g.connect(ac.destination);
-        o.start(t0); o.stop(t0 + 0.45);
-      }
+      const t = ac.currentTime;
+      // Tiga pukulan bola seperti rally penutup, dengan nada pendek sebagai tanda waktu.
+      [0, 0.22, 0.5].forEach((d, i) => padelHit(ac, t + d, 0.24, i === 2 ? 1.3 : 1));
     } catch (e) {}
   }
   // Browser memblokir suara sampai ada klik di tab itu; klik pertama membuka kuncinya.
@@ -4725,6 +4980,17 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
   }
   // Selesai: daftar pemain menjadi nama tim di bagan.
   function applyRosterToBracket(){
+    const seenNames = new Set(), duplicates = new Set();
+    roster.slots.forEach(s => {
+      const name = String(s.name || "").trim().replace(/\s+/g, " ").toLocaleLowerCase();
+      if (!name || /^pemain\s+\d+$/i.test(name)) return;
+      if (seenNames.has(name)) duplicates.add(String(s.name).trim());
+      seenNames.add(name);
+    });
+    const warning = document.getElementById("rosterValidation");
+    warning.hidden = duplicates.size === 0;
+    warning.textContent = duplicates.size ? (lang === "en" ? "Duplicate player names: " : "Nama pemain duplikat: ") + [...duplicates].join(", ") : "";
+    if (duplicates.size) return;
     const names = Array.from({ length: roster.teams }, (_, i) => teamLabel(i));
     const per = roster.mode === "ganda" ? 2 : 1;
     teamInfo = {};
@@ -4891,15 +5157,8 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
     try {
       if (!spinAC) spinAC = new (window.AudioContext || window.webkitAudioContext)();
       if (spinAC.state === "suspended") spinAC.resume();
-      const t = spinAC.currentTime, o = spinAC.createOscillator(), gn = spinAC.createGain();
-      o.type = "triangle";
-      o.frequency.setValueAtTime(freq || 1400, t);
-      if (!freq) o.frequency.exponentialRampToValueAtTime(600, t + 0.03);
-      gn.gain.setValueAtTime(0.0001, t);
-      gn.gain.exponentialRampToValueAtTime(vol, t + 0.003);
-      gn.gain.exponentialRampToValueAtTime(0.0001, t + (freq ? 0.25 : 0.05));
-      o.connect(gn); gn.connect(spinAC.destination);
-      o.start(t); o.stop(t + (freq ? 0.28 : 0.06));
+      const t = spinAC.currentTime;
+      padelHit(spinAC, t, freq ? 0.22 : Math.min(0.12, vol), freq ? 1.12 : 0.9);
     } catch (e) {}
   }
   let spinPickNo = 0, spinPopT = 0, spinOrig = null, spinHalf = null, spinSeqPending = false, spinTeamPend = null;
@@ -4910,13 +5169,16 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
       if (!("speechSynthesis" in window) || !window.SpeechSynthesisUtterance) return;
       speechSynthesis.cancel();
       const en = lang === "en";
-      const u = new SpeechSynthesisUtterance(String(text).replace(/\s+vs\.?\s+/i, en ? " versus " : " lawan "));
-      u.lang = en ? "en-US" : "id-ID"; u.rate = 1.1; u.pitch = 0.9; u.volume = 1; /* intonasi pembaca pertandingan: lebih cepat dan bertenaga */
-      const vs = speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith(en ? "en" : "id"));
-      /* Suara pria: cari nama suara laki-laki yang tersedia di perangkat, lalu cadangan. */
-      const pick = vs.find(v => /male|pria|david|daniel|guy|ardi|reza|bambang|mark|james/i.test(v.name) && !/female|wanita/i.test(v.name)) || vs.find(v => /natural|neural|google/i.test(v.name)) || vs[0];
+      const spoken = String(text).replace(/^STAGE\s+([A-D])/i, en ? "Stage $1" : "Babak $1").replace(/\s+vs\.?\s+/i, en ? " versus " : " melawan ");
+      const u = new SpeechSynthesisUtterance(spoken);
+      u.lang = en ? "en-US" : "id-ID"; u.rate = 0.94; u.pitch = 1.02; u.volume = 0.88;
+      const allVoices = speechSynthesis.getVoices();
+      const voices = allVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith(en ? "en" : "id"));
+      // Pilih suara natural/premium bila sistem menyediakannya; hindari memilih voice hanya berdasarkan gender.
+      const candidates = voices.length ? voices : allVoices;
+      const pick = candidates.find(v => /natural|neural|premium|enhanced|siri|google/i.test(v.name)) || candidates.find(v => v.default) || candidates[0];
       if (pick) u.voice = pick;
-      setTimeout(() => speechSynthesis.speak(u), 750); /* beri jeda setelah stinger VS */
+      setTimeout(() => speechSynthesis.speak(u), 350);
     } catch (e) {}
   }
   function spinVsSound(){
@@ -4925,20 +5187,12 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
       if (!spinAC) spinAC = new (window.AudioContext || window.webkitAudioContext)();
       if (spinAC.state === "suspended") spinAC.resume();
       const t = spinAC.currentTime;
-      const bass = spinAC.createOscillator(), bg = spinAC.createGain();
-      bass.type = "sine"; bass.frequency.setValueAtTime(140, t); bass.frequency.exponentialRampToValueAtTime(38, t + 0.6);
-      bg.gain.setValueAtTime(0.0001, t); bg.gain.exponentialRampToValueAtTime(0.9, t + 0.01); bg.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
-      bass.connect(bg); bg.connect(spinAC.destination); bass.start(t); bass.stop(t + 0.75);
-      const len = Math.floor(spinAC.sampleRate * 0.35), buf = spinAC.createBuffer(1, len, spinAC.sampleRate), d = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
-      const ns = spinAC.createBufferSource(), bp = spinAC.createBiquadFilter(), ng = spinAC.createGain();
-      ns.buffer = buf; bp.type = "bandpass"; bp.frequency.setValueAtTime(2400, t); bp.frequency.exponentialRampToValueAtTime(900, t + 0.35);
-      ng.gain.setValueAtTime(0.5, t); ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
-      ns.connect(bp); bp.connect(ng); ng.connect(spinAC.destination); ns.start(t);
-      const hi = spinAC.createOscillator(), hg = spinAC.createGain();
-      hi.type = "sawtooth"; hi.frequency.setValueAtTime(520, t + 0.05); hi.frequency.exponentialRampToValueAtTime(1760, t + 0.4);
-      hg.gain.setValueAtTime(0.0001, t + 0.05); hg.gain.exponentialRampToValueAtTime(0.18, t + 0.1); hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
-      hi.connect(hg); hg.connect(spinAC.destination); hi.start(t + 0.05); hi.stop(t + 0.55);
+      // Dua pukulan volley dan bunyi kemenangan ringan.
+      padelHit(spinAC, t, 0.34, 0.9); padelHit(spinAC, t + 0.16, 0.34, 1.2);
+      const o = spinAC.createOscillator(), g = spinAC.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(660, t + 0.22); o.frequency.exponentialRampToValueAtTime(990, t + 0.48);
+      g.gain.setValueAtTime(0.0001, t + 0.22); g.gain.exponentialRampToValueAtTime(0.16, t + 0.28); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
+      o.connect(g); g.connect(spinAC.destination); o.start(t + 0.22); o.stop(t + 0.72);
     } catch (e) {}
   }
   function showSpinPop(name, hue, ms, tag){
@@ -5089,18 +5343,14 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
     }, reduce ? 0 : 10060);
   }
   spinEl("spinOpen").addEventListener("click", openSpin);
-  // Bunyi klik di seluruh situs: tik pendek dengan volume 40%. Ikut tombol Suara.
+  // Klik UI memakai bunyi pantulan bola padel yang lembut. Ikut tombol Suara.
   let uiAC = null;
   function uiClick(){
     if (localStorage.getItem("padelMute") === "1") return;
     try {
       if (!uiAC) uiAC = new (window.AudioContext || window.webkitAudioContext)();
       if (uiAC.state === "suspended") uiAC.resume();
-      const t = uiAC.currentTime, o = uiAC.createOscillator(), g = uiAC.createGain();
-      o.type = "triangle";
-      o.frequency.setValueAtTime(1500, t); o.frequency.exponentialRampToValueAtTime(700, t + 0.03);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.4, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.04);
-      o.connect(g); g.connect(uiAC.destination); o.start(t); o.stop(t + 0.05);
+      padelHit(uiAC, uiAC.currentTime, 0.09, 0.92);
     } catch (e) {}
   }
   document.addEventListener("pointerdown", e => {
@@ -5305,16 +5555,12 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
     fit();
     new ResizeObserver(fit).observe(el);
   });
-  // Loading 2 detik saat berpindah ke aturan dan ke bagan (tidak dipakai untuk tombol Kembali).
-  let pageLoadBusy = false;
+  // Navigasi langsung tanpa overlay loading.
   function showPageLoad(next){
-    // Pindah lewat tombol melayang tidak memakai loading.
-    if (window.padelNoLoad) { window.padelNoLoad = false; next(); return; }
-    if (pageLoadBusy) return;
-    pageLoadBusy = true;
+    if (window.padelNoLoad) window.padelNoLoad = false;
     const el = document.getElementById("pageLoad");
-    el.hidden = false;
-    setTimeout(() => { el.hidden = true; pageLoadBusy = false; next(); }, 2000);
+    if (el) el.hidden = true;
+    next();
   }
   function gateShow(id){
     document.getElementById("gateWelcome").hidden = id !== "gateWelcome";
@@ -5396,7 +5642,13 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
     const open = !bar.classList.contains("open");
     if (open) window.padelCloseOthers && window.padelCloseOthers("music");
     bar.classList.toggle("open", open);
+    document.getElementById("musicBackdrop").hidden = !open;
     e.currentTarget.setAttribute("aria-expanded", String(open));
+  });
+  document.getElementById("musicBackdrop").addEventListener("click", () => {
+    document.getElementById("musicBar").classList.remove("open");
+    document.getElementById("musicBackdrop").hidden = true;
+    document.getElementById("musicOne").setAttribute("aria-expanded", "false");
   });
   bgmPaintMute();
   function gateHide(){
@@ -5822,6 +6074,7 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
     }
   });
   document.getElementById("rosterList").addEventListener("input", e => {
+    document.getElementById("rosterValidation").hidden = true;
     const el = e.target.closest(".field");
     if (!el) return;
     const s = roster.slots[+el.dataset.idx];
@@ -5979,14 +6232,14 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
     root.setProperty("--ok-deep",c(38)); root.setProperty("--court",c(15,sa*.7)); root.setProperty("--court-deep",c(9,sa*.7));
     root.setProperty("--night",c(5,sa*.6)); root.setProperty("--danger",c(15,sa*.7)); root.setProperty("--danger-deep",c(9,sa*.7));
   }
-  function setTheme(t){
+  function setTheme(t, remember = true){
     theme = t;
     document.documentElement.dataset.theme = t;
     themeBtn.setAttribute("aria-pressed", String(t === "dark"));
     applyStatic();
-    try { localStorage.setItem("padelTheme", t); } catch(err) {}
+    if (remember) try { localStorage.setItem("padelTheme", t); } catch(err) {}
   }
-  themeBtn.addEventListener("click", () => setTheme(theme === "dark" ? "light" : "dark"));
+  themeBtn.addEventListener("click", () => { hasSavedTheme = true; setTheme(theme === "dark" ? "light" : "dark"); });
 
   // bahasa: Indonesia (id) dan English (en)
   function setLang(next){
@@ -6118,6 +6371,18 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     set("infoCancel", en2 ? "Cancel" : "Batal");
     set("infoSave", en2 ? "Save" : "Simpan");
     set("sponsorAdd", en2 ? "+ Add sponsor" : "+ Tambah sponsor");
+    set("autoScheduleBtn", en2 ? "Auto-schedule" : "Jadwalkan otomatis");
+    set("backupExportBtn", en2 ? "Export backup" : "Ekspor cadangan");
+    set("backupImportBtn", en2 ? "Restore backup" : "Pulihkan cadangan");
+    set("scheduleCheckBtn", en2 ? "Check schedule conflicts" : "Cek bentrok jadwal");
+    set("autoScheduleTitle", en2 ? "Auto-schedule" : "Jadwalkan otomatis");
+    set("autoScheduleNote", en2 ? "This replaces the schedule on the currently open bracket page, arranged by round and court." : "Jadwal pada halaman bagan yang sedang dibuka akan diganti, disusun per babak dan lapangan.");
+    document.querySelector('label[for="autoScheduleDate"]').textContent = en2 ? "Start date" : "Tanggal mulai";
+    document.querySelector('label[for="autoScheduleTime"]').textContent = en2 ? "First match time" : "Jam pertandingan pertama";
+    document.querySelector('label[for="autoScheduleDuration"]').textContent = en2 ? "Match duration (minutes)" : "Durasi tiap pertandingan (menit)";
+    document.querySelector('label[for="autoScheduleBreak"]').textContent = en2 ? "Break between rounds (minutes)" : "Jeda antar babak (menit)";
+    set("autoScheduleCancel", en2 ? "Cancel" : "Batal");
+    set("autoScheduleApply", en2 ? "Create schedule" : "Buat jadwal");
     renderSponsor();
     localizeAll();
     set("menuTitle", t.menu);
@@ -6200,11 +6465,17 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     document.getElementById("boardSection").setAttribute("aria-label", t.thirdTitle);
     paintOdd();
     paintCat();
+    const featureGrid = document.querySelector("#drawer .drawer-sec[data-ic='2'] .feat-grid");
+    if (featureGrid){
+      [...featureGrid.querySelectorAll("button")].sort((a,b) => a.textContent.trim().localeCompare(b.textContent.trim(), lang === "en" ? "en" : "id")).forEach(b => featureGrid.appendChild(b));
+    }
   }
 
-  let savedLang = "id", savedTheme = "light";
+  let savedLang = "id", savedTheme = "light", hasSavedTheme = false;
   try { savedLang = localStorage.getItem("padelLang") || "id"; } catch(err) {}
-  try { savedTheme = localStorage.getItem("padelTheme") || "light"; } catch(err) {}
+  try { savedTheme = localStorage.getItem("padelTheme") || ""; hasSavedTheme = !!savedTheme; } catch(err) {}
+  const systemTheme = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  if (savedTheme !== "light" && savedTheme !== "dark") savedTheme = systemTheme && systemTheme.matches ? "dark" : "light";
   if (savedLang !== "id" && savedLang !== "en") savedLang = "id";
   lang = savedLang;
   document.documentElement.lang = lang === "en" ? "en" : "id";
@@ -6355,7 +6626,14 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
   refreshInk();
   paintPages();
   document.querySelectorAll(".page-switch [data-page]").forEach(b => b.addEventListener("click", () => switchPage(Number(b.dataset.page))));
-  setTheme(savedTheme);
+  setTheme(savedTheme, false);
+  if (systemTheme && systemTheme.addEventListener){
+    systemTheme.addEventListener("change", e => {
+      if (!hasSavedTheme) setTheme(e.matches ? "dark" : "light", false);
+    });
+  } else if (systemTheme && systemTheme.addListener){
+    systemTheme.addListener(e => { if (!hasSavedTheme) setTheme(e.matches ? "dark" : "light", false); });
+  }
   try { const a = localStorage.getItem("padelAccent"); if (a) { document.getElementById("accentPick").value = a; applyAccent(a); } } catch (err) {}
   const boardEl = () => document.getElementById("boardSection");
   function applyBg(v){
@@ -6713,6 +6991,8 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     const bar = document.getElementById("musicBar"), one = document.getElementById("musicOne");
     if (bar) bar.classList.remove("open");
     if (one) one.setAttribute("aria-expanded", "false");
+    const backdrop = document.getElementById("musicBackdrop");
+    if (backdrop) backdrop.hidden = true;
   }
   function closeMenuPanel(){
     if (document.querySelector(".drawer.open")) { const cm = document.getElementById("closeMenu"); cm && cm.click(); }
