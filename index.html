@@ -3851,10 +3851,16 @@ html body:not(.lay-wide) #spinScrim .spin-dlg{max-height:calc(100dvh - 16px) !im
   document.getElementById("layHp").addEventListener("click", () => applyLayout("hp"));
   document.getElementById("layWide").addEventListener("click", () => applyLayout("wide"));
   const deviceLayoutQuery = window.matchMedia("(max-width: 760px), (pointer: coarse) and (max-height: 600px)");
+  const isSmartphone = () => {
+    const ua = navigator.userAgent || "";
+    const platform = navigator.userAgentData?.mobile === true || /iPhone|iPod/i.test(navigator.platform || "");
+    const mobileUA = /iPhone|iPod|Windows Phone/i.test(ua) || (/Android/i.test(ua) && /Mobile/i.test(ua));
+    return deviceLayoutQuery.matches || mobileUA || platform;
+  };
   let layoutFrame = 0;
   function applyDeviceLayout(){
     cancelAnimationFrame(layoutFrame);
-    layoutFrame = requestAnimationFrame(() => applyLayout(deviceLayoutQuery.matches ? "hp" : "wide", false));
+    layoutFrame = requestAnimationFrame(() => applyLayout(isSmartphone() ? "hp" : "wide", false));
   }
   applyDeviceLayout();
   window.addEventListener("resize", applyDeviceLayout, {passive:true});
