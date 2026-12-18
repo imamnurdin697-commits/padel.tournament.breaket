@@ -5533,18 +5533,18 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
     return changed;
   }
   function cloudReceiveRow(row){
-    if (!row || String(row.id) !== String(localStorage.getItem(CLOUD_KEY)) || !row.data || row.data._padelHistory) return;
+    if (!row || !row.id || !row.data || row.data._padelHistory) return;
+    const currentId = String(localStorage.getItem(CLOUD_KEY) || ""), nextId = String(row.id);
     const updated = row.updated_at || "";
-    if (updated && cloudLastRemoteUpdated && updated <= cloudLastRemoteUpdated) return;
+    if (nextId === currentId && updated && cloudLastRemoteUpdated && updated <= cloudLastRemoteUpdated) return;
     if (row.data._padelSyncDeviceId === cloudDeviceId()) { cloudLastRemoteUpdated = updated; return; }
     clearTimeout(cloudT); cloudDirty = false;
     if (cloudApplyRow(row)) setTimeout(() => location.reload(), 100);
   }
   async function cloudPoll(){
-    if (!sbc || !authUser || !localStorage.getItem(CLOUD_KEY)) return;
-    const id = localStorage.getItem(CLOUD_KEY);
-    const { data:row, error } = await sbc.from("tournaments").select("id,data,updated_at").eq("id", id).maybeSingle();
-    if (!error && row) cloudReceiveRow(row);
+    if (!sbc || !authUser) return;
+    const { data:rows, error } = await sbc.from("tournaments").select("id,name,data,updated_at").order("updated_at", { ascending:false }).limit(100);
+    if (!error){ const row = (rows || []).find(r => !String(r.name || "").startsWith(CLOUD_HISTORY_PREFIX)); if (row) cloudReceiveRow(row); }
   }
   function cloudAttach(id){
     cloudDetach();
@@ -5557,17 +5557,12 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
   async function cloudBootstrap(user){
     if (!sbc || !user) return;
     cloudList();
-    let row = null;
-    const currentId = localStorage.getItem(CLOUD_KEY);
-    if (currentId){
-      const result = await sbc.from("tournaments").select("id,name,data,updated_at").eq("id", currentId).maybeSingle();
-      if (!result.error) row = result.data;
+    if (localStorage.getItem("padelCloudStartNew") === "1"){
+      localStorage.removeItem("padelCloudStartNew"); cloudSchedule(); return;
     }
-    if (!row){
-      const result = await sbc.from("tournaments").select("id,name,data,updated_at").order("updated_at", { ascending:false }).limit(100);
-      if (result.error) throw result.error;
-      row = (result.data || []).find(r => !String(r.name || "").startsWith(CLOUD_HISTORY_PREFIX)) || null;
-    }
+    const result = await sbc.from("tournaments").select("id,name,data,updated_at").order("updated_at", { ascending:false }).limit(100);
+    if (result.error) throw result.error;
+    const row = (result.data || []).find(r => !String(r.name || "").startsWith(CLOUD_HISTORY_PREFIX)) || null;
     if (!row){ cloudSchedule(); return; }
     const changed = cloudApplyRow(row);
     cloudAttach(row.id); cloudList();
@@ -5624,7 +5619,7 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
       : `<p class="auth-msg">${cloudEn() ? "No saved tournaments yet." : "Belum ada turnamen tersimpan."}</p>`;
   }
   async function cloudOpen(id){
-    const { data: row, error } = await sbc.from("tournaments").select("id,name,data,updated_at").eq("id", id).single();
+    const { data: row, error } = await sbc.from("tournaments").update({ updated_at:new Date().toISOString() }).eq("id", id).select("id,name,data,updated_at").single();
     if (error || !row){ authMsg(error ? error.message : "Not found", true); return; }
     cloudApplyRow(row); cloudAttach(row.id); location.reload();
   }
@@ -5632,6 +5627,7 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
     cloudDetach(); cloudSuppress = true;
     Object.keys(cloudSnapshot()).forEach(k => localStorage.removeItem(k));
     localStorage.removeItem(CLOUD_KEY); localStorage.removeItem(CLOUD_UPDATED_KEY);
+    localStorage.setItem("padelCloudStartNew", "1");
     cloudSuppress = false; location.reload();
   }
   document.getElementById("cloudList").addEventListener("click", e => { const b = e.target.closest("[data-cid]"); if (b) cloudOpen(b.dataset.cid); });
