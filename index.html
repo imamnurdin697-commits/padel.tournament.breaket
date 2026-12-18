@@ -2114,6 +2114,14 @@ html body .drawer input#boxAlpha{background:transparent !important;border:0 !imp
 /* Spin player list shows five rows, then scrolls within its own panel. */
 html body #spinScrim #spinList{grid-auto-rows:46px !important;max-height:254px !important;overflow-y:auto !important;overflow-x:hidden !important;overscroll-behavior:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 html body #spinScrim #spinList .spin-row{min-height:46px;box-sizing:border-box}
+/* Keep the Spin dialog within the viewport, even with many names or an expanded editor. */
+html body #spinScrim .spin-dlg{box-sizing:border-box;width:min(880px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 24px);min-height:0;display:flex;flex-direction:column;overflow:hidden}
+html body #spinScrim .spin-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;align-content:start}
+html body #spinScrim .spin-foot{flex:0 0 auto;gap:8px;margin-top:8px}
+html body #spinScrim .spin-stage svg{width:min(280px,100%)}
+html body #spinScrim .spin-edit textarea{min-height:76px;max-height:112px;overflow:auto;resize:vertical}
+@media(max-width:700px){html body #spinScrim .spin-dlg{width:calc(100vw - 16px);max-height:calc(100dvh - 16px);padding:12px !important}html body #spinScrim .spin-stage svg{width:min(210px,62vw)}}
+html body:not(.lay-wide) #spinScrim .spin-dlg{max-height:calc(100dvh - 16px) !important;overflow:hidden !important}
 @media(prefers-reduced-transparency:reduce){html body :is(.drawer-scrim.open,.scrim:not([hidden]),#chatScrim:not([hidden]),#musicBackdrop:not([hidden])){-webkit-backdrop-filter:none !important;backdrop-filter:none !important}html body #chatScrim:not([hidden])::before{-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
