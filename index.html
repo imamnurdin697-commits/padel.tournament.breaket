@@ -5543,8 +5543,14 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
   }
   async function cloudPoll(){
     if (!sbc || !authUser) return;
-    const { data:rows, error } = await sbc.from("tournaments").select("id,name,data,updated_at").order("updated_at", { ascending:false }).limit(100);
-    if (!error){ const row = (rows || []).find(r => !String(r.name || "").startsWith(CLOUD_HISTORY_PREFIX)); if (row) cloudReceiveRow(row); }
+    const { data:rows, error } = await sbc.from("tournaments").select("id,name,updated_at").order("updated_at", { ascending:false }).limit(100);
+    if (error) return;
+    const latest = (rows || []).find(r => !String(r.name || "").startsWith(CLOUD_HISTORY_PREFIX));
+    if (!latest) return;
+    const currentId = String(localStorage.getItem(CLOUD_KEY) || "");
+    if (String(latest.id) === currentId && (!latest.updated_at || latest.updated_at <= cloudLastRemoteUpdated)) return;
+    const { data:row, error:loadError } = await sbc.from("tournaments").select("id,name,data,updated_at").eq("id", latest.id).maybeSingle();
+    if (!loadError && row) cloudReceiveRow(row);
   }
   function cloudAttach(id){
     cloudDetach();
@@ -5560,9 +5566,13 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
     if (localStorage.getItem("padelCloudStartNew") === "1"){
       localStorage.removeItem("padelCloudStartNew"); cloudSchedule(); return;
     }
-    const result = await sbc.from("tournaments").select("id,name,data,updated_at").order("updated_at", { ascending:false }).limit(100);
+    const result = await sbc.from("tournaments").select("id,name,updated_at").order("updated_at", { ascending:false }).limit(100);
     if (result.error) throw result.error;
-    const row = (result.data || []).find(r => !String(r.name || "").startsWith(CLOUD_HISTORY_PREFIX)) || null;
+    const latest = (result.data || []).find(r => !String(r.name || "").startsWith(CLOUD_HISTORY_PREFIX)) || null;
+    if (!latest){ cloudSchedule(); return; }
+    const loaded = await sbc.from("tournaments").select("id,name,data,updated_at").eq("id", latest.id).maybeSingle();
+    if (loaded.error) throw loaded.error;
+    const row = loaded.data;
     if (!row){ cloudSchedule(); return; }
     const changed = cloudApplyRow(row);
     cloudAttach(row.id); cloudList();
