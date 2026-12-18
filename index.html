@@ -2132,6 +2132,8 @@ html body:not(.lay-wide) #spinScrim .spin-dlg{max-height:calc(100dvh - 16px) !im
 .profile-identity{min-width:0;display:grid;gap:3px}.profile-identity strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 16px/1.2 var(--display)}.profile-identity span{overflow-wrap:anywhere;font:500 12px/1.35 var(--font);opacity:.78}
 .profile-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.profile-actions .opt{min-height:48px;padding:8px 10px;font-size:15px}
 .profile-list-title{display:block!important;margin:18px 0 8px!important;text-align:left!important;font:700 17px/1.2 var(--display)!important}
+.profile-cloud-actions{display:grid;gap:8px;margin:0 0 12px}.profile-cloud-actions .opt{width:100%;min-height:52px;margin:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 14px;font-size:15px}
+.profile-cloud-actions #backupExportBtn::before,.profile-cloud-actions #backupImportBtn::before{content:"";flex:0 0 20px;width:20px;height:20px;background:currentColor;-webkit-mask:var(--bi) center/contain no-repeat;mask:var(--bi) center/contain no-repeat}
 .profile-tour-list{display:grid;gap:8px;max-height:min(42vh,360px);overflow:auto;overscroll-behavior:contain;padding:2px}
 .profile-tour-item{width:100%;min-width:0;display:grid;gap:4px;text-align:left;padding:12px 14px;border:1px solid var(--pop-line);border-radius:20px;background:var(--pop-btn);color:var(--pop-ink);box-shadow:inset 0 1px rgba(255,255,255,.5);cursor:pointer}
 .profile-tour-item:hover,.profile-tour-item[aria-pressed="true"]{outline:2px solid #3286dc;outline-offset:1px}.profile-tour-name{font:700 15px/1.25 var(--display);overflow-wrap:anywhere}.profile-tour-meta{font:500 11px/1.35 var(--font);opacity:.75}
@@ -2409,11 +2411,7 @@ html body:not(.lay-wide) #spinScrim .spin-dlg{max-height:calc(100dvh - 16px) !im
     <h3>Fitur</h3>
     <div class="row feat-grid">
       <button class="opt wide" id="pngBtn" type="button">Simpan PNG</button>
-      <button class="opt wide" id="histSaveBtn" type="button">Simpan riwayat</button>
       <button class="opt wide" id="histBtn" type="button">Riwayat</button>
-      <button class="opt wide" id="backupExportBtn" type="button">Ekspor cadangan</button>
-      <button class="opt wide" id="backupImportBtn" type="button">Pulihkan cadangan</button>
-      <input id="backupImportFile" type="file" accept="application/json,.json" hidden>
       <button class="opt wide" id="autoScheduleBtn" type="button">Jadwalkan otomatis</button>
       <button class="opt wide" id="remindBtn" type="button" aria-pressed="false">Pengingat: Off</button>
       <button class="opt wide" id="scheduleCheckBtn" type="button">Cek bentrok jadwal</button>
@@ -2450,6 +2448,13 @@ html body:not(.lay-wide) #spinScrim .spin-dlg{max-height:calc(100dvh - 16px) !im
     <h3 id="profileTitle">Profil</h3>
     <div class="profile-account"><div class="profile-avatar" aria-hidden="true">♙</div><div class="profile-identity"><strong id="profileName">Belum masuk</strong><span id="profileEmail">Masuk untuk melihat turnamen tersimpan</span></div></div>
     <div class="row profile-actions"><button class="opt" id="profileLoginBtn" type="button">Masuk</button><button class="opt" id="profileLogoutBtn" type="button" hidden>Keluar</button></div>
+    <h3 class="profile-list-title profile-actions-title" id="profileActionsTitle">Simpan &amp; cadangan</h3>
+    <div class="profile-cloud-actions">
+      <button class="opt wide" id="histSaveBtn" type="button">Simpan riwayat</button>
+      <button class="opt wide" id="backupExportBtn" type="button">Ekspor cadangan</button>
+      <button class="opt wide" id="backupImportBtn" type="button">Pulihkan cadangan</button>
+      <input id="backupImportFile" type="file" accept="application/json,.json" hidden>
+    </div>
     <h3 class="profile-list-title" id="profileTournamentsTitle">Turnamen tersimpan</h3>
     <div class="profile-tour-list" id="profileTournamentList" aria-live="polite"><p class="auth-msg">Masuk ke akun untuk melihat turnamen.</p></div>
   </div>
@@ -6606,7 +6611,7 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     set("buildSec", t.buildSec);
     { const cb = document.getElementById("clearScoreBtn"); if (cb) cb.textContent = t === T.en ? "Reset all scores" : "Reset semua skor"; }
     { const ml = document.getElementById("menuLogin"); if (ml) ml.textContent = t === T.en ? "Sign in" : "Masuk"; }
-    { const dl = t === T.en ? ["Bracket settings","Screen","Features","Bracket","View","Settings","Profile","Chat"] : ["Pengaturan bagan","Layar","Fitur","Bagan","Tampilan","Setting","Profil","Chat"]; dl.forEach((x, i) => { const el = document.getElementById("dk" + i); if (el) el.textContent = x; }); const sc = document.querySelector("#dkShortcut .dk-lbl"); if (sc) sc.textContent = dl[7]; const pt = document.getElementById("profileTitle"), ptt = document.getElementById("profileTournamentsTitle"); if (pt) pt.textContent = t === T.en ? "Profile" : "Profil"; if (ptt) ptt.textContent = t === T.en ? "Saved tournaments" : "Turnamen tersimpan"; const pb = document.getElementById("profileLoginBtn"), po = document.getElementById("profileLogoutBtn"); if (pb) pb.textContent = t === T.en ? "Sign in" : "Masuk"; if (po) po.textContent = t === T.en ? "Sign out" : "Keluar"; }
+    { const dl = t === T.en ? ["Bracket settings","Screen","Features","Bracket","View","Settings","Profile","Chat"] : ["Pengaturan bagan","Layar","Fitur","Bagan","Tampilan","Setting","Profil","Chat"]; dl.forEach((x, i) => { const el = document.getElementById("dk" + i); if (el) el.textContent = x; }); const sc = document.querySelector("#dkShortcut .dk-lbl"); if (sc) sc.textContent = dl[7]; const pt = document.getElementById("profileTitle"), ptt = document.getElementById("profileTournamentsTitle"), pat = document.getElementById("profileActionsTitle"); if (pt) pt.textContent = t === T.en ? "Profile" : "Profil"; if (ptt) ptt.textContent = t === T.en ? "Saved tournaments" : "Turnamen tersimpan"; if (pat) pat.textContent = t === T.en ? "Save & backup" : "Simpan & cadangan"; const pb = document.getElementById("profileLoginBtn"), po = document.getElementById("profileLogoutBtn"); if (pb) pb.textContent = t === T.en ? "Sign in" : "Masuk"; if (po) po.textContent = t === T.en ? "Sign out" : "Keluar"; }
     // Label tombol pintasan (dok melayang) ikut bahasa yang dipilih.
     { const fl = t === T.en ? { fdTournament: "Tournament", fdBracket: "Bracket", fdChat: "Chat", fdLogin: "Log in" } : { fdTournament: "Turnamen", fdBracket: "Bagan", fdChat: "Chat", fdLogin: "Masuk" };
       Object.keys(fl).forEach(id => { const b = document.getElementById(id); if (!b) return; const lb = b.querySelector(".fd-lbl"); if (lb) lb.textContent = fl[id]; b.title = fl[id]; b.setAttribute("aria-label", fl[id]); }); }
