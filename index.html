@@ -3992,34 +3992,64 @@ html body:not(.lay-wide) #spinScrim .spin-dlg{max-height:calc(100dvh - 16px) !im
   // Riwayat turnamen: disimpan di browser ini (localStorage), bisa dibuka lagi.
   const HIST_KEY = "padelHistory";
   const PREF_KEYS = ["padelHistory", "padelEntered", "padelLang", "padelTheme", "padelBg", "padelArt", "padelAccent", "padelMiT", "padelMiC", "padelBoxA"];
+  const CLOUD_HISTORY_PREFIX = "[PTB History] ";
+  let histCloudCache = [];
   function histLoad(){ try { return JSON.parse(localStorage.getItem(HIST_KEY) || "[]") || []; } catch (e) { return []; } }
   function histStore(arr){ try { localStorage.setItem(HIST_KEY, JSON.stringify(arr.slice(0, 30))); } catch (e) {} }
   function tournamentSnapshot(){
     const snap = {};
     for (let i = 0; i < localStorage.length; i++){
       const k = localStorage.key(i);
-      if (k && k.startsWith("padel") && !k.startsWith("padelLive") && !PREF_KEYS.includes(k)) snap[k] = localStorage.getItem(k);
+      if (k && k.startsWith("padel") && !k.startsWith("padelLive") && k !== "padelCloudId" && !PREF_KEYS.includes(k)) snap[k] = localStorage.getItem(k);
     }
     return snap;
   }
-  function histArchive(){
+  async function histArchive(){
     const snap = tournamentSnapshot();
-    if (!Object.keys(snap).length) return false;
-    const list = histLoad();
-    list.unshift({ id: Date.now().toString(36), name: tournamentName || "Turnamen", date: new Date().toISOString(), snap: snap });
-    histStore(list);
-    return true;
+    if (!Object.keys(snap).length) return { ok:false, cloud:false };
+    const entry = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), name: tournamentName || "Turnamen", date: new Date().toISOString(), snap };
+    const list = histLoad(); list.unshift(entry); histStore(list);
+    if (!sbc) return { ok:true, cloud:false };
+    let user = authUser;
+    if (!user){ try { const { data } = await sbc.auth.getSession(); user = data.session && data.session.user; } catch (e) {} }
+    if (!user) return { ok:true, cloud:false };
+    if (!authUser && user) authUser = user;
+    try {
+      const result = await cloudHistorySave(entry, user);
+      if (!result.ok) return { ok:true, cloud:false, error:result.error };
+      return { ok:true, cloud:true };
+    } catch (error) { return { ok:true, cloud:false, error }; }
   }
-  function histPaint(){
-    const box = document.getElementById("histList");
-    const list = histLoad();
+  async function histPaint(){
+    const box = document.getElementById("histList"), en = lang === "en";
+    let list = histLoad(), cloudError = "", user = authUser;
+    if (sbc && !user){ try { const { data } = await sbc.auth.getSession(); user = data.session && data.session.user; if (user) authUser = user; } catch (error) {} }
+    if (sbc && user){
+      const { data:rows, error } = await sbc.from("tournaments").select("id,name,data,updated_at").like("name", `${CLOUD_HISTORY_PREFIX}%`).order("updated_at", { ascending:false }).limit(30);
+      if (error){ cloudError = error.message; histCloudCache = []; }
+      else {
+        histCloudCache = (rows || []).filter(r => r.data && r.data._padelHistory === true).map(r => ({
+          id:r.data._padelHistoryId || `cloud-${r.id}`, remoteId:r.id, name:String(r.name || "").startsWith(CLOUD_HISTORY_PREFIX) ? r.name.slice(CLOUD_HISTORY_PREFIX.length) : r.name,
+          date:r.data._padelHistoryDate || r.updated_at, snap:Object.fromEntries(Object.entries(r.data).filter(([k]) => !k.startsWith("_padelHistory")))
+        }));
+        const remoteIds = new Set(histCloudCache.map(h => h.id));
+        list = [...histCloudCache, ...list.filter(h => !remoteIds.has(h.id))];
+      }
+    }
+    list.sort((a,b) => new Date(b.date) - new Date(a.date));
+    if (!list.length){ box.innerHTML = `<p>${en ? "No saved tournaments yet." : "Belum ada turnamen tersimpan."}</p>${cloudError ? `<p class="auth-msg">${esc(cloudError)}</p>` : ""}`; return; }
+    box.innerHTML = list.map(h => {
+      const delId = h.remoteId ? `cloud:${h.remoteId}` : h.id;
+      return `<div class="hist-item"><div class="hist-meta"><b>${esc(h.name)}</b><span>${esc(new Date(h.date).toLocaleString(en ? "en-GB" : "id-ID"))}</span></div><div class="hist-act"><button class="seg-opt" type="button" data-hopen="${esc(h.id)}">${en ? "Open" : "Buka"}</button><button class="seg-opt" type="button" data-hdel="${esc(delId)}">${en ? "Delete" : "Hapus"}</button></div></div>`;
+    }).join("") + (cloudError ? `<p class="auth-msg">${esc(cloudError)}</p>` : "");
+  }
+  document.getElementById("histSaveBtn").addEventListener("click", async () => {
+    const result = await histArchive();
     const en = lang === "en";
-    if (!list.length){ box.innerHTML = `<p>${en ? "No saved tournaments yet." : "Belum ada turnamen tersimpan."}</p>`; return; }
-    box.innerHTML = list.map(h => `<div class="hist-item"><div class="hist-meta"><b>${esc(h.name)}</b><span>${esc(new Date(h.date).toLocaleString(en ? "en-GB" : "id-ID"))}</span></div><div class="hist-act"><button class="seg-opt" type="button" data-hopen="${esc(h.id)}">${en ? "Open" : "Buka"}</button><button class="seg-opt" type="button" data-hdel="${esc(h.id)}">${en ? "Delete" : "Hapus"}</button></div></div>`).join("");
-  }
-  document.getElementById("histSaveBtn").addEventListener("click", () => {
-    const ok = histArchive();
-    window.alert(ok ? (lang === "en" ? "Saved to history." : "Disimpan ke riwayat.") : (lang === "en" ? "Nothing to save yet." : "Belum ada yang bisa disimpan."));
+    if (!result.ok){ window.alert(en ? "Nothing to save yet." : "Belum ada yang bisa disimpan."); return; }
+    if (result.cloud) window.alert(en ? "Saved to history and synced to your account." : "Disimpan ke riwayat dan disinkronkan ke akun.");
+    else if (result.error) window.alert((en ? "Saved on this device, but account sync failed: " : "Tersimpan di perangkat ini, tetapi gagal disinkronkan ke akun: ") + result.error.message);
+    else window.alert(en ? "Saved on this device. Log in to sync history across devices." : "Disimpan di perangkat ini. Masuk ke akun untuk menyinkronkan riwayat antarperangkat.");
   });
   document.getElementById("backupExportBtn").addEventListener("click", () => {
     const data = { format: "padel-tournament-backup", version: 1, exportedAt: new Date().toISOString(), snapshot: tournamentSnapshot() };
@@ -4036,7 +4066,7 @@ html body:not(.lay-wide) #spinScrim .spin-dlg{max-height:calc(100dvh - 16px) !im
       const raw = JSON.parse(await file.text());
       const snap = raw && raw.format === "padel-tournament-backup" ? raw.snapshot : raw;
       if (!snap || typeof snap !== "object" || Array.isArray(snap) || !Object.keys(snap).length || !Object.entries(snap).every(([k, v]) => k.startsWith("padel") && !k.startsWith("padelLive") && !PREF_KEYS.includes(k) && typeof v === "string")) throw new Error("format");
-      histArchive();
+      await histArchive();
       const remove = [];
       for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("padel") && !k.startsWith("padelLive") && !PREF_KEYS.includes(k)) remove.push(k); }
       remove.forEach(k => localStorage.removeItem(k));
@@ -4099,18 +4129,24 @@ html body:not(.lay-wide) #spinScrim .spin-dlg{max-height:calc(100dvh - 16px) !im
   });
   document.getElementById("histBtn").addEventListener("click", () => { histPaint(); document.getElementById("histScrim").hidden = false; });
   document.getElementById("histClose").addEventListener("click", () => { document.getElementById("histScrim").hidden = true; });
-  document.getElementById("histScrim").addEventListener("click", e => {
+  document.getElementById("histScrim").addEventListener("click", async e => {
     if (e.target.id === "histScrim"){ document.getElementById("histScrim").hidden = true; return; }
     const op = e.target.closest("[data-hopen]"), de = e.target.closest("[data-hdel]");
     if (de){
-      const list = histLoad().filter(h => h.id !== de.dataset.hdel);
-      histStore(list); histPaint(); return;
+      const key = de.dataset.hdel;
+      if (key.startsWith("cloud:") && sbc && authUser){
+        const id = key.slice(6), cached = histCloudCache.find(h => String(h.remoteId) === id);
+        const { error } = await sbc.from("tournaments").delete().eq("id", id);
+        if (error){ window.alert(error.message); return; }
+        if (cached) histStore(histLoad().filter(h => h.id !== cached.id));
+      } else histStore(histLoad().filter(h => h.id !== key));
+      await histPaint(); return;
     }
     if (op){
-      const entry = histLoad().find(h => h.id === op.dataset.hopen);
+      const entry = histCloudCache.find(h => h.id === op.dataset.hopen) || histLoad().find(h => h.id === op.dataset.hopen);
       if (!entry) return;
       if (!window.confirm(lang === "en" ? "Open this tournament? The current one will be saved to history first." : "Buka turnamen ini? Turnamen yang sedang berjalan akan disimpan dulu ke riwayat.")) return;
-      histArchive();
+      await histArchive();
       const keep = [];
       for (let i = 0; i < localStorage.length; i++){
         const k = localStorage.key(i);
@@ -5457,6 +5493,12 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
     if (cloudSuppress || !sbc || !authUser) return;
     clearTimeout(cloudT); cloudT = setTimeout(cloudPush, 800);
   }
+  async function cloudHistorySave(entry, user){
+    if (!sbc || !user) return { ok:false, error:new Error("Login diperlukan") };
+    const data = { ...entry.snap, _padelHistory:true, _padelHistoryId:entry.id, _padelHistoryDate:entry.date };
+    const { error } = await sbc.from("tournaments").insert({ name:CLOUD_HISTORY_PREFIX + String(entry.name || "Turnamen").slice(0, 120), data });
+    return error ? { ok:false, error } : { ok:true };
+  }
   async function cloudPush(){
     if (!sbc || !authUser) return;
     const name = String(tournamentName || "Turnamen").slice(0, 120);
@@ -5478,9 +5520,9 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
     wrap.hidden = false;
     const { data: rows, error } = await sbc.from("tournaments").select("id,name,updated_at").order("updated_at", { ascending: false });
     if (error){ box.textContent = error.message; return; }
-    const cur = localStorage.getItem(CLOUD_KEY);
-    box.innerHTML = rows.length
-      ? rows.map(r => `<button class="done-btn ghost cloud-item" type="button" data-cid="${esc(r.id)}" aria-pressed="${r.id === cur}">${esc(r.name)}${r.id === cur ? (cloudEn() ? " (dibuka)" : " (sedang dibuka)") : ""} · ${esc(new Date(r.updated_at).toLocaleString(cloudEn() ? "en-GB" : "id-ID"))}</button>`).join("")
+    const cur = localStorage.getItem(CLOUD_KEY), tournaments = (rows || []).filter(r => !String(r.name || "").startsWith(CLOUD_HISTORY_PREFIX));
+    box.innerHTML = tournaments.length
+      ? tournaments.map(r => `<button class="done-btn ghost cloud-item" type="button" data-cid="${esc(r.id)}" aria-pressed="${r.id === cur}">${esc(r.name)}${r.id === cur ? (cloudEn() ? " (dibuka)" : " (sedang dibuka)") : ""} · ${esc(new Date(r.updated_at).toLocaleString(cloudEn() ? "en-GB" : "id-ID"))}</button>`).join("")
       : `<p class="auth-msg">${cloudEn() ? "No saved tournaments yet." : "Belum ada turnamen tersimpan."}</p>`;
   }
   async function cloudOpen(id){
