@@ -5424,16 +5424,20 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
   const SB_KEY = "sb_publishable_4Kc4b6i6PHWDrtCL0RsaaA_J8zfteiX";
   const sbc = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SB_URL, SB_KEY) : null;
   window.padelSb = sbc;
-  let authUser = null, histMigratedUserId = "";
+  let authUser = null, histMigratedUserId = "", cloudBootstrappedUserId = "";
   function setAuthUser(u){
+    const previous = authUser;
     authUser = u || null; updateAuthBtn();
-    if (authUser && typeof cloudList === "function"){
-      cloudList(); if (!localStorage.getItem("padelCloudId")) cloudSchedule();
-      if (histMigratedUserId !== authUser.id){
-        histMigratedUserId = authUser.id;
-        cloudSyncLocalHistory(authUser).then(result => { if (!result.ok) console.warn("Riwayat lokal belum tersinkron:", result.error); });
-      }
-    } else histMigratedUserId = "";
+    if (!authUser){ cloudBootstrappedUserId = ""; histMigratedUserId = ""; cloudDetach(); return; }
+    if (previous && previous.id !== authUser.id) cloudDetach();
+    if (cloudBootstrappedUserId !== authUser.id){
+      cloudBootstrappedUserId = authUser.id;
+      cloudBootstrap(authUser).catch(error => authMsg(error.message || String(error), true));
+    }
+    if (histMigratedUserId !== authUser.id){
+      histMigratedUserId = authUser.id;
+      cloudSyncLocalHistory(authUser).then(result => { if (!result.ok) console.warn("Riwayat lokal belum tersinkron:", result.error); });
+    }
   }
   function updateAuthBtn(){
     const b = document.getElementById("authBtn");
@@ -5485,19 +5489,89 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
     if (sbc) await sbc.auth.signOut();
     setAuthUser(null);
   }
-  // ----- Simpan turnamen ke akun: tabel tournaments, satu baris per turnamen -----
+  // ----- Sinkronisasi turnamen lintas perangkat pada akun yang sama -----
   const CLOUD_KEY = "padelCloudId";
-  const cloudSyncKey = k => /^(padelState|padelSetup|padelAmericano|padelTimers|padelSpin)/.test(k);
-  let cloudSuppress = false, cloudT = null;
+  const CLOUD_UPDATED_KEY = "padelCloudUpdatedAt";
+  const cloudSyncKey = k => /^(padelState(?::|$)|padelSetup$|padelAmericano$|padelTimers$|padelSpin$|padelSpinPairs$|padelPage$)/.test(k);
+  let cloudSuppress = false, cloudT = null, cloudPollT = null, cloudChannel = null;
+  let cloudLastRemoteUpdated = "", cloudDirty = false;
   const cloudEn = () => lang === "en";
+  function cloudDeviceId(){
+    let id = localStorage.getItem("padelDeviceId");
+    if (!id){ id = crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2); localStorage.setItem("padelDeviceId", id); }
+    return id;
+  }
   function cloudSnapshot(){
     const d = {};
     for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (cloudSyncKey(k)) d[k] = localStorage.getItem(k); }
     return d;
   }
+  function cloudDetach(){
+    clearTimeout(cloudPollT); cloudPollT = null;
+    if (cloudChannel && sbc){ sbc.removeChannel(cloudChannel); cloudChannel = null; }
+    cloudLastRemoteUpdated = "";
+  }
   function cloudSchedule(){
     if (cloudSuppress || !sbc || !authUser) return;
-    clearTimeout(cloudT); cloudT = setTimeout(cloudPush, 800);
+    cloudDirty = true;
+    clearTimeout(cloudT); cloudT = setTimeout(cloudPush, 900);
+  }
+  function cloudApplyRow(row){
+    if (!row || !row.id || !row.data) return false;
+    const incoming = Object.fromEntries(Object.entries(row.data).filter(([k,v]) => cloudSyncKey(k) && typeof v === "string"));
+    const current = cloudSnapshot();
+    const changed = Object.keys(current).some(k => !(k in incoming) || current[k] !== incoming[k]) || Object.keys(incoming).some(k => current[k] !== incoming[k]);
+    cloudSuppress = true;
+    try {
+      Object.keys(current).forEach(k => { if (!(k in incoming)) localStorage.removeItem(k); });
+      Object.entries(incoming).forEach(([k,v]) => { if (localStorage.getItem(k) !== v) localStorage.setItem(k,v); });
+      localStorage.setItem(CLOUD_KEY, row.id);
+      if (row.updated_at) localStorage.setItem(CLOUD_UPDATED_KEY, row.updated_at);
+    } finally { cloudSuppress = false; }
+    cloudLastRemoteUpdated = row.updated_at || "";
+    cloudDirty = false;
+    return changed;
+  }
+  function cloudReceiveRow(row){
+    if (!row || String(row.id) !== String(localStorage.getItem(CLOUD_KEY)) || !row.data || row.data._padelHistory) return;
+    const updated = row.updated_at || "";
+    if (updated && cloudLastRemoteUpdated && updated <= cloudLastRemoteUpdated) return;
+    if (row.data._padelSyncDeviceId === cloudDeviceId()) { cloudLastRemoteUpdated = updated; return; }
+    clearTimeout(cloudT); cloudDirty = false;
+    if (cloudApplyRow(row)) setTimeout(() => location.reload(), 100);
+  }
+  async function cloudPoll(){
+    if (!sbc || !authUser || !localStorage.getItem(CLOUD_KEY)) return;
+    const id = localStorage.getItem(CLOUD_KEY);
+    const { data:row, error } = await sbc.from("tournaments").select("id,data,updated_at").eq("id", id).maybeSingle();
+    if (!error && row) cloudReceiveRow(row);
+  }
+  function cloudAttach(id){
+    cloudDetach();
+    if (!sbc || !authUser || !id) return;
+    cloudChannel = sbc.channel("tournament-sync-" + id)
+      .on("postgres_changes", { event:"UPDATE", schema:"public", table:"tournaments", filter:"id=eq." + id }, payload => cloudReceiveRow(payload.new))
+      .subscribe();
+    cloudPollT = setInterval(cloudPoll, 2500);
+  }
+  async function cloudBootstrap(user){
+    if (!sbc || !user) return;
+    cloudList();
+    let row = null;
+    const currentId = localStorage.getItem(CLOUD_KEY);
+    if (currentId){
+      const result = await sbc.from("tournaments").select("id,name,data,updated_at").eq("id", currentId).maybeSingle();
+      if (!result.error) row = result.data;
+    }
+    if (!row){
+      const result = await sbc.from("tournaments").select("id,name,data,updated_at").order("updated_at", { ascending:false }).limit(100);
+      if (result.error) throw result.error;
+      row = (result.data || []).find(r => !String(r.name || "").startsWith(CLOUD_HISTORY_PREFIX)) || null;
+    }
+    if (!row){ cloudSchedule(); return; }
+    const changed = cloudApplyRow(row);
+    cloudAttach(row.id); cloudList();
+    if (changed) setTimeout(() => location.reload(), 100);
   }
   async function cloudHistorySave(entry, user){
     if (!sbc || !user) return { ok:false, error:new Error("Login diperlukan") };
@@ -5521,17 +5595,22 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
   async function cloudPush(){
     if (!sbc || !authUser) return;
     const name = String(tournamentName || "Turnamen").slice(0, 120);
-    const data = cloudSnapshot();
-    const id = localStorage.getItem(CLOUD_KEY);
+    const data = { ...cloudSnapshot(), _padelSyncDeviceId:cloudDeviceId() };
+    const id = localStorage.getItem(CLOUD_KEY), updated_at = new Date().toISOString();
     if (id){
-      const { data: rows, error } = await sbc.from("tournaments").update({ name, data, updated_at: new Date().toISOString() }).eq("id", id).select("id");
+      const { data: rows, error } = await sbc.from("tournaments").update({ name, data, updated_at }).eq("id", id).select("id,updated_at");
       if (error){ authMsg(error.message, true); return; }
-      if (rows && rows.length){ cloudList(); return; }
+      if (rows && rows.length){
+        cloudDirty = false; cloudLastRemoteUpdated = rows[0].updated_at || updated_at;
+        localStorage.setItem(CLOUD_UPDATED_KEY, cloudLastRemoteUpdated); cloudAttach(id); cloudList(); return;
+      }
     }
-    const { data: row, error } = await sbc.from("tournaments").insert({ name, data }).select("id").single();
+    const { data: row, error } = await sbc.from("tournaments").insert({ name, data }).select("id,updated_at").single();
     if (error){ authMsg(error.message, true); return; }
     localStorage.setItem(CLOUD_KEY, row.id);
-    cloudList();
+    cloudDirty = false; cloudLastRemoteUpdated = row.updated_at || updated_at;
+    localStorage.setItem(CLOUD_UPDATED_KEY, cloudLastRemoteUpdated);
+    cloudAttach(row.id); cloudList();
   }
   async function cloudList(){
     const box = document.getElementById("cloudList"), wrap = document.getElementById("cloudBox");
@@ -5545,17 +5624,15 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
       : `<p class="auth-msg">${cloudEn() ? "No saved tournaments yet." : "Belum ada turnamen tersimpan."}</p>`;
   }
   async function cloudOpen(id){
-    const { data: row, error } = await sbc.from("tournaments").select("id,data").eq("id", id).single();
+    const { data: row, error } = await sbc.from("tournaments").select("id,name,data,updated_at").eq("id", id).single();
     if (error || !row){ authMsg(error ? error.message : "Not found", true); return; }
-    Object.keys(cloudSnapshot()).forEach(k => localStorage.removeItem(k));
-    Object.entries(row.data || {}).forEach(([k, v]) => { if (cloudSyncKey(k)) localStorage.setItem(k, v); });
-    localStorage.setItem(CLOUD_KEY, row.id);
-    location.reload();
+    cloudApplyRow(row); cloudAttach(row.id); location.reload();
   }
   function cloudNew(){
+    cloudDetach(); cloudSuppress = true;
     Object.keys(cloudSnapshot()).forEach(k => localStorage.removeItem(k));
-    localStorage.removeItem(CLOUD_KEY);
-    location.reload();
+    localStorage.removeItem(CLOUD_KEY); localStorage.removeItem(CLOUD_UPDATED_KEY);
+    cloudSuppress = false; location.reload();
   }
   document.getElementById("cloudList").addEventListener("click", e => { const b = e.target.closest("[data-cid]"); if (b) cloudOpen(b.dataset.cid); });
   document.getElementById("cloudSaveBtn").addEventListener("click", () => { clearTimeout(cloudT); cloudPush(); authMsg(cloudEn() ? "Saved." : "Tersimpan.", false); });
