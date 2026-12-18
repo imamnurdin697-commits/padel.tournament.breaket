@@ -5539,7 +5539,9 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
     if (nextId === currentId && updated && cloudLastRemoteUpdated && updated <= cloudLastRemoteUpdated) return;
     if (row.data._padelSyncDeviceId === cloudDeviceId()) { cloudLastRemoteUpdated = updated; return; }
     clearTimeout(cloudT); cloudDirty = false;
-    if (cloudApplyRow(row)) setTimeout(() => location.reload(), 100);
+    const changed = cloudApplyRow(row);
+    if (nextId !== currentId) cloudAttach(nextId);
+    if (changed) setTimeout(() => location.reload(), 100);
   }
   async function cloudPoll(){
     if (!sbc || !authUser) return;
