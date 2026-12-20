@@ -3141,3 +3141,80 @@ html body #boardSection #bracket .match-wrap input.mi-time {
 html body #boardSection #bracket .match-wrap input.mi-time::-webkit-datetime-edit {
   background: transparent !important;
 }
+
+/* Aturan: tombol mulai tetap punya kontras di tema terang. */
+html:not([data-theme="dark"]) body #gateRules #rulesStart {
+  background-color: #BBEF1F !important;
+  color: #0D0303 !important;
+  -webkit-text-fill-color: #0D0303 !important;
+  border-color: #BBEF1F !important;
+}
+html:not([data-theme="dark"]) body #gateRules #rulesStart:not(:disabled):is(:hover,:focus-visible) {
+  background-color: #FF0055 !important;
+  color: #0D0303 !important;
+  -webkit-text-fill-color: #0D0303 !important;
+  border-color: #EFF8FF !important;
+}
+html:not([data-theme="dark"]) body #gateRules #rulesStart:not(:disabled):active {
+  background-color: #EFF8FF !important;
+  color: #0D0303 !important;
+  -webkit-text-fill-color: #0D0303 !important;
+  border-color: #FF0055 !important;
+}
+
+/* Dialog skor mengikuti permukaan kaca dan kontras modal lain. */
+html body #scrim .dialog {
+  background: rgba(255,255,255,.76) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  backdrop-filter: blur(24px) saturate(135%);
+  border: 1px solid rgba(255,255,255,.88) !important;
+  color: #1c1b1a !important;
+  box-shadow: 0 18px 48px rgba(12,8,8,.22) !important;
+}
+html body #scrim .dlg-head h2,
+html body #scrim .side-name { color: #1c1b1a !important; }
+html body #scrim .dlg-sub,
+html body #scrim .round-name { color: #625b55 !important; }
+html body #scrim .card {
+  background: rgba(255,255,255,.35) !important;
+  border: 1px solid rgba(28,27,26,.12) !important;
+  border-radius: 18px;
+}
+html body #scrim .tri-plus {
+  background: rgba(187,239,31,.46) !important;
+  color: #0D0303 !important;
+}
+html body #scrim .tri-minus {
+  background: rgba(28,27,26,.08) !important;
+  color: #1c1b1a !important;
+}
+html body #scrim .pts {
+  background: rgba(239,248,255,.94) !important;
+  color: #0D0303 !important;
+  border: 1px solid rgba(60,133,212,.22);
+  box-shadow: 0 8px 20px rgba(20,35,50,.1);
+}
+html body #scrim .pts small { color: #53616b !important; }
+html[data-theme="dark"] body #scrim .dialog {
+  background: rgba(20,14,17,.88) !important;
+  border-color: rgba(239,248,255,.2) !important;
+  color: #EFF8FF !important;
+}
+html[data-theme="dark"] body #scrim :is(.dlg-head h2,.side-name) { color: #EFF8FF !important; }
+html[data-theme="dark"] body #scrim :is(.dlg-sub,.round-name) { color: rgba(239,248,255,.72) !important; }
+html[data-theme="dark"] body #scrim .card {
+  background: rgba(239,248,255,.07) !important;
+  border-color: rgba(239,248,255,.14) !important;
+}
+html[data-theme="dark"] body #scrim .tri-plus {
+  background: rgba(187,239,31,.2) !important;
+  color: #EFF8FF !important;
+}
+html[data-theme="dark"] body #scrim .tri-minus {
+  background: rgba(239,248,255,.1) !important;
+  color: #EFF8FF !important;
+}
+html[data-theme="dark"] body #scrim .pts {
+  background: rgba(239,248,255,.94) !important;
+  color: #0D0303 !important;
+}
