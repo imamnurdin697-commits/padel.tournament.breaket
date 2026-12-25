@@ -3319,3 +3319,59 @@ html body #boardSection #bracket .mi select option {
   color: #0D0303 !important;
   background: #EFF8FF !important;
 }
+
+/* Match text to the surface color, including the home hero and shared dialogs. */
+html:not([data-theme="dark"]) body #gateWelcome .wl-hero {
+  color: #0D0303 !important;
+}
+html:not([data-theme="dark"]) body #gateWelcome .wl-hero :is(h1,h2,h3,p,span,small,label,strong,.gate-brand,.gate-desc,.wl-desc) {
+  color: #0D0303 !important;
+  -webkit-text-fill-color: #0D0303 !important;
+}
+html[data-theme="dark"] body #gateWelcome .wl-hero {
+  background: linear-gradient(125deg,rgba(13,3,3,.78),rgba(13,3,3,.66) 54%,rgba(13,3,3,.82)) !important;
+  border-color: rgba(239,248,255,.26) !important;
+  color: #EFF8FF !important;
+}
+html[data-theme="dark"] body #gateWelcome .wl-hero :is(h1,h2,h3,p,span,small,label,strong,.gate-brand,.gate-desc,.wl-desc) {
+  color: #EFF8FF !important;
+  -webkit-text-fill-color: #EFF8FF !important;
+}
+
+/* Light controls have dark labels; dark controls have light labels. */
+html:not([data-theme="dark"]) body :is(
+  .zoom-bar,.cat-row,.ticker,.tut-card,.dialog,.gate-card,.site-head,.hero,
+  .wl-hero,.wl-login,.rules-summary .rs-item,.pl-row,.spin-row,.sp-row
+) :is(button,.btn,.opt,.tool-btn,.seg-opt,.type-btn,.sport-opt,.cat-chip,.page-btn,.music-btn,.done-btn.ghost) {
+  color: #0D0303 !important;
+  -webkit-text-fill-color: #0D0303 !important;
+}
+html[data-theme="dark"] body :is(
+  .zoom-bar,.cat-row,.ticker,.tut-card,.dialog,.gate-card,.site-head,.hero,
+  .wl-hero,.wl-login,.rules-summary .rs-item,.pl-row,.spin-row,.sp-row
+) :is(button,.btn,.opt,.tool-btn,.seg-opt,.type-btn,.sport-opt,.cat-chip,.page-btn,.music-btn,.done-btn.ghost) {
+  color: #EFF8FF !important;
+  -webkit-text-fill-color: #EFF8FF !important;
+}
+html body :is(
+  .zoom-bar,.cat-row,.ticker,.tut-card,.dialog,.gate-card,.site-head,.hero,
+  .wl-hero,.wl-login,.rules-summary .rs-item,.pl-row,.spin-row,.sp-row
+) :is(button,.btn,.opt,.tool-btn,.seg-opt,.type-btn,.sport-opt,.cat-chip,.page-btn,.music-btn,.done-btn.ghost)[aria-pressed="true"],
+html body :is(
+  .zoom-bar,.cat-row,.ticker,.tut-card,.dialog,.gate-card,.site-head,.hero,
+  .wl-hero,.wl-login,.rules-summary .rs-item,.pl-row,.spin-row,.sp-row
+) :is(button,.btn,.opt,.tool-btn,.seg-opt,.type-btn,.sport-opt,.cat-chip,.page-btn,.music-btn,.done-btn.ghost)[aria-selected="true"] {
+  color: #0D0303 !important;
+  -webkit-text-fill-color: #0D0303 !important;
+}
+
+/* Score chips and court selectors use pale surfaces in both themes. */
+html body #scrim .dialog .pts { color: #0D0303 !important; }
+html body #boardSection #bracket :is(.match,.team,.match-cell,.champion,.split-champ) {
+  color: #0D0303 !important;
+}
+html body #boardSection #bracket :is(.match,.team,.match-cell) :is(.name,.sc,.team-name,span,small) {
+  color: #0D0303 !important;
+  -webkit-text-fill-color: #0D0303 !important;
+}
+html body #boardSection #bracket :is(.champion,.split-champ) { color: #0D0303 !important; }
