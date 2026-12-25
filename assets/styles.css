@@ -3364,6 +3364,17 @@ html body :is(
   color: #0D0303 !important;
   -webkit-text-fill-color: #0D0303 !important;
 }
+html body :is(
+  .zoom-bar,.cat-row,.ticker,.tut-card,.dialog,.gate-card,.site-head,.hero,
+  .wl-hero,.wl-login,.rules-summary .rs-item,.pl-row,.spin-row,.sp-row
+) :is(button,.btn,.opt,.tool-btn,.seg-opt,.type-btn,.sport-opt,.cat-chip,.page-btn,.music-btn,.done-btn).is-active,
+html body :is(
+  .zoom-bar,.cat-row,.ticker,.tut-card,.dialog,.gate-card,.site-head,.hero,
+  .wl-hero,.wl-login,.rules-summary .rs-item,.pl-row,.spin-row,.sp-row
+) :is(button,.btn,.opt,.tool-btn,.seg-opt,.type-btn,.sport-opt,.cat-chip,.page-btn,.music-btn,.done-btn).set {
+  color: #0D0303 !important;
+  -webkit-text-fill-color: #0D0303 !important;
+}
 
 /* Score chips and court selectors use pale surfaces in both themes. */
 html body #scrim .dialog .pts { color: #0D0303 !important; }
