@@ -3218,3 +3218,104 @@ html[data-theme="dark"] body #scrim .pts {
   background: rgba(239,248,255,.94) !important;
   color: #0D0303 !important;
 }
+
+/* Final theme pass: keep copy, controls, and glass surfaces readable in both themes. */
+html:not([data-theme="dark"]) { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+
+html:not([data-theme="dark"]) body :is(
+  .site-head,.hero,.gate-card,.board,.dialog,.drawer,.drawer-dock,.chat-box,
+  .spin-row,.pl-row,.sp-row,.tut-card,.ticker,.wl-ticker,.sponsor-tk,
+  .hist-item,.stat-item,.rules-summary .rs-item,.third-box,.am-side,.am-table,
+  .am-msg,.am-round,.am-rest
+) { color: #0D0303 !important; }
+html[data-theme="dark"] body :is(
+  .site-head,.hero,.gate-card,.board,.dialog,.drawer,.drawer-dock,.chat-box,
+  .spin-row,.pl-row,.sp-row,.tut-card,.ticker,.wl-ticker,.sponsor-tk,
+  .hist-item,.stat-item,.rules-summary .rs-item,.third-box,.am-side,.am-table,
+  .am-msg,.am-round,.am-rest
+) { color: #EFF8FF !important; }
+
+html:not([data-theme="dark"]) body :is(
+  .site-head,.hero,.gate-card,.dialog,.drawer,.drawer-dock,.chat-box,
+  .spin-row,.pl-row,.sp-row,.tut-card,.ticker,.wl-ticker,.hist-item,.stat-item,
+  .rules-summary .rs-item,.am-side,.am-table,.am-msg,.am-round,.am-rest
+) :is(h1,h2,h3,h4,p,label,small,li,th,td,summary,legend,.round-name,.dlg-sub,
+  .type-title,.type-q,.type-note,.auth-lbl,.field-label,.gate-brand,.gate-desc,
+  .wl-desc,.spin-note,.tk-item,.card-tm) { color: #0D0303 !important; }
+html[data-theme="dark"] body :is(
+  .site-head,.hero,.gate-card,.dialog,.drawer,.drawer-dock,.chat-box,
+  .spin-row,.pl-row,.sp-row,.tut-card,.ticker,.wl-ticker,.hist-item,.stat-item,
+  .rules-summary .rs-item,.am-side,.am-table,.am-msg,.am-round,.am-rest
+) :is(h1,h2,h3,h4,p,label,small,li,th,td,summary,legend,.round-name,.dlg-sub,
+  .type-title,.type-q,.type-note,.auth-lbl,.field-label,.gate-brand,.gate-desc,
+  .wl-desc,.spin-note,.tk-item,.card-tm) { color: #EFF8FF !important; }
+
+/* Ticker chips were missing from the shared light/dark control palette. */
+html:not([data-theme="dark"]) body :is(.tk-item,.wl-chip) {
+  color: #0D0303 !important;
+  -webkit-text-fill-color: #0D0303 !important;
+  background-color: rgba(239,248,255,.72) !important;
+  border-color: rgba(13,3,3,.22) !important;
+}
+html[data-theme="dark"] body :is(.tk-item,.wl-chip) {
+  color: #EFF8FF !important;
+  -webkit-text-fill-color: #EFF8FF !important;
+  background-color: rgba(239,248,255,.1) !important;
+  border-color: rgba(239,248,255,.28) !important;
+}
+html body .tk-label { color: #FF0055 !important; }
+
+/* Neutral controls use the theme ink; selected and primary controls keep dark ink on lime. */
+html:not([data-theme="dark"]) body :is(button,input[type="button"],input[type="submit"],input[type="reset"],[role="button"]) {
+  color: #0D0303;
+  -webkit-text-fill-color: #0D0303;
+}
+html[data-theme="dark"] body :is(button,input[type="button"],input[type="submit"],input[type="reset"],[role="button"]) {
+  color: #EFF8FF;
+  -webkit-text-fill-color: #EFF8FF;
+}
+html body :is(.done-btn:not(.ghost),.hero-primary,.gate-start,#rulesStart,
+  #infoSave,#modeDone,#rosterDone,.tri,.stage-badge,.champion,.split-champ,
+  button[aria-pressed="true"],button[aria-checked="true"],button[aria-selected="true"]) {
+  color: #0D0303 !important;
+  -webkit-text-fill-color: #0D0303 !important;
+}
+
+html:not([data-theme="dark"]) body :is(input,textarea,select,.field,.auth-input,.spin-input) {
+  color: #0D0303 !important;
+  -webkit-text-fill-color: #0D0303 !important;
+  caret-color: #FF0055 !important;
+}
+html[data-theme="dark"] body :is(input,textarea,select,.field,.auth-input,.spin-input) {
+  color: #EFF8FF !important;
+  -webkit-text-fill-color: #EFF8FF !important;
+  caret-color: #BBEF1F !important;
+}
+html body :is(input,textarea,select,.field,.auth-input,.spin-input)::placeholder {
+  color: var(--ink-soft) !important;
+  -webkit-text-fill-color: var(--ink-soft) !important;
+  opacity: 1 !important;
+}
+html body :is(input,textarea,select,.field,.auth-input,.spin-input):disabled {
+  opacity: .62;
+}
+
+html:not([data-theme="dark"]) body :is(#gateWelcome,#gateRules) :is(.auth-msg,.type-note,.type-q,.gate-desc,.wl-desc) {
+  color: #38434A !important;
+}
+html[data-theme="dark"] body :is(#gateWelcome,#gateRules) :is(.auth-msg,.type-note,.type-q,.gate-desc,.wl-desc) {
+  color: #C9D7DF !important;
+}
+html:not([data-theme="dark"]) body :is(#footerText,footer) { color: #38434A !important; }
+html[data-theme="dark"] body :is(#footerText,footer) { color: #C9D7DF !important; }
+
+/* The court controls are pale in both themes, so their values stay dark for contrast. */
+html body #boardSection #bracket .mi :is(.mi-time,.mi-num,.mi-court,select,input) {
+  color: #0D0303 !important;
+  -webkit-text-fill-color: #0D0303 !important;
+}
+html body #boardSection #bracket .mi select option {
+  color: #0D0303 !important;
+  background: #EFF8FF !important;
+}
