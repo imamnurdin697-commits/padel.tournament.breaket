@@ -89,8 +89,8 @@
       heroMeta: (n, r) => `${n} tim, ${r} babak${r >= 2 ? ", perebutan juara 3" : ""}`,
       tbSub: "Tie-break",
       helpTitle: "Cara memakai bagan", helpDone: "Tutup", backHome: "Kembali ke aturan turnamen", timeLeft: "Sisa waktu", timeUp: "Waktu habis", fmtErr: "Pilih format pertandingan dulu.", modeErr: "Pilih cara menghitung dulu.", startTimer: "Mulai", pauseTimer: "Jeda", resumeTimer: "Lanjut", stopTimer: "Stop", timeErr: "Isi lama waktu antara 1 sampai 600 menit.", fmtOne: "1 gim", fmtBest: "Terbaik dari",
-      authIn: "Masuk", authOut: "Keluar", authTitle: "Masuk ke akun", authEmailLbl: "Email", authPassLbl: "Kata sandi (minimal 6 karakter)", authLogin: "Masuk", authSignup: "Daftar", authClose: "Tutup", authGoogle: "Lanjutkan dengan Google", authGoogleFail: "Gagal masuk dengan Google",
-      authFill: "Isi email dan kata sandi.", authShort: "Kata sandi minimal 6 karakter.", authCheck: "Akun dibuat. Cek email Anda, lalu klik tautan konfirmasi sebelum masuk.", authFail: "Gagal. Coba lagi.", authNoConfig: "Login belum tersedia (pustaka tidak termuat).",
+      authIn: "Masuk", authOut: "Keluar", authTitle: "Masuk ke akun", authEmailLbl: "Email", authPassLbl: "Kata sandi (minimal 6 karakter)", authPassSignupLbl: "Kata sandi baru (minimal 12 karakter)", authLogin: "Masuk", authSignup: "Daftar", authClose: "Tutup", authGoogle: "Lanjutkan dengan Google", authGoogleFail: "Gagal masuk dengan Google",
+      authFill: "Isi email dan kata sandi.", authShort: "Kata sandi minimal 6 karakter.", authSignupShort: "Kata sandi baru minimal 12 karakter.", authCheck: "Akun dibuat. Cek email Anda, lalu klik tautan konfirmasi sebelum masuk.", authFail: "Gagal. Coba lagi.", authNoConfig: "Login belum tersedia (pustaka tidak termuat).",
       helpItems: [
         ["Langkah 1: Buat daftar pemain", "Tekan Daftar pemain di atas bagan. Tekan Custom pemain untuk mengatur jumlah tim (1 sampai 50) dan mode Ganda atau Solo, lalu tekan Terapkan. Tekan Selesai untuk memasukkan daftar ke bagan."],
         ["Langkah 2: Ketik nama", "Klik kolom nama. Teks default seperti Pemain A1 langsung hilang, jadi kamu bisa langsung mengetik. Tekan Enter untuk pindah ke pemain berikutnya: di Solo ke baris bawah, di Ganda ke pasangannya. Tombol G untuk jenis kelamin, R untuk rank."],
@@ -144,8 +144,8 @@
       heroMeta: (n, r) => `${n} teams, ${r} rounds${r >= 2 ? ", third-place match" : ""}`,
       tbSub: "Tie-break",
       helpTitle: "How to use the bracket", helpDone: "Close", backHome: "Back to tournament rules", timeLeft: "Time left", timeUp: "Time is up", fmtErr: "Choose a match format first.", modeErr: "Choose a scoring method first.", startTimer: "Start", pauseTimer: "Pause", resumeTimer: "Resume", stopTimer: "Stop", timeErr: "Enter a time between 1 and 600 minutes.", fmtOne: "1 game", fmtBest: "best of",
-      authIn: "Log in", authOut: "Log out", authTitle: "Log in to your account", authEmailLbl: "Email", authPassLbl: "Password (at least 6 characters)", authLogin: "Log in", authSignup: "Sign up", authClose: "Close", authGoogle: "Continue with Google", authGoogleFail: "Google sign-in failed",
-      authFill: "Enter email and password.", authShort: "Password must be at least 6 characters.", authCheck: "Account created. Check your email and click the confirmation link before logging in.", authFail: "Failed. Try again.", authNoConfig: "Login is unavailable (library did not load).",
+      authIn: "Log in", authOut: "Log out", authTitle: "Log in to your account", authEmailLbl: "Email", authPassLbl: "Password (at least 6 characters)", authPassSignupLbl: "New password (at least 12 characters)", authLogin: "Log in", authSignup: "Sign up", authClose: "Close", authGoogle: "Continue with Google", authGoogleFail: "Google sign-in failed",
+      authFill: "Enter email and password.", authShort: "Password must be at least 6 characters.", authSignupShort: "New password must be at least 12 characters.", authCheck: "Account created. Check your email and click the confirmation link before logging in.", authFail: "Failed. Try again.", authNoConfig: "Login is unavailable (library did not load).",
       helpItems: [
         ["Step 1: Make the player list", "Press Player list above the bracket. Press Custom players to set the number of teams (1 to 50) and Doubles or Singles mode, then press Apply. Press Done to put the list into the bracket."],
         ["Step 2: Type names", "Click a name box. The default text such as Player A1 disappears, so you can type straight away. Press Enter to move to the next player: in Singles to the row below, in Doubles to the partner. G sets gender, R sets rank."],
@@ -2907,9 +2907,15 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
     const t = tr();
     if (!sbc){ authMsg(t.authNoConfig, true, pre); return; }
     const email = document.getElementById(pre + "Email").value.trim();
-    const pass = document.getElementById(pre + "Pass").value;
+    const passInput = document.getElementById(pre + "Pass");
+    const pass = passInput.value;
+    const isSignup = mode === "daftar";
+    const passLabel = document.querySelector('label[for="' + pre + 'Pass"]');
+    if (passLabel) passLabel.textContent = isSignup ? t.authPassSignupLbl : t.authPassLbl;
+    passInput.minLength = isSignup ? 12 : 6;
+    passInput.autocomplete = isSignup ? "new-password" : "current-password";
     if (!email || !pass){ authMsg(t.authFill, true, pre); return; }
-    if (pass.length < 6){ authMsg(t.authShort, true, pre); return; }
+    if (Array.from(pass).length < (isSignup ? 12 : 6)){ authMsg(isSignup ? t.authSignupShort : t.authShort, true, pre); return; }
     const btns = document.querySelectorAll(pre === "auth" ? "#authScrim button" : "#gateWelcome button");
     btns.forEach(b => b.disabled = true);
     try {
