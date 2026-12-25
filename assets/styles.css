@@ -3444,3 +3444,21 @@ html body :is(#tickerTrack,#tickerFeat) .tk-item {
   background-color: rgba(255,255,255,.5) !important;
   border-color: rgba(13,3,3,.24) !important;
 }
+
+/* Override older high-specificity rules on disabled start and numbered steps. */
+html body #gateRules.gate .gate-card #rulesStart:disabled {
+  color: #EFF8FF !important;
+  -webkit-text-fill-color: #EFF8FF !important;
+  background: #252126 !important;
+  background-color: #252126 !important;
+  border-color: rgba(239,248,255,.42) !important;
+  opacity: 1 !important;
+}
+html body #gateRules.gate .gate-card .type-step > span.type-num,
+html body #gateWelcome.gate .type-step > span.type-num,
+html body #gateWelcome.gate .step1 .type-num {
+  color: #0D0303 !important;
+  -webkit-text-fill-color: #0D0303 !important;
+  background: #EFF8FF !important;
+  background-color: #EFF8FF !important;
+}
