@@ -3386,3 +3386,35 @@ html body #boardSection #bracket :is(.match,.team,.match-cell) :is(.name,.sc,.te
   -webkit-text-fill-color: #0D0303 !important;
 }
 html body #boardSection #bracket :is(.champion,.split-champ) { color: #0D0303 !important; }
+
+/* Explicit coverage for the rules setup view, shared by index, rules, and bracket pages. */
+html:not([data-theme="dark"]) body #gateRules :is(.gate-card,.rule-box,.rules-summary,.rule-note) {
+  color: #0D0303 !important;
+}
+html:not([data-theme="dark"]) body #gateRules :is(.gate-card,.rule-box,.rules-summary,.rule-note)
+  :is(h1,h2,h3,h4,p,span,label,small,strong,legend,summary,li) {
+  color: #0D0303 !important;
+  -webkit-text-fill-color: #0D0303 !important;
+}
+html[data-theme="dark"] body #gateRules :is(.gate-card,.rule-box,.rules-summary,.rule-note) {
+  color: #EFF8FF !important;
+}
+html[data-theme="dark"] body #gateRules :is(.gate-card,.rule-box,.rules-summary,.rule-note)
+  :is(h1,h2,h3,h4,p,span,label,small,strong,legend,summary,li) {
+  color: #EFF8FF !important;
+  -webkit-text-fill-color: #EFF8FF !important;
+}
+
+/* Keep tournament details readable on their glass board surfaces in both themes. */
+html:not([data-theme="dark"]) body #boardSection :is(.board-meta,.hero-meta,.cat-note,.type-note) {
+  color: #0D0303 !important;
+}
+html[data-theme="dark"] body #boardSection :is(.board-meta,.hero-meta,.cat-note,.type-note) {
+  color: #EFF8FF !important;
+}
+html:not([data-theme="dark"]) body #boardSection :is(.board-meta,.hero-meta,.cat-note,.type-note) * {
+  color: #0D0303 !important;
+}
+html[data-theme="dark"] body #boardSection :is(.board-meta,.hero-meta,.cat-note,.type-note) * {
+  color: #EFF8FF !important;
+}
