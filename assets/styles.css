@@ -3462,3 +3462,54 @@ html body #gateWelcome.gate .step1 .type-num {
   background: #EFF8FF !important;
   background-color: #EFF8FF !important;
 }
+
+/* ===== Tema terang dan gelap: warna akhir permukaan dan teks =====
+   Mode terang memakai latar terang, mode gelap memakai kartu gelap.
+   --box-def, --mi-t-def, --mi-c-def dipakai jika pengguna belum memilih warna sendiri (nilainya sama dengan refreshInk di 01-app.js). */
+html{--box-def:#ffffff;--mi-t-def:#ffffff;--mi-c-def:#d9f5ec;background-color:#E9F0EA!important;color-scheme:light}
+html[data-theme="dark"]{--box-def:#2a343d;--mi-t-def:#2a343d;--mi-c-def:#17403a;background-color:#0D0303!important;color-scheme:dark}
+html.art-on:not([data-theme="dark"]) .art-bg{background:radial-gradient(48% 42% at 18% 78%,rgba(255,0,85,.08),transparent 72%),radial-gradient(55% 46% at 78% 18%,rgba(187,239,31,.22),transparent 72%),#E9F0EA!important}
+html.art-on:not([data-theme="dark"]) .art-bg svg{opacity:.45}
+
+/* Teks yang berada langsung di atas latar halaman */
+html:not([data-theme="dark"]) body :is(#clockTime,#clockDate,#footerText){color:#0D0303!important;-webkit-text-fill-color:#0D0303!important;text-shadow:none!important}
+
+/* Kartu laga (Final gabungan punya warna sendiri) */
+html body #boardSection#boardSection :is(#bracket,#thirdMatch) .match:not(.am-final .match){background:color-mix(in srgb,var(--box-custom,var(--box-def)) calc(var(--box-a,100)*1%),transparent)!important;border-color:rgba(255,255,255,.95)!important}
+html[data-theme="dark"] body #boardSection#boardSection :is(#bracket,#thirdMatch) .match:not(.am-final .match){border-color:rgba(239,248,255,.32)!important}
+html body #boardSection#boardSection :is(#bracket,#thirdMatch) .match:not(.am-final .match) :is(.name,.name *,.sc,.sets){color:var(--box-ink)!important;-webkit-text-fill-color:var(--box-ink)!important}
+html body #boardSection#boardSection :is(#bracket,#thirdMatch) .match:not(.am-final .match) :is(.team.win,.team.medal-gold,.team.medal-silver,.team.medal-bronze) :is(.name,.name *,.sc),
+html body #boardSection#boardSection#boardSection #bracket .match .sc.sc-win{color:#0D0303!important;-webkit-text-fill-color:#0D0303!important}
+html body #boardSection#boardSection :is(#bracket,#thirdMatch) .match .team.lose :is(.name,.name *,.sc){color:#EFF8FF!important;-webkit-text-fill-color:#EFF8FF!important}
+
+/* Label status */
+html body #boardSection#boardSection .st-row .st.st-done{background:#00544D!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #boardSection#boardSection .st-row .st.st-live{background:#BBEF1F!important;color:#0D0303!important;-webkit-text-fill-color:#0D0303!important}
+html[data-theme="dark"] body #boardSection#boardSection .st-row .st.st-none{background:rgba(239,248,255,.16)!important;color:#EFF8FF!important;-webkit-text-fill-color:#EFF8FF!important}
+
+/* Tanggal, jam, dan lapangan */
+html body #boardSection#boardSection :is(#bracket,#thirdArea) .mi-half:first-child:not(.am-final *){background:color-mix(in srgb,var(--mi-t,var(--mi-t-def)) calc(var(--mi-ta,100)*1%),transparent)!important}
+html body #boardSection#boardSection :is(#bracket,#thirdArea) .mi-half:last-child:not(.am-final *){background:color-mix(in srgb,var(--mi-c,var(--mi-c-def)) calc(var(--mi-ca,100)*1%),transparent)!important}
+html body #boardSection#boardSection :is(#bracket,#thirdArea) .mi-half:first-child:not(.am-final *) :is(.mi-time,.mi-time::-webkit-datetime-edit){color:var(--mi-ti)!important;-webkit-text-fill-color:var(--mi-ti)!important}
+html body #boardSection#boardSection :is(#bracket,#thirdArea) .mi-half:last-child:not(.am-final *) :is(.mi-court,.mi-num){color:var(--mi-ci)!important;-webkit-text-fill-color:var(--mi-ci)!important}
+html[data-theme="dark"] body #boardSection#boardSection .mi-date select.mi-date-sel:not(.am-final *){background-color:#2a343d!important;color:#EFF8FF!important;-webkit-text-fill-color:#EFF8FF!important;border-color:rgba(239,248,255,.32)!important}
+html[data-theme="dark"] body #boardSection#boardSection :is(.mi-date select.mi-date-sel,.mi select) option{background:#1b232a!important;color:#EFF8FF!important;-webkit-text-fill-color:#EFF8FF!important}
+
+/* Tombol Mulai turnamen di halaman aturan */
+html:not([data-theme="dark"]) body #gateRules#gateRules #rulesStart:not(:disabled):not(:hover):not(:active){background:#BBEF1F!important;color:#0D0303!important;-webkit-text-fill-color:#0D0303!important}
+
+/* Menu halaman yang sedang aktif */
+html body .fd-btn.on,html body .fd-btn.on .fd-lbl{color:#0D0303!important;-webkit-text-fill-color:#0D0303!important}
+
+/* Teks berjalan dan kartu penjelasan di beranda */
+html body .tk-label{background:none!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important}
+html[data-theme="dark"] body #gateWelcome#gateWelcome :is(.ticker,.tut-card){background:rgba(13,3,3,.6)!important;border-color:rgba(239,248,255,.26)!important}
+html:not([data-theme="dark"]) body #gateWelcome#gateWelcome .gate-card.welcome{background:rgba(250,247,243,.6)!important}
+html[data-theme="dark"] body #gateWelcome#gateWelcome .tk-set{background:none!important}
+html[data-theme="dark"] body :is(#tickerTrack,#tickerFeat) .tk-item{color:#EFF8FF!important;-webkit-text-fill-color:#EFF8FF!important;background:rgba(239,248,255,.12)!important;border-color:rgba(239,248,255,.28)!important}
+/* Final gabungan selalu memakai kotak pucat, jadi ikon jam bawaan browser harus tetap gelap */
+html body #bracket .am-final .mi,html body #bracket .am-final .mi-date{color-scheme:light}
+/* Selama ekspor PNG dan PDF: tanpa animasi, bagan terbuka penuh, tanpa bilah gulir */
+html.snapping #exportArea,html.snapping #exportArea *,html.snapping #exportArea *::before,html.snapping #exportArea *::after{animation:none!important;transition:none!important}
+html.snapping #exportArea{width:max-content!important;max-width:none!important;overflow:visible!important}
+html.snapping .bracket-wrap{overflow:visible!important}
