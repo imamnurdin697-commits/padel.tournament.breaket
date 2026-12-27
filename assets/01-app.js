@@ -1152,22 +1152,29 @@
   // html2canvas lama gagal pada CSS itu, jadi hanya dipakai sebagai cadangan.
   window.padelSnap = async function(el, o){
     o = o || {};
-    if (window.htmlToImage && window.htmlToImage.toCanvas){
-      const base = { pixelRatio: o.scale || 1, backgroundColor: o.backgroundColor || undefined, cacheBust: false };
-      if (o.width) base.width = o.width;
-      if (o.height) base.height = o.height;
-      try { return await window.htmlToImage.toCanvas(el, base); }
-      catch (e1) { return await window.htmlToImage.toCanvas(el, Object.assign({}, base, { skipFonts: true })); }
-    }
-    return window.html2canvas(el, Object.assign({ useCORS: true }, o));
+    // Kelas "snapping" mematikan animasi (kartu bisa terambil saat masih transparan) dan membuka bagan yang tergulir.
+    const root = document.documentElement;
+    root.classList.add("snapping");
+    try {
+      if (window.htmlToImage && window.htmlToImage.toCanvas){
+        const base = { pixelRatio: o.scale || 1, backgroundColor: o.backgroundColor || undefined, cacheBust: false };
+        if (o.width) base.width = o.width;
+        if (o.height) base.height = o.height;
+        try { return await window.htmlToImage.toCanvas(el, base); }
+        catch (e1) { return await window.htmlToImage.toCanvas(el, Object.assign({}, base, { skipFonts: true })); }
+      }
+      return await window.html2canvas(el, Object.assign({ useCORS: true }, o));
+    } finally { root.classList.remove("snapping"); }
   };
+  // Latar gambar ekspor mengikuti tema. Papan setengah transparan, jadi tanpa latar gelap teks putih mode gelap tidak terbaca.
+  const exportBg = () => document.documentElement.dataset.theme === "dark" ? "#0D1217" : "#F4F7F4";
   // Simpan PNG: gambar seluruh area papan (bagan dan klasemen) ke berkas PNG.
   document.getElementById("pngBtn").addEventListener("click", async () => {
     const t = document.getElementById("pngBtn");
     if (!(window.htmlToImage || typeof html2canvas === "function")){ window.alert(lang === "en" ? "Image library could not load. Check your connection." : "Pustaka gambar belum termuat. Periksa koneksi internet."); return; }
     t.disabled = true;
     try {
-      const canvas = await window.padelSnap(document.getElementById("exportArea"), { scale: 2, backgroundColor: getComputedStyle(document.body).backgroundColor });
+      const canvas = await window.padelSnap(document.getElementById("exportArea"), { scale: 2, backgroundColor: exportBg() });
       canvas.toBlob(blob => {
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
@@ -2163,7 +2170,7 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
       // Skala menyesuaikan ukuran bagan. Canvas yang terlalu besar (terutama di HP) bisa terpotong atau kosong.
       const scale = Math.max(1, Math.min(2, Math.sqrt(12000000 / (fullW * fullH))));
       const canvas = await window.padelSnap(st.area, {
-        backgroundColor: "#E6FBF6", scale,
+        backgroundColor: exportBg(), scale,
         width: fullW, height: fullH,
         windowWidth: Math.max(fullW + 40, 1100), windowHeight: Math.max(fullH + 40, 900),
         scrollX: 0, scrollY: -window.scrollY
@@ -3934,6 +3941,7 @@ html[data-theme="dark"] body #zWrap button.mi-timer-btn,html[data-theme="dark"] 
     document.documentElement.dataset.theme = t;
     themeBtn.setAttribute("aria-pressed", String(t === "dark"));
     applyStatic();
+    refreshInk();
     if (remember) try { localStorage.setItem("padelTheme", t); } catch(err) {}
   }
   themeBtn.addEventListener("click", () => { hasSavedTheme = true; setTheme(theme === "dark" ? "light" : "dark"); });
@@ -4388,11 +4396,14 @@ const I2E = {"Putar":"Spin","+ Tambah sponsor": "+ Add sponsor", "Bagikan": "Sha
     const r = document.documentElement.style;
     const get = (n, d) => (r.getPropertyValue(n) || "").trim() || d;
     const lum = h => (parseInt(h.slice(1,3),16)*299 + parseInt(h.slice(3,5),16)*587 + parseInt(h.slice(5,7),16)*114) / 1000;
-    const ink = (h, a) => (lum(h) * a + 30 * (1 - a)) < 140 ? "#ffffff" : "#03100e";
-    r.setProperty("--box-ink", ink(get("--box-custom","#ffffff"), Number(get("--box-a","100")) / 100));
-    r.setProperty("--mi-ti", ink(get("--mi-t","#ffffff"), Number(get("--mi-ta","100")) / 100));
-    r.setProperty("--mi-ci", ink(get("--mi-c","#d9f5ec"), Number(get("--mi-ca","100")) / 100));
+    // Warna bawaan per tema sama dengan --box-def, --mi-t-def, dan --mi-c-def di styles.css.
+    const dark = document.documentElement.dataset.theme === "dark", base = dark ? 20 : 240;
+    const ink = (h, a) => (lum(h) * a + base * (1 - a)) < 125 ? "#ffffff" : "#03100e";
+    r.setProperty("--box-ink", ink(get("--box-custom", dark ? "#2a343d" : "#ffffff"), Number(get("--box-a","100")) / 100));
+    r.setProperty("--mi-ti", ink(get("--mi-t", dark ? "#2a343d" : "#ffffff"), Number(get("--mi-ta","100")) / 100));
+    r.setProperty("--mi-ci", ink(get("--mi-c", dark ? "#17403a" : "#d9f5ec"), Number(get("--mi-ca","100")) / 100));
   }
+  refreshInk();
   document.getElementById("drawer").addEventListener("input", refreshInk);
   document.getElementById("drawer").addEventListener("click", e => { if (e.target.closest("#accentReset")) refreshInk(); });
   document.getElementById("accentReset").addEventListener("click", () => {
