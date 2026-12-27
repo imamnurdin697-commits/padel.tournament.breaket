@@ -56,7 +56,15 @@
     unread++; paintBadge(); toast(m);
     try { if ("Notification" in window && Notification.permission === "granted" && document.hidden) new Notification("Chat: Perangkat " + m.letter, { body: m.body }); } catch (e) {}
   }
-  async function ensureChannel(uid){
+  // Dipanggil dari beberapa tempat sekaligus saat login; satu proses saja per akun supaya perangkat tidak terdaftar dua kali.
+  let ensuring = null, ensuringUid = null;
+  function ensureChannel(uid){
+    if (ensuring && ensuringUid === uid) return ensuring;
+    ensuringUid = uid;
+    const p = ensureChannelNow(uid).finally(() => { if (ensuring === p) ensuring = null; });
+    return (ensuring = p);
+  }
+  async function ensureChannelNow(uid){
     const client = sb(); if (!client || !uid) return;
     if (channel && channelUid === uid) return;
     if (channel) { try { client.removeChannel(channel); } catch (e) {} channel = null; }
@@ -86,11 +94,12 @@
       await ensureChannel(uid);
       $("chatMe").textContent = "Perangkat " + myLetter;
       // Selalu muat ulang dari database saat dibuka, supaya pesan yang masuk saat chat tertutup ikut tampil.
-      const { data: msgs, error } = await client.from("chat_messages").select("id,device_id,letter,body,created_at").eq("user_id", uid).order("created_at", { ascending: true }).limit(200);
+      const { data: msgs, error } = await client.from("chat_messages").select("id,device_id,letter,body,created_at").eq("user_id", uid).order("created_at", { ascending: false }).limit(200);
       if (error) throw error;
       $("chatList").innerHTML = "";
       seen.clear();
-      (msgs || []).forEach(m => { if (m.id > lastId) lastId = m.id; append(m); });
+      // Diambil 200 pesan terbaru, lalu ditampilkan dari yang lama ke yang baru.
+      (msgs || []).reverse().forEach(m => { if (m.id > lastId) lastId = m.id; append(m); });
       if (!(msgs || []).length) $("chatList").innerHTML = '<div class="chat-empty">Belum ada pesan. Pesan dari perangkat lain dengan akun ini akan muncul di sini.</div>';
       $("chatList").scrollTop = $("chatList").scrollHeight;
       loadedFor = uid;
