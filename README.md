@@ -44,7 +44,7 @@ python3 -m http.server 8000
 
 Lalu buka `http://localhost:8000`.
 
-Internet diperlukan untuk login, sinkronisasi, chat, ekspor PDF/PNG, dan font Google, karena library-nya dimuat dari CDN.
+Internet diperlukan untuk login, sinkronisasi, chat, dan font Google. Library Supabase, PDF, dan PNG ada di `assets/vendor/` (versinya di nama file).
 
 ## Struktur folder
 
@@ -55,12 +55,17 @@ bracket.html            Halaman bagan
 manifest.webmanifest    Pengaturan untuk dipasang di layar utama HP
 icons/                  Ikon aplikasi
 assets/
-  styles.css            Semua gaya tampilan
+  styles.css            Gaya dasar
+  theme.css             Tema akhir mode terang dan gelap (dimuat setelah styles.css)
+  00-theme.js           Memasang tema sebelum halaman digambar
+  00-final.js           Garis final gabungan dan tab baru final gabungan
   01-app.js             Logika utama: bagan, skor, akun, sinkronisasi
   02-contrast.js        Penyesuaian kontras teks
   03-categories.js      Menu dock
   04-dock.js            Pintasan melayang
   05-chat.js            Chat antarperangkat
+  06-parallax.js        Animasi latar (bisa dimatikan dari menu mata)
+  vendor/               Library pihak ketiga
   fonts/                Font papan skor dan judul
   images/               Foto latar
   music/                Musik latar
@@ -71,6 +76,13 @@ assets/
 ## Publikasi
 
 Unggah semua file dan folder, bukan hanya `index.html`. Situs ini statis, jadi bisa dipasang di Vercel atau GitHub Pages tanpa perintah build.
+
+## Keamanan
+
+- Tiap halaman punya Content-Security-Policy: hanya script dari folder situs yang boleh berjalan. Script baru harus berupa file di `assets/`, dan alamat luar baru harus ditambahkan ke aturan itu di ketiga HTML.
+- `vercel.json` memasang header keamanan di Vercel. GitHub Pages mengabaikannya.
+- Data dari link berbagi dan file cadangan disaring sebelum ditampilkan.
+- Link berbagi dibuka lewat fungsi `get_shared_tournament` di Supabase; daftar semua link tidak bisa diambil.
 
 ## Supabase
 

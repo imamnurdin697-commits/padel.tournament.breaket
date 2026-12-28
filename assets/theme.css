@@ -1,0 +1,446 @@
+/* Tema glassmorphism, terang dan gelap. Dimuat paling akhir: semua warna halaman diatur dari sini.
+   Ubah warna di dua blok pertama; bagian lain hanya memakai variabelnya.
+   Awalan :is(#_t…,html) hanya untuk menang atas aturan lama di styles.css. */
+:is(#_t#_t#_t#_t,html):not([data-theme="dark"]){color-scheme:light;
+  --t-bg:#EDF4F9;--t-panel:rgba(255,255,255,.86);--t-solid:#FFFFFF;--t-inset:#F1F6FA;--t-ctl:#FFFFFF;--t-field:#FFFFFF;
+  --t-ink:#0D0303;--t-soft:#465159;--t-line:rgba(13,3,3,.16);--t-edge:rgba(13,3,3,.34);--t-join:#0D0303;
+  --t-card:#FFFFFF;--t-court:#DDF3EA;--t-lose:#2B1D20;--t-lose-ink:#FFFFFF;--t-badge:#E2E8EC;--t-live:#FFD9E5;--t-live-ink:#8A0030;--t-tim1:#FB8080;--t-tim2:#FFFFFF;
+  --t-scrim:rgba(24,44,56,.34);--t-focus:#C90043;--t-shadow:0 10px 30px rgba(20,40,55,.10);--t-art:.42;
+}
+:is(#_t#_t#_t#_t,html)[data-theme="dark"]{color-scheme:dark;
+  --t-bg:#0D0303;--t-panel:rgba(26,16,20,.86);--t-solid:#1A1014;--t-inset:#241820;--t-ctl:#2C1F26;--t-field:#120A0D;
+  --t-ink:#EFF8FF;--t-soft:#BAC6CD;--t-line:rgba(239,248,255,.18);--t-edge:rgba(239,248,255,.36);--t-join:rgba(239,248,255,.55);
+  --t-card:#2A1D24;--t-court:#1F3B35;--t-lose:#4A1426;--t-lose-ink:#FFFFFF;--t-badge:#35272E;--t-live:#5C0A2A;--t-live-ink:#FFD9E5;--t-tim1:#8E1A2C;--t-tim2:#FFFFFF;
+  --t-scrim:rgba(0,0,0,.62);--t-focus:#BBEF1F;--t-shadow:0 10px 30px rgba(0,0,0,.35);--t-art:1;
+}
+:is(#_t#_t#_t#_t,html){--t-pop:var(--lime,#BBEF1F);--t-pop-ink:#0D0303;--t-box-ink:var(--box-ink,var(--t-ink))}
+
+/* Dasar */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor){background:var(--t-bg) !important;color:var(--t-ink) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor)::before{display:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) *:not(svg,svg *){-webkit-text-fill-color:currentcolor !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .art-bg{background:var(--t-glow),var(--t-bg) !important}
+/* Halaman awal dan aturan: latar diam di tempat saat isinya digulir, jadi tidak terpotong menjadi warna polos */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .gate>.art-bg.gate-art{position:fixed !important;inset:0 !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(#gateWelcome,#gateRules).gate{background:var(--t-bg) !important;color:var(--t-ink) !important}
+
+/* Panel */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.site-head,.hero,.gate-card:not(.welcome),.board,#boardSection.board,.wl-hero,.wl-login){background:var(--t-panel) !important;border:1px solid var(--t-line) !important;box-shadow:var(--t-shadow) !important;color:var(--t-ink) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .gate-card.welcome{background:transparent !important;border-color:transparent !important;box-shadow:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.dialog,.drawer,.drawer-dock,.chat-box,.music-pop,#floatDock,#chatToast):not(#liveDlg *){background:var(--t-solid) !important;border:1px solid var(--t-line) !important;box-shadow:var(--t-shadow) !important;color:var(--t-ink) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.spin-row,.pl-row,.sp-row,.tut-card,.ticker,.wl-ticker .ticker,.hist-item,.stat-item,.rs-item,.rule-box,.profile-account,.third-box,.am-round,.am-side,.am-stage,.am-msg){background:var(--t-inset) !important;border-color:var(--t-line) !important;box-shadow:none !important;color:var(--t-ink) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.wl-ticker,.tk-set){background:transparent !important;border-color:transparent !important;box-shadow:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.scrim:not([hidden]),.drawer-scrim.open,#musicBackdrop:not([hidden])){background:var(--t-scrim) !important}
+
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .wl-login{border-radius:28px !important}
+/* Menu samping di laptop: bentuk lengkungnya digambar oleh ::before, jadi wadahnya tetap bening */
+:is(#_t#_t#_t#_t,html) body.lay-wide:not(.vw-skor) #drawerDock.drawer-dock:not(#_a#_b){background:transparent !important;border:0 !important;box-shadow:none !important}
+:is(#_t#_t#_t#_t,html) body.lay-wide:not(.vw-skor) #drawerDock.drawer-dock::before{background:var(--t-solid) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #chatScrim:not([hidden]){background:transparent !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #chatScrim:not([hidden])::before{background:var(--t-scrim) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .stage-row{background:transparent !important}
+/* Halaman awal: kotak judul dan login memakai kaca, lihat bagian Glassmorphism */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .wl-login .auth-form{background:transparent !important;border-color:transparent !important;box-shadow:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .mi-line{background:var(--t-line) !important}
+
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .chat-msg{background:var(--t-inset) !important;color:var(--t-ink) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.chat-msg.mine,.chat-me:not(:empty)){background:var(--t-pop) !important;color:var(--t-pop-ink) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .chat-me:empty{display:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .match .team .name:not([contenteditable="true"]){background:transparent !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .mi-half:first-child input{color-scheme:var(--mi-ti-cs,inherit)}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .mi-half:last-child select{color-scheme:var(--mi-ci-cs,inherit)}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-side{padding:12px !important;border:1px solid var(--t-line) !important;border-radius:22px !important}
+:is(#_t#_t#_t#_t,html) body.vw-spin #spinScrim{background:transparent !important}
+
+/* Teks */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.site-head,.hero,.gate,.board,.dialog,.drawer,.chat-box,.third-area,.player-list,.am-side) :is(h1,h2,h3,h4,p,label,legend,summary,strong,b,li,th,td,dt,dd,.brand,.gate-brand,.field-label,.field-lbl,.auth-lbl,.type-title,.rs-item b,.side-name,.stage-lbl,.tr-no,.round-title,.loc,.export-head,.pl-head,.pl-name,.pl-no,.profile-identity strong,.hist-meta b,.stat-item b,.spin-lbl,.spin-next,.spin-result,output,.color-item span,.alpha-row span):not(#liveDlg *,.champion *,.split-champ *,.stage-badge,button *,.match *){color:var(--t-ink) !important;opacity:1;text-shadow:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .brand,:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .loc span{color:var(--t-ink) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.gate-desc,.hero-lead,.type-q,.type-note,.dlg-sub,.dlg-note,.round-name,.spin-note,.cat-hint,.meta-line,.scroll-hint,.am-fmt,.am-rest,.rs-item>span,.stat-item span,.hist-meta span,.profile-identity span,.tut-card p,.help-body p,.chat-me,.chat-empty,.clock-date,.pts small,#autoScheduleNote,footer#footerText,#footerText):not(#liveDlg *){color:var(--t-soft) !important;opacity:1 !important;text-shadow:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(#clockTime,.clock-time,.music-info){color:var(--t-ink) !important;text-shadow:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .tk-label{color:var(--t-ink) !important;background:transparent !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.err,.chat-err){color:var(--t-err,#B8003D) !important}
+:is(#_t#_t#_t#_t,html)[data-theme="dark"]{--t-err:#FF8FB1}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .drawer-sec.profile-sec h3::before{display:none !important}
+
+/* Tombol */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.menu-btn,.opt,.done-btn,.share-btn,.close-btn,.exp-btn,.zoom-btn,.tool-btn,.seg-opt,.type-btn,.sport-opt,.cat-chip,.page-btn,.music-btn,.mi-timer-btn,.mi-timer-val,.pl-btn,.pick-opt,.am-expand-btn,.profile-tour-item,.logo-pick,.sp-photo,.sp-del,.fd-btn,.tk-item,#chatSend):not(#liveDlg *){background:var(--t-ctl) !important;color:var(--t-ink) !important;border:1px solid var(--t-line) !important;box-shadow:none !important;text-shadow:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .sport-slide{background:var(--t-inset) !important;border-color:var(--t-line) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #drawerDock .dk{color:var(--t-ink) !important;background:transparent !important;border-color:transparent !important;box-shadow:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.done-btn:not(.ghost),.gate-start,.opt.primary,#rulesStart,#rulesRoster,#nameOpen,#sponsorOpen,#gateLogin,#chatSend,button[aria-pressed="true"],button[aria-checked="true"],button[aria-selected="true"],#drawerDock .dk[aria-pressed="true"],#drawerDock .dk[aria-expanded="true"],.tool-btn.is-on):not(#liveDlg *){background:var(--t-pop) !important;color:var(--t-pop-ink) !important;border:1px solid var(--t-edge) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(button[aria-pressed="true"],button[aria-checked="true"],#drawerDock .dk[aria-pressed="true"],.done-btn:not(.ghost)) :is(span,svg):not(.fd-badge){color:inherit !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(button,[role="button"]) :is(.fd-lbl,.dk-lbl,.dk-ic,.rs-pl,.profile-tour-name){color:inherit !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(button,.rs-item):disabled{opacity:.5 !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #rulesStart:disabled{background:var(--t-ctl) !important;color:var(--t-ink) !important}
+@media (hover:hover){
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.menu-btn,.opt,.done-btn,.gate-start,.share-btn,.close-btn,.exp-btn,.zoom-btn,.tool-btn,.seg-opt,.type-btn,.sport-opt,.cat-chip,.page-btn,.music-btn,.mi-timer-btn,.pl-btn,.pick-opt,.am-expand-btn,.profile-tour-item,.logo-pick,.sp-photo,.sp-del,.fd-btn,#chatSend,#rulesStart,#drawerDock .dk):not(:disabled,#liveDlg *):hover{background:#FF0055 !important;color:#0D0303 !important;border-color:var(--t-edge) !important}
+}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .rs-item:hover{background:var(--t-ctl) !important;color:var(--t-ink) !important;border-color:var(--t-edge) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(button,a,input,select,textarea,[role="button"],[tabindex]):focus-visible{outline:3px solid var(--t-focus) !important;outline-offset:2px !important}
+
+/* Isian */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(input:not([type=range],[type=color],[type=checkbox],[type=radio],[type=file]),select,textarea,.field):not(.mi *,.mi-date *,#liveDlg *){background-color:var(--t-field) !important;color:var(--t-ink) !important;border:1px solid var(--t-edge) !important;box-shadow:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(input,textarea)::placeholder{color:var(--t-soft) !important;opacity:1 !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) select option{background:var(--t-solid) !important;color:var(--t-ink) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .slide-bar,:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boxAlpha{accent-color:var(--t-pop)}
+
+/* Bagan */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .match{--line:var(--t-join);background:color-mix(in srgb,var(--box-custom,var(--t-card)) calc(var(--box-a,100)*1%),var(--t-solid)) !important;border:1px solid var(--t-edge) !important;box-shadow:var(--t-shadow) !important;color:var(--t-box-ink) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #bracket{--line:var(--t-join)}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .match .team{border-color:var(--t-line) !important;color:var(--t-box-ink) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .match .team:not(.win,.lose,[class*="medal"]){background:transparent !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .match .team :is(.name,.name span:not(.q-tag),.sc:not(.sc-win),.tp-name,small){color:inherit !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .match .sets{color:var(--t-box-ink) !important;background:transparent !important;border-color:var(--t-line) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .match .team.win{background:var(--ok,#BBEF1F) !important;color:#0D0303 !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .match .team.lose{background:var(--t-lose) !important;color:var(--t-lose-ink) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .match .team:is(.medal-gold,.medal-silver,.medal-bronze){color:#0D0303 !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .match .team .sc.sc-win{background:#D4AF37 !important;color:#0D0303 !important}
+@media (hover:hover){:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .match .team:hover{background:#BBEF1F !important;color:#0D0303 !important}}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .st{background:var(--t-badge) !important;color:var(--t-ink) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .st.st-live{background:var(--t-live) !important;color:var(--t-live-ink) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .st.st-done{background:#00544D !important;color:#FFFFFF !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .mi{border:1px solid var(--t-line) !important;background:transparent !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .mi-half:first-child{background:color-mix(in srgb,var(--mi-t,var(--t-ctl)) calc(var(--mi-ta,100)*1%),var(--t-solid)) !important;color:var(--mi-ti,var(--t-ink)) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .mi-half:last-child{background:color-mix(in srgb,var(--mi-c,var(--t-court)) calc(var(--mi-ca,100)*1%),var(--t-solid)) !important;color:var(--mi-ci,var(--t-ink)) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .mi :is(input,select,.mi-court,span){background:transparent !important;color:inherit !important;border-color:transparent !important;box-shadow:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .mi select.mi-num{border:1px solid var(--t-edge) !important}
+/* Jam, tulisan Lapangan, dan nomornya memakai satu ukuran huruf */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .mi :is(.mi-time,.mi-court,.mi-num){font:800 15px/1 var(--display) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round .mi :is(.mi-time,.mi-court,.mi-num){font-size:18px !important}
+@media (max-width:600px){:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round .mi :is(.mi-time,.mi-court,.mi-num){font-size:16px !important}}
+/* Di dalam ronde kartunya lebih lebar, jadi ketiganya dibuat lebih besar */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round .mi :is(.mi-time,.mi-court,.mi-num){font-size:17px !important}
+@media (max-width:600px){:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round .mi :is(.mi-time,.mi-court,.mi-num){font-size:15px !important}}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection select.mi-date-sel{background-color:var(--t-ctl) !important;color:var(--t-ink) !important;border:1px solid var(--t-line) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-table{background:transparent !important;color:var(--t-ink) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-table :is(th,td){border-color:var(--t-line) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-table tbody tr:nth-child(-n+3) td{color:var(--t-top-ink,inherit) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.champion,.split-champ,.stage-badge):not(#liveDlg *),:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.champion,.split-champ) *{color:#0D0303 !important}
+
+/* Label "Final gabungan": hijau polos, sama dengan label Klasemen */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #bracket > .am-final > .stage-badge{background:var(--ok,#BBEF1F) !important}
+/* Judul kolom "Final" di tengah: label hijau. Margin mengimbangi padding supaya tetap sejajar dengan judul kolom lain */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #bracket .am-final-row > .round:has(.both-in) > .round-title:not(#_a){justify-self:center;margin:-3px 0 7px 12px !important;padding:3px 16px !important;border-radius:999px !important;background:var(--ok,#BBEF1F) !important;color:#0D0303 !important}
+
+/* Judul kolom lain di final gabungan (semifinal dan final kiri/kanan): label hijau, sama dengan judul Final di tengah */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #bracket .am-final-row > .round:not(:has(.both-in)) > .round-title:not(#_a){justify-self:center;margin:-3px 0 7px 12px !important;padding:3px 16px !important;border-radius:999px !important;background:var(--ok,#BBEF1F) !important;color:#0D0303 !important;opacity:1 !important}
+
+/* Kotak bagan melengkung: jarak dalam menjaga label dan kartu tidak menabrak sudut */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection :is(.am-stage,.third-box){border-radius:28px !important;padding:14px !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-stage .am-wrap{padding:0 !important;border-radius:22px !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round{border-radius:22px !important;padding:12px !important}
+@media (max-width:600px){:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection :is(.am-stage,.third-box){padding:10px !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round{padding:8px !important}}
+
+/* Kartu pertandingan di dalam ronde: tanpa bingkai, warnanya datang dari kotak tiap tim */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round .match{--t-box-ink:var(--t-ink);background:transparent !important;border-color:transparent !important;box-shadow:none !important}
+
+/* Warna kotak tiap tim di dalam ronde: kedua tim putih, 60% transparan; teksnya gelap di mode terang dan putih di mode gelap */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round .match .team:not(#_a){--t-box-ink:var(--t-tim-ink);background:var(--t-tim1) !important;color:var(--t-tim-ink) !important;border-color:var(--t-line) !important;border-radius:16px !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round .match .team:nth-child(2):not(#_a){background:var(--t-tim2) !important;color:var(--t-tim-ink) !important;border-color:var(--t-line) !important;border-radius:16px !important}
+@media (hover:hover){:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round .match .team:nth-child(n):not(#_a):hover{--t-box-ink:#0D0303;background:#BBEF1F !important;color:#0D0303 !important}}
+
+/* Laga di dalam ronde: tim kiri dan kanan dengan VS di tengah, nama di atas dan skor di bawahnya */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round .match{display:grid !important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important;align-items:stretch !important;gap:10px !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round .match::before{content:"VS";display:block;position:static;grid-column:2;grid-row:1;align-self:center;font:800 18px/1 var(--display);letter-spacing:.04em;color:var(--t-ink)}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round .match .team:not(#_a){grid-column:1;grid-row:1;flex-direction:column !important;justify-content:space-between !important;align-items:center !important;gap:4px !important;min-width:0 !important;padding:10px 8px !important;text-align:center !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round .match .team:nth-child(2):not(#_a){grid-column:3}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round .match .team .name{flex:1 0 auto !important;width:100% !important;white-space:normal !important;overflow-wrap:anywhere !important;text-align:center !important;line-height:1.35 !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round .match .tp-icons{justify-content:center !important}
+@media (max-width:600px){:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round .match{gap:6px !important}}
+
+/* Papan skor */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(#scrim,#amScrim) .card{background:var(--t-inset) !important;border:1px solid var(--t-line) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(#scrim,#amScrim) .tri-plus{background:var(--t-pop) !important;color:#0D0303 !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(#scrim,#amScrim) .tri-minus{background:var(--t-ctl) !important;color:var(--t-ink) !important;border:1px solid var(--t-line) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #scrim .pts{background:var(--t-solid) !important;color:var(--t-ink) !important;border:1px solid var(--t-edge) !important;box-shadow:var(--t-shadow) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #amScrim .pts{color:var(--t-ink) !important}
+/* Papan skor tipe selain Tim: angka dan tombol + − tanpa kotak */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #amScrim :is(.card,.pts):not(#_a#_b){background:transparent !important;border-color:transparent !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #amScrim .card:not(#_a#_b){padding:0 !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #scrim .tri-plus{align-items:flex-start !important;padding-top:10px !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #scrim .tri-minus{align-items:flex-end !important;padding-bottom:10px !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #scrim .tri svg{height:30px}
+@media (hover:hover){:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(#scrim,#amScrim) .tri:not(:disabled):hover{background:#FF0055 !important;color:#0D0303 !important}}
+
+/* ==== Glassmorphism ====
+   Kaca = isi tembus pandang + blur latar + tepi terang + kilau di sisi atas.
+   Atur kekuatannya lewat variabel --g-… di dua blok ini. */
+:is(#_t#_t#_t#_t,html):not([data-theme="dark"]){
+  --t-bg:#E6EEF7;--t-line:rgba(13,3,3,.13);--t-edge:rgba(13,3,3,.30);--t-soft:#38434B;--t-art:.55;
+  --t-ctl:rgba(255,255,255,.55);--t-field:rgba(255,255,255,.62);--t-inset:rgba(255,255,255,.34);--t-badge:rgba(255,255,255,.72);
+  --t-tim1:rgba(255,255,255,.40);--t-tim2:rgba(255,255,255,.40);--t-tim-ink:#0D0303;
+  --t-scrim:rgba(30,50,70,.22);--t-shadow:0 16px 40px rgba(31,48,84,.14);
+  --g-panel:rgba(255,255,255,.30);--g-pop:rgba(255,255,255,.78);--g-rim:rgba(255,255,255,.85);--g-shine:rgba(255,255,255,.95);
+  --g-option:#FFFFFF;--g-solid:#F4F8FC;
+}
+:is(#_t#_t#_t#_t,html)[data-theme="dark"]{--t-art:.6;
+  --t-line:rgba(239,248,255,.16);--t-edge:rgba(239,248,255,.32);--t-soft:#C6D1D8;
+  --t-ctl:rgba(255,255,255,.10);--t-field:rgba(8,3,8,.42);--t-inset:rgba(255,255,255,.055);--t-badge:rgba(255,255,255,.14);
+  --t-tim1:rgba(255,255,255,.40);--t-tim2:rgba(255,255,255,.40);--t-tim-ink:#FFFFFF;
+  --t-scrim:rgba(4,1,6,.42);--t-shadow:0 18px 44px rgba(0,0,0,.42);
+  --g-panel:rgba(14,20,27,.30);--g-pop:rgba(12,17,23,.68);--g-rim:rgba(255,255,255,.32);--g-shine:rgba(255,255,255,.42);
+  --g-option:#121A21;--g-solid:#121A21;
+}
+:is(#_t#_t#_t#_t,html){--g-blur:blur(22px) saturate(170%);--g-face:inset 0 1px 0 var(--g-shine),inset 0 0 26px color-mix(in srgb,var(--g-shine) 16%,transparent),var(--t-shadow);
+  --g-sheen:linear-gradient(135deg,color-mix(in srgb,var(--g-shine) 40%,transparent),transparent 38%,transparent 72%,color-mix(in srgb,var(--g-shine) 16%,transparent))}
+
+/* Panel besar */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.site-head,.hero,.gate-card:not(.welcome),.board,#boardSection.board):not(#liveDlg *){background:var(--g-sheen),var(--g-panel) !important;border:1px solid var(--g-rim) !important;box-shadow:var(--g-face) !important;-webkit-backdrop-filter:var(--g-blur) !important;backdrop-filter:var(--g-blur) !important}
+/* Lapisan yang melayang di atas isi: sedikit lebih pekat supaya teksnya tetap jelas */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.dialog,.drawer,.chat-box,.music-pop,#floatDock,#chatToast):not(#liveDlg *){background:linear-gradient(135deg,color-mix(in srgb,var(--g-shine) 18%,transparent),transparent 46%),var(--g-pop) !important;border:1px solid var(--g-rim) !important;box-shadow:var(--g-face) !important;-webkit-backdrop-filter:blur(34px) saturate(160%) !important;backdrop-filter:blur(34px) saturate(160%) !important}
+:is(#_t#_t#_t#_t,html) body:not(.lay-wide):not(.vw-skor) #drawerDock.drawer-dock:not(#_a#_b){background:var(--g-pop) !important;border:1px solid var(--g-rim) !important;box-shadow:var(--g-face) !important;-webkit-backdrop-filter:var(--g-blur) !important;backdrop-filter:var(--g-blur) !important}
+:is(#_t#_t#_t#_t,html) body.lay-wide:not(.vw-skor) #drawerDock.drawer-dock::before{background:var(--g-pop) !important;-webkit-backdrop-filter:var(--g-blur) !important;backdrop-filter:var(--g-blur) !important}
+/* Kotak di dalam panel: kaca tipis tanpa blur kedua, supaya tetap ringan */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.spin-row,.pl-row,.sp-row,.tut-card,.ticker,.wl-ticker .ticker,.hist-item,.stat-item,.rs-item,.rule-box,.profile-account,.third-box,.am-round,.am-side,.am-stage,.am-msg,.sport-slide,.chat-msg:not(.mine)):not(#liveDlg *){background:var(--g-sheen),var(--t-inset) !important;border:1px solid color-mix(in srgb,var(--g-rim) 70%,transparent) !important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--g-shine) 55%,transparent) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .gate-card.welcome{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #amScrim #amTitle{background:var(--t-inset) !important;color:var(--t-ink) !important;border:1px solid var(--t-line) !important}
+/* Halaman awal: teks berjalan memenuhi lebar layar, dari tepi kiri sampai tepi kanan */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #gateWelcome .wl-ticker{grid-template-columns:minmax(0,1fr) !important;overflow:visible !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #gateWelcome .wl-ticker .ticker{width:100vw !important;max-width:none !important;margin:0 calc(50% - 50vw) !important;border-radius:0 !important;padding-left:0 !important;padding-right:0 !important}
+/* Daftar tipe diulang 3 kali supaya tidak ada celah di layar lebar, jadi durasinya juga 3 kali */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #gateWelcome #tickerTrack{animation-duration:135s !important}
+/* Halaman awal: wadah teks berjalan dan penjelasan fitur tanpa kotak, termasuk blur-nya */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #gateWelcome .wl-ticker:not(#_a#_b){-webkit-backdrop-filter:none !important;backdrop-filter:none !important;background:transparent !important;border-color:transparent !important;box-shadow:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #gateWelcome .wl-ticker :is(.ticker,.tut):not(#_a#_b){-webkit-backdrop-filter:none !important;backdrop-filter:none !important;background:transparent !important;border-color:transparent !important;box-shadow:none !important}
+/* Halaman awal: kedua teks berjalan (Tipe dan Fitur) mepet ke tepi kiri dan kanan layar, isi lainnya tetap sejajar kotak */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #gateWelcome{overflow-x:hidden !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #gateWelcome .gate-card.welcome{overflow:visible !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #gateWelcome .wl-ticker{grid-template-columns:minmax(0,1fr) !important;min-width:0 !important;overflow:visible !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #gateWelcome .wl-ticker .ticker:not(#_a#_b){justify-self:start !important;width:100vw !important;max-width:none !important;margin-left:calc(50% - 50vw) !important;margin-right:0 !important;padding-left:0 !important;padding-right:0 !important;border-radius:0 !important}
+/* Halaman awal: kotak penjelasan fitur dari kaca, sama dengan kotak judul dan login. Blur hanya di layar lebar */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #gateWelcome .wl-ticker .tut-card:not(#_a#_b){background:var(--g-sheen),var(--g-panel) !important;color:var(--t-ink) !important;border:1px solid var(--g-rim) !important;border-radius:28px !important;box-shadow:var(--g-face) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+@media (min-width:601px){:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #gateWelcome .wl-ticker .tut-card:not(#_a#_b){-webkit-backdrop-filter:var(--g-blur) !important;backdrop-filter:var(--g-blur) !important}}
+/* Halaman awal: label di kedua teks berjalan (Tipe dan Fitur) dari kaca bening. Blur hanya di layar lebar supaya geraknya tetap mulus di HP */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #gateWelcome .wl-ticker .tk-item:not(#_a#_b){background:linear-gradient(135deg,color-mix(in srgb,var(--g-shine) 38%,transparent),transparent 58%),color-mix(in srgb,var(--t-ctl) 55%,transparent) !important;color:var(--t-ink) !important;border:1px solid var(--g-rim) !important;box-shadow:inset 0 1px 0 var(--g-shine),0 4px 12px rgba(20,30,60,.12) !important}
+@media (min-width:601px){:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #gateWelcome .wl-ticker .tk-item:not(#_a#_b){-webkit-backdrop-filter:blur(10px) saturate(160%) !important;backdrop-filter:blur(10px) saturate(160%) !important}}
+/* Tombol biasa: kilau kaca. Tombol utama, yang sedang aktif, dan yang ditunjuk kursor memakai warnanya sendiri */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.menu-btn,.opt,.done-btn.ghost,.share-btn,.close-btn,.exp-btn,.zoom-btn,.tool-btn,.seg-opt,.type-btn,.sport-opt,.cat-chip,.page-btn,.music-btn,.mi-timer-btn,.pl-btn,.pick-opt,.am-expand-btn,.profile-tour-item,.logo-pick,.sp-photo,.sp-del,.fd-btn):not(#_a#_b):not(:hover,[aria-pressed="true"],[aria-checked="true"],[aria-selected="true"],.is-on,.primary,#rulesRoster,#nameOpen,#sponsorOpen,#liveDlg *){background:var(--g-sheen),var(--t-ctl) !important}
+/* Tombol dan isian */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.menu-btn,.opt,.done-btn.ghost,.share-btn,.close-btn,.exp-btn,.zoom-btn,.tool-btn,.seg-opt,.type-btn,.sport-opt,.cat-chip,.page-btn,.music-btn,.mi-timer-btn,.pl-btn,.pick-opt,.am-expand-btn,.profile-tour-item,.logo-pick,.sp-photo,.sp-del,.fd-btn,.tk-item):not(#liveDlg *){border-color:color-mix(in srgb,var(--g-rim) 60%,var(--t-line)) !important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--g-shine) 70%,transparent),0 3px 10px rgba(20,30,60,.07) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.done-btn:not(.ghost),.gate-start,.opt.primary,#rulesStart,#rulesRoster,#nameOpen,#sponsorOpen,#gateLogin,#chatSend,button[aria-pressed="true"],button[aria-checked="true"]):not(#liveDlg *,.dk){box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 6px 18px color-mix(in srgb,var(--t-pop) 32%,transparent) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(input,select,textarea):not(#liveDlg *){-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) select option:not(#_a){background:var(--g-option) !important;color:var(--t-ink) !important}
+/* Bagan */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .match{background:var(--g-sheen),color-mix(in srgb,var(--box-custom,var(--t-card)) calc(var(--box-a,100)*1%),transparent) !important;border-color:var(--g-rim) !important;box-shadow:inset 0 1px 0 var(--g-shine),0 8px 22px rgba(20,30,60,.12) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round .match{background:transparent !important;border-color:transparent !important;box-shadow:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round .match .team:not(#_a){border:1px solid color-mix(in srgb,var(--g-rim) 75%,transparent) !important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--g-shine) 60%,transparent) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .mi-half:first-child{background:color-mix(in srgb,var(--mi-t,var(--t-card)) calc(var(--mi-ta,100)*1%),transparent) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .mi-half:last-child{background:color-mix(in srgb,var(--mi-c,var(--t-court)) calc(var(--mi-ca,100)*1%),transparent) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .mi{border-color:color-mix(in srgb,var(--g-rim) 70%,var(--t-line)) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .champion{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 34px rgba(60,133,212,.34) !important;border:1px solid rgba(255,255,255,.45) !important}
+/* Pesan "isi semua skor ronde sebelumnya": teks saja, tanpa kotak */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection :is(.am-lock,.am-lock .am-msg):not(#_a#_b){background:transparent !important;border-color:transparent !important;box-shadow:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-lock:not(#_a#_b){padding:0 !important}
+/* Ronde: tanpa kotak, judul dan kartunya sejajar dengan label stage */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round:not(#_a#_b){background:transparent !important;border-color:transparent !important;box-shadow:none !important;padding:4px 0 !important}
+/* Jarak di dalam ronde: semua kotak satu laga (tanggal, jam, status, timer, tim) berjarak sama lewat --laga-gap; antar laga lebih lebar */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round{--laga-gap:10px}
+@media (max-width:600px){:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round{--laga-gap:8px}}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round > .match-wrap:not(#_a#_b){display:flex !important;flex-direction:column !important;align-items:stretch !important;gap:var(--laga-gap) !important;padding:0 !important;margin:0 !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round > .match-wrap + .match-wrap:not(#_a#_b){margin-top:24px !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round > .match-wrap:not(#_a#_b) > *{margin:0 !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round > .match-wrap:not(#_a#_b) > :is(.mi-date,.match){gap:var(--laga-gap) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round > .match-wrap:not(#_a#_b) > .match{padding:0 !important;border-width:0 !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round > .match-wrap:not(#_a#_b) > .mi-timer{min-height:0 !important}
+/* Jam dan lapangan di dalam ronde: putih 60% transparan, sama dengan kotak tim */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round .mi .mi-half{background:var(--t-tim2) !important;color:var(--t-tim-ink) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round .mi .mi-half :is(input,select){color-scheme:inherit !important}
+/* Tanggal, bulan, dan tahun di dalam ronde: putih 60% transparan dengan teks gelap di kedua mode, sama dengan kotak tim */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .am-round select.mi-date-sel:not(#_a){background-color:rgba(255,255,255,.4) !important;color:#0D0303 !important;border-color:var(--t-line) !important;color-scheme:light !important}
+/* Final gabungan: tombol zoom kotak ini. Saat ekspor PDF atau PNG, tombolnya disembunyikan dan ukurannya kembali 100% */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #bracket .final-zoom{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-self:start}
+/* Final gabungan menutupi halaman: dipakai saat browser memblokir tab baru */
+:is(#_t#_t#_t#_t,html) #finalFull{position:fixed;inset:0;z-index:95;background:var(--t-bg)}
+:is(#_t#_t#_t#_t,html) #finalFull iframe{display:block;width:100%;height:100%;border:0}
+:is(#_t#_t#_t#_t,html) #finalFull .zoom-btn{position:absolute;top:24px;right:36px;min-width:72px;min-height:44px}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #bracket .final-zoom .zoom-btn{display:grid;place-items:center;min-width:44px;min-height:44px;line-height:1}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #bracket .final-zoom .zoom-reset{min-width:72px;font-variant-numeric:tabular-nums}
+:is(#_t#_t#_t#_t,html) body.final-plain:not(.vw-skor) #bracket .final-zoom{display:none !important}
+:is(#_t#_t#_t#_t,html) body.final-plain:not(.vw-skor) #bracket :is(.am-final-row,.am-final-champ){zoom:1 !important}
+/* Final gabungan dan perebutan juara 3 di bawahnya: kartu, jam, lapangan, dan tanggal putih 60% transparan, sama dengan kotak di dalam ronde. Warna menang, kalah, dan medali tetap */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection:has(.am-final) :is(.am-final,.third-box) .match:not(#_a){--t-box-ink:var(--t-tim-ink);background:var(--t-tim2) !important;color:var(--t-tim-ink) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection:has(.am-final) :is(.am-final,.third-box) .mi .mi-half:not(#_a){background:var(--t-tim2) !important;color:var(--t-tim-ink) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection:has(.am-final) :is(.am-final,.third-box) .mi .mi-half:not(#_a) :is(input,select){color-scheme:inherit !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection:has(.am-final) :is(.am-final,.third-box) select.mi-date-sel:not(#_a){background-color:rgba(255,255,255,.4) !important;color:#0D0303 !important;border-color:var(--t-line) !important;color-scheme:light !important}
+/* Final gabungan: kolom lebar, digeser ke samping dengan jari, roda, scrollbar, atau ditarik dengan mouse */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #bracket > .am-final{grid-template-columns:minmax(0,1fr)}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #bracket .am-final-row{--final-col:320px;grid-template-columns:repeat(5,minmax(var(--final-col),1fr)) !important;min-width:0;overflow-x:auto !important;overflow-y:hidden !important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:6px 0 14px;scrollbar-width:thin;scrollbar-color:var(--t-edge) transparent;cursor:grab;-webkit-user-select:none;user-select:none}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #bracket .am-final-row.am-final-two{grid-template-columns:repeat(3,minmax(var(--final-col),1fr)) !important}
+:is(#_t#_t#_t#_t,html) body.lay-phone:not(.vw-skor) #bracket .am-final-row{--final-col:284px}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #bracket .am-final-row.sliding,:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #bracket .am-final-row.sliding *{cursor:grabbing !important}
+/* Garis penghubung final gabungan: satu gambar garis (.final-wires) yang dihitung dari posisi kartu di 01-app.js, menggantikan potongan garis lama */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #bracket .am-final-row > .final-wires{position:absolute;left:0;top:0;display:block;max-width:none;overflow:visible;pointer-events:none}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #bracket .am-final-row > .final-wires path{fill:none;stroke:var(--line);stroke-width:2;stroke-linejoin:round}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #bracket .am-final-row{position:relative;--join-w:20px;--line:color-mix(in srgb,var(--t-ink) 70%,var(--t-bg))}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #bracket .am-final-row .slot-col{display:grid !important;grid-template-columns:minmax(0,1fr) !important;grid-auto-rows:1fr !important;gap:0 !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #bracket .am-final-row .round .match-cell{padding:8px var(--join-w) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #bracket .am-final-row .match-cell > .match-wrap{width:100% !important;max-width:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #bracket .am-final-row .round .match-cell:is(.has-in)::before,:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #bracket .am-final-row .round .match-cell:is(.has-out,.both-in)::after{display:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #bracket .am-final-row .vb{display:none !important}
+/* Tab yang diperluas */
+:is(#_t#_t#_t#_t,html) body.viewmode:not(.vw-skor){background:var(--t-glow) fixed,var(--t-bg) !important}
+:is(#_t#_t#_t#_t,html) body.vw-spin #spinScrim:not(#_a#_b){background:transparent !important}
+/* Papan skor */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #scrim .pts:not(#_a){background:var(--g-solid) !important;border-color:var(--g-rim) !important}
+
+/* HP: blur hanya pada lapisan yang melayang, panel besar cukup tembus pandang (menggulir tetap mulus) */
+@media (max-width:600px){:is(#_t#_t#_t#_t,html) body:not(.lay-wide):not(.vw-skor) :is(.hero,.gate-card,.board,#boardSection.board):not(#_a#_b){-webkit-backdrop-filter:none !important;backdrop-filter:none !important}}
+/* Halaman awal: kotak judul dan login dari kaca. Di layar sempit tanpa blur, sama seperti panel besar lain */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #gateWelcome :is(.wl-hero,.wl-login){background:var(--g-sheen),var(--g-panel) !important;border:1px solid var(--g-rim) !important;box-shadow:var(--g-face) !important;-webkit-backdrop-filter:var(--g-blur) !important;backdrop-filter:var(--g-blur) !important}
+@media (max-width:600px){:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #gateWelcome :is(.wl-hero,.wl-login):not(#_a){-webkit-backdrop-filter:none !important;backdrop-filter:none !important}}
+/* Browser tanpa blur, dan pengguna yang memilih "kurangi transparansi": pakai isi yang pekat */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:is(#_t#_t#_t#_t,html){--g-panel:var(--g-solid);--g-pop:var(--g-solid)}}
+@media (prefers-reduced-transparency:reduce){:is(#_t#_t#_t#_t,html):not(#_a){--g-panel:var(--g-solid);--g-pop:var(--g-solid);--g-blur:none}}
+@media print{:is(#_t#_t#_t#_t,html):not(#_a){--g-blur:none}}
+
+/* ==== Latar abstrak: gradasi dua warna, garis tipis, dan lingkaran ====
+   --bg-a = warna kiri (gelap), --bg-b = warna kanan (terang). Keduanya diganti dari menu mata. */
+:is(#_t#_t#_t#_t,html){--art-a:var(--bg-a,#14517c);--art-b:var(--bg-b,#c9c7c2)}
+:is(#_t#_t#_t#_t,html):not([data-theme="dark"]){--t-soft:#26313A;
+  --b1:color-mix(in srgb,var(--art-a) 47%,white);--b2:color-mix(in srgb,var(--art-a) 38%,white);
+  --b3:color-mix(in srgb,color-mix(in srgb,var(--art-a) 45%,var(--art-b)) 46%,white);--b4:color-mix(in srgb,var(--art-b) 62%,white);
+  --bl:color-mix(in srgb,var(--art-a) 48%,transparent);--bl2:rgba(255,255,255,.75);
+  --t-bg:color-mix(in srgb,var(--art-a) 16%,white)}
+:is(#_t#_t#_t#_t,html)[data-theme="dark"]{--art-a:var(--bg-a-dark,#14517c);--art-b:var(--bg-b-dark,#c9c7c2);--t-card:#25303A;
+  --b1:color-mix(in srgb,var(--art-a) 14%,#010305);--b2:color-mix(in srgb,var(--art-a) 88%,#02060a);
+  --b3:color-mix(in srgb,color-mix(in srgb,var(--art-a) 45%,var(--art-b)) 46%,#060c12);--b4:color-mix(in srgb,var(--art-b) 36%,#0b131a);
+  --bl:rgba(255,255,255,.36);--bl2:rgba(255,255,255,.62);
+  --t-bg:color-mix(in srgb,var(--art-a) 24%,#04080c)}
+:is(#_t#_t#_t#_t,html){--t-glow:radial-gradient(75% 48% at 0% 84%,var(--b1),transparent 74%),radial-gradient(60% 34% at 0% 0%,var(--b3),transparent 78%),radial-gradient(60% 46% at 104% 74%,var(--b3),transparent 72%),linear-gradient(98deg,var(--b1) 0%,var(--b2) 30%,var(--b3) 60%,var(--b4) 92%)}
+/* Posisi: lingkaran menyinggung garis atas, garis kiri, dan garis tengah */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .art-bg{--r:clamp(150px,33vmin,400px);--cx:70%;--cy:47%}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .art-bg::after{content:"";position:absolute;inset:0;opacity:.10;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .art-bg .ln{position:absolute;display:block;pointer-events:none}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .art-bg .band{top:0;bottom:9%;left:calc(var(--cx) - var(--r) - 13vmin);width:13vmin;border:solid var(--bl);border-width:0 1px;background:repeating-linear-gradient(90deg,var(--bl) 0 1px,transparent 1px max(6px,.85vmin));opacity:.62;-webkit-mask:linear-gradient(#0000,#000 30%,#000);mask:linear-gradient(#0003,#000 30%,#000)}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .art-bg .v1{top:0;bottom:9%;left:var(--cx);width:1px;background:linear-gradient(transparent,var(--bl2) 45%,var(--bl2))}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .art-bg .v2{top:0;bottom:0;left:calc(var(--cx) + 2.4vmin);width:1px;background:var(--bl);opacity:.5}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .art-bg .h1{left:0;right:0;top:calc(var(--cy) - var(--r));height:1px;background:linear-gradient(90deg,var(--bl2),var(--bl) 70%,transparent)}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .art-bg .h2{left:0;right:0;bottom:9%;height:1px;background:linear-gradient(90deg,var(--bl2),var(--bl))}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .art-bg .h3{left:0;right:0;bottom:3%;height:3%;border:solid var(--bl);border-width:1px 0;opacity:.35}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .art-bg .ring{left:calc(var(--cx) - var(--r));top:calc(var(--cy) - var(--r));width:calc(var(--r)*2);height:calc(var(--r)*2);border:1.2px solid var(--bl2);border-radius:50%}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .art-bg .ghost{left:calc(var(--cx) - var(--r)*1.72);top:calc(var(--cy) - var(--r)*.9);width:calc(var(--r)*1.8);height:calc(var(--r)*1.8);border:1px solid var(--bl);border-radius:50%;-webkit-mask:linear-gradient(100deg,#0000 35%,#000);mask:linear-gradient(100deg,#0000 35%,#000)}
+/* Mode gelap: tanggal di kotak putih transparan memakai teks putih, sama dengan jam dan nama tim di sebelahnya */
+:is(#_t#_t#_t#_t,html)[data-theme="dark"] body:not(.vw-skor) #boardSection :is(.am-round,.am-final,.third-box) select.mi-date-sel:not(#_a#_b){color:var(--t-tim-ink) !important;color-scheme:dark !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .auth-provider-btn:not(#_a#_b) span{color:var(--t-ink) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .auth-provider-btn:not(#_a#_b):hover span{color:var(--t-ink) !important}
+/* Tombol di atas bagan: kaca buram, dan saat ditunjuk atau disentuh menjadi kaca pink bening, bukan pink pekat */
+@media (min-width:601px){:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .zoom-bar .zoom-btn:not(#_a#_b){-webkit-backdrop-filter:blur(12px) saturate(170%) !important;backdrop-filter:blur(12px) saturate(170%) !important}}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .zoom-btn:not(#_a#_b):not(:disabled):is(:hover,:active){background:var(--g-sheen),rgba(255,0,85,.28) !important;color:var(--t-ink) !important;border-color:var(--g-rim) !important;box-shadow:inset 0 1px 0 var(--g-shine),0 6px 18px rgba(255,0,85,.20) !important}
+/* Menu ikon (dock): kaca bening dengan tepi terang. Latar di belakangnya diredupkan atau dicerahkan sedikit supaya ikon tetap terbaca di atas kartu */
+:is(#_t#_t#_t#_t,html):not([data-theme="dark"]){--g-dock:rgba(255,255,255,.44);--g-dock-blur:blur(20px) saturate(180%) brightness(1.12)}
+:is(#_t#_t#_t#_t,html)[data-theme="dark"]{--g-dock:rgba(14,20,27,.36);--g-dock-blur:blur(20px) saturate(180%) brightness(.62)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:is(#_t#_t#_t#_t,html):not(#_a){--g-dock:var(--g-solid)}}
+@media (prefers-reduced-transparency:reduce){:is(#_t#_t#_t#_t,html):not(#_a){--g-dock:var(--g-solid);--g-dock-blur:none}}
+:is(#_t#_t#_t#_t,html) body.lay-wide:not(.vw-skor) #drawerDock.drawer-dock:not(#_a#_b)::before{background:linear-gradient(135deg,color-mix(in srgb,var(--g-shine) 30%,transparent),transparent 42%),var(--g-dock) !important;-webkit-backdrop-filter:var(--g-dock-blur) !important;backdrop-filter:var(--g-dock-blur) !important}
+:is(#_t#_t#_t#_t,html) body:not(.lay-wide):not(.vw-skor) #drawerDock.drawer-dock:not(#_a#_b#_c){background:linear-gradient(135deg,color-mix(in srgb,var(--g-shine) 30%,transparent),transparent 42%),var(--g-dock) !important;-webkit-backdrop-filter:var(--g-dock-blur) !important;backdrop-filter:var(--g-dock-blur) !important}
+/* Garis tepi yang mengikuti lengkungan dock di laptop: lengkung luar, garis lurus, dan sudut kiri, atas dan bawah */
+:is(#_t#_t#_t#_t,html) body.lay-wide:not(.vw-skor) #drawerDock.drawer-dock:not(#_a#_b)::after{content:"" !important;display:block !important;position:absolute !important;inset:0 !important;z-index:-1 !important;pointer-events:none !important;border:0 !important;opacity:1 !important;background:
+  radial-gradient(circle at 0 0,transparent calc(var(--dkf) - .5px),var(--g-rim) var(--dkf) calc(var(--dkf) + 1px),transparent calc(var(--dkf) + 1.5px)) right 0 top 0/var(--dkf) calc(var(--dkf) + 1px) no-repeat,
+  linear-gradient(var(--g-rim),var(--g-rim)) right var(--dkf) top var(--dkf)/calc(100% - var(--dkf) - var(--dkr)) 1px no-repeat,
+  radial-gradient(circle at 100% 100%,transparent calc(var(--dkr) - 1.5px),var(--g-rim) calc(var(--dkr) - 1px) calc(var(--dkr) - .5px),transparent var(--dkr)) left 0 top var(--dkf)/var(--dkr) var(--dkr) no-repeat,
+  linear-gradient(var(--g-rim),var(--g-rim)) left 0 top calc(var(--dkf) + var(--dkr))/1px calc(100% - 2*var(--dkf) - 2*var(--dkr)) no-repeat,
+  radial-gradient(circle at 100% 0,transparent calc(var(--dkr) - 1.5px),var(--g-rim) calc(var(--dkr) - 1px) calc(var(--dkr) - .5px),transparent var(--dkr)) left 0 bottom var(--dkf)/var(--dkr) var(--dkr) no-repeat,
+  linear-gradient(var(--g-rim),var(--g-rim)) right var(--dkf) bottom var(--dkf)/calc(100% - var(--dkf) - var(--dkr)) 1px no-repeat,
+  radial-gradient(circle at 0 100%,transparent calc(var(--dkf) - .5px),var(--g-rim) var(--dkf) calc(var(--dkf) + 1px),transparent calc(var(--dkf) + 1.5px)) right 0 bottom 0/var(--dkf) calc(var(--dkf) + 1px) no-repeat !important}
+/* Tombol di dock: yang aktif kaca hijau, yang ditunjuk atau disentuh kaca pink */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #drawerDock .dk:not(#_a#_b):is([aria-pressed="true"],[aria-expanded="true"]){background:color-mix(in srgb,var(--t-pop) 26%,transparent) !important;color:var(--t-ink) !important;border:1px solid color-mix(in srgb,var(--t-pop) 65%,var(--g-rim)) !important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--g-shine) 70%,transparent) !important}
+@media (hover:hover){:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #drawerDock .dk:not(#_a#_b):not(:disabled):hover{background:rgba(255,0,85,.28) !important;color:var(--t-ink) !important;border-color:var(--g-rim) !important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--g-shine) 70%,transparent) !important}}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #drawerDock .dk:not(#_a#_b):not(:disabled):active{background:rgba(255,0,85,.28) !important;color:var(--t-ink) !important}
+/* Panel menu: kaca bening yang sama dengan dock, sedikit lebih pekat supaya teks kecilnya tetap terbaca */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #drawer.drawer:not(#_a#_b){--g-veil:color-mix(in srgb,var(--t-solid) 20%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--g-shine) 30%,transparent),transparent 42%),linear-gradient(var(--g-veil),var(--g-veil)),var(--g-dock) !important;border:1px solid var(--g-rim) !important;box-shadow:var(--g-face) !important;-webkit-backdrop-filter:var(--g-dock-blur) !important;backdrop-filter:var(--g-dock-blur) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #drawer .drawer-sec:not(#_a#_b){background:transparent !important;border-color:var(--t-line) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #drawer input[type="color"]:not(#_a#_b){background:var(--t-ctl) !important;border:1px solid var(--g-rim) !important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--g-shine) 70%,transparent) !important}
+/* Tombol di panel menu: yang aktif kaca hijau, yang ditunjuk atau disentuh kaca pink, sama dengan dock */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #drawer .opt[aria-pressed="true"]:not(#_a#_b){background:var(--g-sheen),color-mix(in srgb,var(--t-pop) 36%,transparent) !important;color:var(--t-ink) !important;border:1px solid color-mix(in srgb,var(--t-pop) 65%,var(--g-rim)) !important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--g-shine) 70%,transparent) !important}
+@media (hover:hover){:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #drawer :is(.opt,.fd-btn,.close-btn,.profile-tour-item):not(#_a#_b):not(:disabled):hover{background:var(--g-sheen),rgba(255,0,85,.28) !important;color:var(--t-ink) !important;border-color:var(--g-rim) !important}}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #drawer :is(.opt,.fd-btn,.close-btn,.profile-tour-item):not(#_a#_b):not(:disabled):active{background:var(--g-sheen),rgba(255,0,85,.28) !important;color:var(--t-ink) !important}
+/* Dialog: kaca bening yang sama dengan panel menu. Lapisan redup di belakangnya tidak ikut diburamkan, karena blur ganda membuat kaca dialog tidak bekerja */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor):not(.vw-spin) .scrim:not([hidden]):not(#_a#_b){-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor):not(.vw-spin) .scrim .dialog:not(#liveDlg *):not(#_a#_b){--g-veil:color-mix(in srgb,var(--t-solid) 28%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--g-shine) 30%,transparent),transparent 42%),linear-gradient(var(--g-veil),var(--g-veil)),var(--g-dock) !important;border:1px solid var(--g-rim) !important;box-shadow:var(--g-face) !important;-webkit-backdrop-filter:var(--g-dock-blur) !important;backdrop-filter:var(--g-dock-blur) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #rosterScrim .tr{border-bottom-color:var(--t-line) !important}
+/* Tombol di dialog: yang aktif kaca hijau, yang ditunjuk atau disentuh kaca pink. Tombol utama tetap hijau neon */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .scrim .dialog :is(.tool-btn,.seg-opt,.pick-opt):not(#liveDlg *):not(#_a#_b):is([aria-pressed="true"],[aria-checked="true"],.is-on){background:var(--g-sheen),color-mix(in srgb,var(--t-pop) 36%,transparent) !important;color:var(--t-ink) !important;border:1px solid color-mix(in srgb,var(--t-pop) 65%,var(--g-rim)) !important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--g-shine) 70%,transparent) !important}
+@media (hover:hover){:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .scrim .dialog :is(.tool-btn,.seg-opt,.pick-opt,.pl-btn,.done-btn.ghost,.sp-photo,.sp-del):not(#liveDlg *):not(#_a#_b):not(:disabled):hover{background:var(--g-sheen),rgba(255,0,85,.28) !important;color:var(--t-ink) !important;border-color:var(--g-rim) !important}}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .scrim .dialog :is(.tool-btn,.seg-opt,.pick-opt,.pl-btn,.done-btn.ghost,.sp-photo,.sp-del):not(#liveDlg *):not(#_a#_b):not(:disabled):active{background:var(--g-sheen),rgba(255,0,85,.28) !important;color:var(--t-ink) !important}
+/* Dialog Spin: kaca bening yang sama dengan panel menu. Latar gelapnya tidak ikut diburamkan supaya kaca dialognya terlihat */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #spinScrim:not(#_a#_b){-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #spinScrim .spin-dlg:not(#_a#_b){--g-veil:color-mix(in srgb,var(--t-solid) 30%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--g-shine) 30%,transparent),transparent 42%),linear-gradient(var(--g-veil),var(--g-veil)),var(--g-dock) !important;border:1px solid var(--g-rim) !important;border-radius:28px !important;box-shadow:var(--g-face) !important;-webkit-backdrop-filter:var(--g-dock-blur) !important;backdrop-filter:var(--g-dock-blur) !important}
+/* Roda: tepi kaca dan irisan sedikit tembus pandang, warna tiap nama tetap */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #spinWheel > circle:nth-of-type(1){fill:color-mix(in srgb,var(--g-shine) 45%,transparent);stroke:var(--g-rim);stroke-width:1.2;filter:none}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #spinG > :is(path,circle){fill-opacity:.8}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #spinG > circle:only-child{fill:var(--t-inset)}
+/* Nama terpilih: lingkaran kaca dengan warna irisannya */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #spinScrim .spin-pop:not(#_a#_b){background:linear-gradient(135deg,rgba(255,255,255,.5),transparent 46%),hsl(var(--wh,40) 85% 66% / .74) !important;color:#0D0303 !important;border:1px solid rgba(255,255,255,.7) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 18px 40px rgba(0,0,0,.28) !important;-webkit-backdrop-filter:blur(14px) saturate(170%) !important;backdrop-filter:blur(14px) saturate(170%) !important}
+/* Tombol di dialog Spin: yang aktif kaca hijau, yang ditunjuk atau disentuh kaca pink */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #spinScrim .tool-btn[aria-pressed="true"]:not(#_a#_b){background:var(--g-sheen),color-mix(in srgb,var(--t-pop) 36%,transparent) !important;color:var(--t-ink) !important;border:1px solid color-mix(in srgb,var(--t-pop) 65%,var(--g-rim)) !important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--g-shine) 70%,transparent) !important}
+@media (hover:hover){:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #spinScrim :is(.tool-btn,.done-btn,.exp-btn):not(#_a#_b):not(:disabled):hover{background:var(--g-sheen),rgba(255,0,85,.28) !important;color:var(--t-ink) !important;border-color:var(--g-rim) !important}}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #spinScrim :is(.tool-btn,.done-btn,.exp-btn):not(#_a#_b):not(:disabled):active{background:var(--g-sheen),rgba(255,0,85,.28) !important;color:var(--t-ink) !important}
+/* Dialog statistik: kaca lebih bening, dan tiap angka di kotak kaca bertepi terang */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #statScrim .dialog:not(#_a#_b#_c){--g-veil:color-mix(in srgb,var(--t-solid) 12%,transparent)}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #statScrim .stat-item:not(#_a#_b){background:var(--g-sheen),color-mix(in srgb,var(--t-ctl) 75%,transparent) !important;border:1px solid var(--g-rim) !important;border-radius:18px !important;box-shadow:inset 0 1px 0 var(--g-shine),0 6px 16px rgba(20,30,60,.10) !important}
+/* Tombol utama di semua dialog: kaca hijau, dan kaca pink saat ditunjuk atau disentuh */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .scrim .dialog .done-btn:not(.ghost):not(#_a#_b){background:var(--g-sheen),color-mix(in srgb,var(--t-pop) 42%,transparent) !important;color:var(--t-ink) !important;border:1px solid color-mix(in srgb,var(--t-pop) 65%,var(--g-rim)) !important;box-shadow:inset 0 1px 0 var(--g-shine),0 6px 18px color-mix(in srgb,var(--t-pop) 24%,transparent) !important}
+@media (hover:hover){:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .scrim .dialog .done-btn:not(.ghost):not(#_a#_b):not(:disabled):hover{background:var(--g-sheen),rgba(255,0,85,.28) !important;border-color:var(--g-rim) !important;box-shadow:inset 0 1px 0 var(--g-shine),0 6px 18px rgba(255,0,85,.20) !important}}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .scrim .dialog .done-btn:not(.ghost):not(#_a#_b):not(:disabled):active{background:var(--g-sheen),rgba(255,0,85,.28) !important}
+/* Kartu bagan, jam, dan lapangan: warna bawaannya kaca. Warna pilihan sendiri di menu mata tetap dipakai apa adanya */
+:is(#_t#_t#_t#_t,html):not([data-theme="dark"]){--t-card:rgba(255,255,255,.55);--t-court:rgba(221,243,234,.62);--t-lose:rgba(43,29,32,.80)}
+:is(#_t#_t#_t#_t,html)[data-theme="dark"]{--t-card:rgba(20,28,36,.46);--t-court:rgba(31,59,53,.60);--t-lose:rgba(74,20,38,.76)}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .match .team:is(.win,.lose):not([class*="medal"]):not(:hover){background-image:var(--g-sheen) !important}
+/* Tombol utama dan pilihan aktif di semua halaman: kaca hijau */
+:is(#_t#_t#_t#_t,html){--g-lime-veil:color-mix(in srgb,var(--t-solid) 45%,transparent);--g-lime:var(--g-sheen),linear-gradient(color-mix(in srgb,var(--t-pop) 34%,transparent),color-mix(in srgb,var(--t-pop) 34%,transparent)),var(--g-lime-veil)}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.gate-start,.done-btn:not(.ghost),.opt.primary,#rulesStart,#rulesRoster,#nameOpen,#sponsorOpen,#gateLogin,#chatSend,button[aria-pressed="true"],button[aria-checked="true"],button[aria-selected="true"]):not(.dk,.bg-dot,.scrim *,#liveDlg *):not(:disabled):not(#_a#_b){background:var(--g-lime) !important;color:var(--t-ink) !important;border:1px solid color-mix(in srgb,var(--t-pop) 65%,var(--g-rim)) !important;box-shadow:inset 0 1px 0 var(--g-shine),0 6px 18px color-mix(in srgb,var(--t-pop) 20%,transparent) !important}
+/* Semua tombol di luar dialog: kaca pink saat ditunjuk atau disentuh */
+@media (hover:hover){:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.menu-btn,.opt,.done-btn,.gate-start,.share-btn,.close-btn,.exp-btn,.zoom-btn,.tool-btn,.seg-opt,.type-btn,.sport-opt,.cat-chip,.page-btn,.music-btn,.mi-timer-btn,.pl-btn,.am-expand-btn,.profile-tour-item,.fd-btn,#rulesStart,#chatSend):not(.dk,.bg-dot,.scrim *,#liveDlg *):not(:disabled):not(#_a#_b):hover{background:var(--g-sheen),rgba(255,0,85,.28) !important;color:var(--t-ink) !important;border-color:var(--g-rim) !important;box-shadow:inset 0 1px 0 var(--g-shine),0 6px 18px rgba(255,0,85,.20) !important}}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.menu-btn,.opt,.done-btn,.gate-start,.share-btn,.close-btn,.exp-btn,.zoom-btn,.tool-btn,.seg-opt,.type-btn,.sport-opt,.cat-chip,.page-btn,.music-btn,.mi-timer-btn,.pl-btn,.am-expand-btn,.profile-tour-item,.fd-btn,#rulesStart,#chatSend):not(.dk,.bg-dot,.scrim *,#liveDlg *):not(:disabled):not(#_a#_b):active{background:var(--g-sheen),rgba(255,0,85,.28) !important;color:var(--t-ink) !important}
+/* Chat, notifikasi, pintasan, dan musik: kaca yang sama dengan panel menu */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #chatScrim:not([hidden])::before{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.chat-box,.music-pop,#floatDock,#chatToast):not(#liveDlg *):not(#_a#_b){--g-veil:color-mix(in srgb,var(--t-solid) 28%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--g-shine) 30%,transparent),transparent 42%),linear-gradient(var(--g-veil),var(--g-veil)),var(--g-dock) !important;border:1px solid var(--g-rim) !important;box-shadow:var(--g-face) !important;-webkit-backdrop-filter:var(--g-dock-blur) !important;backdrop-filter:var(--g-dock-blur) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .music-pop:not(#_a#_b){--g-veil:color-mix(in srgb,var(--t-solid) 60%,transparent) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.chat-msg.mine,.chat-me:not(:empty)):not(#_a#_b){background:var(--g-lime) !important;color:var(--t-ink) !important;border:1px solid color-mix(in srgb,var(--t-pop) 65%,var(--g-rim)) !important}
+/* Label, status, medali, pemenang, kotak juara, dan pengingat: kaca berwarna. --gt = warna kacanya, jadi arti tiap warna tetap sama */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(#boardSection :is(.stage-badge,.q-tag,.champion,.st.st-live,.st.st-done,.sc.sc-win),#bracket .am-final-row > .round > .round-title,.remind-toast):not(#liveDlg *):not(#_a#_b){--gt:var(--ok,#BBEF1F);background:var(--g-sheen),linear-gradient(color-mix(in srgb,var(--gt) 44%,transparent),color-mix(in srgb,var(--gt) 44%,transparent)),var(--g-lime-veil) !important;color:var(--t-ink) !important;border:1px solid color-mix(in srgb,var(--gt) 60%,var(--g-rim)) !important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--g-shine) 70%,transparent) !important;text-shadow:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .match .team:is(.win,.medal-gold,.medal-silver,.medal-bronze):not(.am-round *):not(#_a#_b){--gt:var(--ok,#BBEF1F);--t-box-ink:var(--t-ink);background:var(--g-sheen),linear-gradient(color-mix(in srgb,var(--gt) 42%,transparent),color-mix(in srgb,var(--gt) 42%,transparent)),var(--g-lime-veil) !important;color:var(--t-ink) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .match .team .tm-list:not(#_a#_b){color:inherit !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .match .team.medal-gold:not(#_a#_b#_c){--gt:var(--gold,#FACC15)}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .match .team.medal-silver:not(#_a#_b#_c){--gt:var(--silver,#CBD5E1)}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .match .team.medal-bronze:not(#_a#_b#_c){--gt:var(--bronze,#D97706)}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .sc.sc-win:not(#_a#_b#_c){--gt:#D4AF37}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .st.st-live:not(#_a#_b#_c){--gt:#FF0055}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .st.st-done:not(#_a#_b#_c){--gt:#00544D}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection :is(.q-tag.qt-A,.am-stages > section.am-stage:nth-of-type(1) > .stage-badge):not(#_a#_b#_c){--gt:#3C85D4}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection :is(.q-tag.qt-B,.am-stages > section.am-stage:nth-of-type(2) > .stage-badge):not(#_a#_b#_c){--gt:#7FAD80}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection :is(.q-tag.qt-C,.am-stages > section.am-stage:nth-of-type(3) > .stage-badge):not(#_a#_b#_c){--gt:#E0A526}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection :is(.q-tag.qt-D,.am-stages > section.am-stage:nth-of-type(4) > .stage-badge):not(#_a#_b#_c){--gt:#D9577F}
+/* Kotak juara: kaca biru, dengan pendar biru yang sama seperti sebelumnya */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .champion:not(#_a#_b#_c){--gt:#3C85D4;box-shadow:inset 0 1px 0 var(--g-shine),0 14px 34px rgba(60,133,212,.28) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .split-champ:has(.champion):not(#_a#_b){background:transparent !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #boardSection .champion :is(svg,.label,.winner):not(#_a#_b){color:var(--t-ink) !important}
+/* Papan skor: segitiga dan angka dari kaca */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(#scrim,#amScrim) .tri-plus:not(#_a#_b){background:var(--g-lime) !important;color:var(--t-ink) !important;border:1px solid color-mix(in srgb,var(--t-pop) 65%,var(--g-rim)) !important;box-shadow:inset 0 1px 0 var(--g-shine) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(#scrim,#amScrim) .tri-minus:not(#_a#_b){background:var(--g-sheen),var(--t-ctl) !important;color:var(--t-ink) !important;border:1px solid var(--g-rim) !important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--g-shine) 70%,transparent) !important}
+@media (hover:hover){:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(#scrim,#amScrim) .tri:not(:disabled):not(#_a#_b#_c):hover{background:var(--g-sheen),rgba(255,0,85,.28) !important;color:var(--t-ink) !important;border-color:var(--g-rim) !important}}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #scrim .pts:not(#_a#_b){background:var(--g-sheen),color-mix(in srgb,var(--t-solid) 72%,transparent) !important;border:1px solid var(--g-rim) !important;-webkit-backdrop-filter:blur(10px) !important;backdrop-filter:blur(10px) !important}
+/* Nomor langkah di halaman aturan */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #gateRules .type-num:not(#_a#_b){background:var(--g-sheen),var(--t-ctl) !important;color:var(--t-ink) !important;border:1px solid var(--g-rim) !important;box-shadow:inset 0 1px 0 var(--g-shine) !important}
+/* Layar loading: latar yang sama dengan halaman, kotaknya kaca */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #pageLoad:not(#_a#_b){background:var(--t-glow),var(--t-bg) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #pageLoad .pl-box:not(#_a#_b){background:var(--g-sheen),var(--g-panel) !important;color:var(--t-ink) !important;border:1px solid var(--g-rim) !important;box-shadow:var(--g-face) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) #pageLoad .pl-text:not(#_a#_b){color:var(--t-ink) !important;text-shadow:none !important}
+/* Pilihan latar di menu mata */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .bg-dots-label{margin:14px 0 8px;font-size:13px}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .bg-dots{display:flex;flex-wrap:wrap;gap:8px}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .bg-dots .bg-dot:not(#_a#_b){width:44px;height:44px;min-width:0;padding:0;border-radius:50% !important;cursor:pointer;background:linear-gradient(100deg,var(--a) 20%,var(--b) 85%) !important;border:2px solid var(--g-rim) !important;box-shadow:0 3px 10px rgba(0,0,0,.18) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .bg-dots .bg-dot[aria-pressed="true"]:not(#_a#_b){outline:3px solid var(--t-ink);outline-offset:2px}
+
+/* ==== Parallax (gerakannya di 06-parallax.js) ====
+   Garis dibuat lebih panjang dari layar supaya ujungnya tidak terlihat saat bergeser. */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .art-bg{overflow:hidden}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .art-bg :is(.band,.v1,.v2){top:-6%;bottom:-6%}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .art-bg :is(.h1,.h2,.h3){left:-6%;right:-6%}
+/* Dua cahaya lembut: gerakannya tetap terlihat di balik kaca, dan warnanya ikut pilihan latar */
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .art-bg .orb1{width:62vmin;height:62vmin;left:8%;top:12%;border-radius:50%;background:radial-gradient(closest-side,var(--o1),transparent)}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .art-bg .orb2{width:78vmin;height:78vmin;left:52%;top:40%;border-radius:50%;background:radial-gradient(closest-side,var(--o2),transparent)}
+:is(#_t#_t#_t#_t,html):not([data-theme="dark"]){--o1:rgba(255,255,255,.80);--o2:color-mix(in srgb,var(--art-a) 34%,transparent)}
+:is(#_t#_t#_t#_t,html)[data-theme="dark"]{--o1:color-mix(in srgb,color-mix(in srgb,var(--art-a) 70%,var(--art-b)) 62%,transparent);--o2:color-mix(in srgb,var(--art-a) 85%,transparent)}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .art-bg .band{-webkit-mask:linear-gradient(#0003,#000 34%,#000);mask:linear-gradient(#0003,#000 34%,#000)}
+@media (prefers-reduced-motion:no-preference){:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .art-bg .ln{will-change:translate}}

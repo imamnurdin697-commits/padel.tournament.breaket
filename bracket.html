@@ -2,16 +2,24 @@
 <html lang="id" class="art-on">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' data: blob: https://cxufwuicombzcedkcpvp.supabase.co wss://cxufwuicombzcedkcpvp.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; frame-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PADEL TOURNAMENT BRACKET</title>
+<meta name="description" content="Buat bagan turnamen padel dan pickleball: atur pemain, isi skor, jadwalkan pertandingan, dan ekspor ke PDF.">
+<meta property="og:title" content="PADEL TOURNAMENT BRACKET">
+<meta property="og:description" content="Buat bagan turnamen padel dan pickleball: atur pemain, isi skor, jadwalkan pertandingan, dan ekspor ke PDF.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Albert+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Albert+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" crossorigin="anonymous">
+<script src="./assets/vendor/supabase-2.121.0.js"></script>
+<script src="./assets/vendor/html-to-image-1.11.11.js"></script>
+<script src="./assets/vendor/html2canvas-1.4.1.min.js"></script>
+<script src="./assets/vendor/jspdf-4.2.1.umd.min.js"></script>
 <link rel="stylesheet" href="./assets/styles.css">
+<link rel="stylesheet" href="./assets/theme.css">
+<script src="./assets/00-theme.js"></script>
 
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#03100e">
@@ -55,21 +63,10 @@
 
 </head>
 <body class="view-full">
+<noscript><p style="position:relative;z-index:99;margin:0;padding:16px;background:#fff;color:#111">Aplikasi ini butuh JavaScript. Aktifkan JavaScript di browser, lalu muat ulang halaman.</p></noscript>
 <div class="art-bg" aria-hidden="true">
-  <svg viewBox="0 0 736 1308" preserveAspectRatio="xMidYMid meet">
-    <defs>
-      <filter id="artGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      <filter id="artSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>
-      <radialGradient id="artFill" cx="50%" cy="50%" r="55%"><stop offset="0" style="stop-color:var(--art,#0a6cff);stop-opacity:.45"/><stop offset="1" style="stop-color:var(--art,#0a6cff);stop-opacity:0"/></radialGradient>
-    </defs>
-    <ellipse cx="520" cy="560" rx="360" ry="520" style="fill:var(--art,#0a6cff);opacity:.35" filter="url(#artSoft)"/>
-    <path d="M355 215 C150 420 150 880 355 1095 C540 880 540 420 355 215 Z" style="fill:url(#artFill)"/>
-    <path d="M355 215 C150 420 150 880 355 1095 C540 880 540 420 355 215 Z" style="fill:none;stroke:var(--art,#0a6cff);stroke-width:3" filter="url(#artGlow)"/>
-    <path d="M0 0 C200 60 300 150 335 205" style="fill:none;stroke:var(--art,#0a6cff);stroke-width:2.2;opacity:.85" filter="url(#artGlow)"/>
-    <path d="M736 0 C560 40 420 120 348 212" style="fill:none;stroke:var(--art,#0a6cff);stroke-width:1.6;opacity:.7" filter="url(#artGlow)"/>
-    <path d="M0 1308 C140 1230 290 1160 340 1100" style="fill:none;stroke:var(--art,#0a6cff);stroke-width:2.2;opacity:.85" filter="url(#artGlow)"/>
-    <path d="M736 1308 C420 1230 370 1150 345 1100" style="fill:none;stroke:var(--art,#0a6cff);stroke-width:1.6;opacity:.7" filter="url(#artGlow)"/>
-  </svg>
+  <!-- Latar abstrak: warna dari --bg-a (kiri) dan --bg-b (kanan), bentuknya diatur di theme.css -->
+  <i class="ln orb1"></i><i class="ln orb2"></i><i class="ln band"></i><i class="ln v1"></i><i class="ln v2"></i><i class="ln h1"></i><i class="ln h2"></i><i class="ln h3"></i><i class="ln ring"></i><i class="ln ghost"></i>
 </div>
 
 <section class="gate" id="gateWelcome" hidden>
@@ -93,7 +90,7 @@
       <div class="auth-form">
         <label class="auth-lbl" for="gateEmail">Email</label>
         <input class="auth-input" id="gateEmail" type="email" autocomplete="email">
-        <label class="auth-lbl" for="gatePass">Kata sandi (minimal 6 karakter)</label>
+        <label class="auth-lbl" for="gatePass">Kata sandi (akun baru: minimal 12 karakter)</label>
         <input class="auth-input" id="gatePass" type="password" autocomplete="current-password">
         <button class="done-btn ghost auth-provider-btn" id="gateGoogleBtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.7c3.9-3.6 6-8.8 6-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.7-5.1c-1.8 1.2-4.1 2-6.8 2-5.2 0-9.6-3.5-11.2-8.2H5.9v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.8 27.8a12 12 0 0 1 0-7.6v-5.3H5.9a20 20 0 0 0 0 18.2z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.9-5.9C34.1 5.8 29.5 4 24 4A20 20 0 0 0 5.9 14.9l6.9 5.3C14.4 15.5 18.8 12 24 12z"/></svg><span></span></button>
         <p class="auth-msg" id="gateMsg" role="status"></p>
@@ -186,7 +183,7 @@
       <div class="logo-row"><label class="sp-photo logo-pick" id="logoPick"><img id="logoPrev" alt="" hidden><span id="logoPickTxt"></span><input type="file" accept="image/*" id="dlgLogo" hidden></label><button class="sp-del" type="button" id="logoClear" aria-label="×">×</button></div>
     </div>
     <div id="sponsorFields" hidden>
-      <label class="auth-lbl" for="dlgSponsor" id="lblDlgSponsor"></label>
+      <p class="auth-lbl" id="lblDlgSponsor"></p>
       <div id="sponsorList"></div>
       <button class="done-btn ghost" id="sponsorAdd" type="button"></button>
     </div>
@@ -271,7 +268,7 @@
     <div class="chat-head"><h2 id="chatTitle">Chat</h2><span class="chat-me" id="chatMe"></span><button class="opt" id="chatClose" type="button" aria-label="Tutup">×</button></div>
     <div class="chat-list" id="chatList"></div>
     <p class="chat-err" id="chatErr" hidden></p>
-    <form class="chat-form" id="chatForm"><input id="chatInput" type="text" maxlength="1000" autocomplete="off" placeholder="Tulis pesan"><button type="submit" id="chatSend">Kirim</button></form>
+    <form class="chat-form" id="chatForm"><input id="chatInput" type="text" aria-label="Tulis pesan" maxlength="1000" autocomplete="off" placeholder="Tulis pesan"><button type="submit" id="chatSend">Kirim</button></form>
   </div>
 </div>
   <nav class="drawer-dock notranslate" id="drawerDock" translate="no" aria-label="Kategori menu">
@@ -343,12 +340,16 @@
     <div class="color-grid">
       <label class="color-item"><input id="accentPick" type="color" value="#06d6a0"><span id="cAccent"></span></label>
       <label class="color-item"><input id="bgPick" type="color" value="#ffffff"><span id="cBg"></span></label>
-      <label class="color-item"><input id="artPick" type="color" value="#0a6cff"><span id="cArt"></span></label>
+      <label class="color-item"><input id="artPick" type="color" value="#14517c"><span id="cArt"></span></label>
+      <label class="color-item"><input id="art2Pick" type="color" value="#c9c7c2"><span id="cArt2"></span></label>
       <label class="color-item"><input id="miTPick" type="color" value="#ffffff"><span id="cMiT"></span></label>
       <label class="color-item"><input id="miCPick" type="color" value="#d9f5ec"><span id="cMiC"></span></label>
     </div>
+    <p class="bg-dots-label" id="bgDotsLabel"></p>
+    <div class="bg-dots" id="bgDots" role="group" aria-labelledby="bgDotsLabel"><button class="bg-dot" type="button" data-a="#14517c" data-b="#c9c7c2" aria-label="Latar Biru" title="Biru" style="--a:#14517c;--b:#c9c7c2"></button><button class="bg-dot" type="button" data-a="#0f5b46" data-b="#d3d8c6" aria-label="Latar Hijau" title="Hijau" style="--a:#0f5b46;--b:#d3d8c6"></button><button class="bg-dot" type="button" data-a="#4a2a86" data-b="#d5c9dc" aria-label="Latar Ungu" title="Ungu" style="--a:#4a2a86;--b:#d5c9dc"></button><button class="bg-dot" type="button" data-a="#7a1e36" data-b="#dfcac4" aria-label="Latar Marun" title="Marun" style="--a:#7a1e36;--b:#dfcac4"></button><button class="bg-dot" type="button" data-a="#a04a10" data-b="#e5d3bd" aria-label="Latar Senja" title="Senja" style="--a:#a04a10;--b:#e5d3bd"></button><button class="bg-dot" type="button" data-a="#2b3138" data-b="#c9ccd0" aria-label="Latar Grafit" title="Grafit" style="--a:#2b3138;--b:#c9ccd0"></button></div>
     <label class="spaced" id="alphaLabel"></label>
-    <div class="alpha-row"><span id="aBox"></span><input id="boxAlpha" type="range" min="0" max="100" value="0"><output id="boxAlphaV">0%</output></div>
+    <div class="alpha-row"><span id="aBox"></span><input id="boxAlpha" type="range" aria-labelledby="alphaLabel aBox" min="0" max="100" value="0"><output id="boxAlphaV">0%</output></div>
+    <button class="opt wide" id="motionBtn" type="button" aria-pressed="true"></button>
     <button class="opt wide" id="accentReset" type="button"></button>
   </div>
   <div class="drawer-sec" data-ic="5">
@@ -617,6 +618,7 @@
   </div>
 </div>
 
+<script src="./assets/00-final.js"></script>
 <script src="./assets/01-app.js"></script>
 <div class="page-load" id="pageLoad" hidden role="status" aria-live="polite">
   <div class="pl-box">
@@ -632,5 +634,7 @@
 <script src="./assets/04-dock.js"></script>
 
 <script src="./assets/05-chat.js"></script>
+
+<script src="./assets/06-parallax.js"></script>
 </body>
 </html>
