@@ -444,3 +444,38 @@
 :is(#_t#_t#_t#_t,html)[data-theme="dark"]{--o1:color-mix(in srgb,color-mix(in srgb,var(--art-a) 70%,var(--art-b)) 62%,transparent);--o2:color-mix(in srgb,var(--art-a) 85%,transparent)}
 :is(#_t#_t#_t#_t,html) body:not(.vw-skor) .art-bg .band{-webkit-mask:linear-gradient(#0003,#000 34%,#000);mask:linear-gradient(#0003,#000 34%,#000)}
 @media (prefers-reduced-motion:no-preference){:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .art-bg .ln{will-change:translate}}
+
+
+/* ===== Perpindahan antar halaman ===== */
+html[data-entry="home"] #gateWelcome[hidden],html[data-entry="rules"] #gateRules[hidden]{display:flex !important}
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  /* Nama hanya dipasang selama perpindahan (html.vt), jadi tidak memengaruhi tampilan biasa. */
+  html.vt #gateWelcome .gate-card{view-transition-name:pg-home}
+  html.vt #gateRules .gate-card{view-transition-name:pg-rules}
+  html.vt:not([data-entry]) body:not(:has(.gate:not([hidden]))) .site-head{view-transition-name:pg-head}
+  html.vt:not([data-entry]) body:not(:has(.gate:not([hidden]))) main.wrap{view-transition-name:pg-main}
+  /* Tanpa buram kaca selama bergerak: lebih ringan, dan halaman lama tidak terlihat buram di balik yang baru. */
+  :is(#_t#_t#_t#_t,html).vt body:not(.vw-skor) :is(.gate-card,.site-head,main.wrap,.hero,.board):not(#_a#_b#_c){-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+  ::view-transition-group(*){backdrop-filter:none !important}
+  ::view-transition{pointer-events:none}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
+  ::view-transition-old(pg-home),::view-transition-old(pg-rules),::view-transition-old(pg-main){animation:pgOut .18s cubic-bezier(.4,0,1,1) both}
+  ::view-transition-new(pg-home),::view-transition-new(pg-rules),::view-transition-new(pg-main){animation:pgIn .46s cubic-bezier(.16,.84,.3,1) .13s both}
+  ::view-transition-old(pg-head){animation:pgHead .18s ease-in reverse both}
+  ::view-transition-new(pg-head){animation:pgHead .4s cubic-bezier(.16,.84,.3,1) .12s both}
+  html{--pg:1}
+  html[data-nav="back"]{--pg:-1}
+  /* Browser tanpa transisi antar halaman */
+  html.no-vt .gate-card,html.no-vt main.wrap{animation:pgSoft .32s ease-out}
+  html.no-vt.pg-out :is(.gate-card,main.wrap,.site-head){opacity:0 !important;transition:opacity .16s ease-in !important}
+  /* Pindah halaman bagan 1 sampai 5 */
+  #exportArea.slide-in-l{--pg:1;animation:pgPage .42s cubic-bezier(.16,.84,.3,1)}
+  #exportArea.slide-in-r{--pg:-1;animation:pgPage .42s cubic-bezier(.16,.84,.3,1)}
+}
+@media (prefers-reduced-motion:reduce){#exportArea:is(.slide-in-l,.slide-in-r){animation:none}}
+@keyframes pgOut{to{opacity:0;transform:translateX(calc(var(--pg,1) * -36px))}}
+@keyframes pgIn{from{opacity:0;transform:translateX(calc(var(--pg,1) * 48px))}}
+@keyframes pgHead{from{opacity:0;transform:translateY(-24px)}}
+@keyframes pgSoft{from{opacity:0}}
+@keyframes pgPage{from{opacity:0;transform:translateX(calc(var(--pg,1) * 32px))}}

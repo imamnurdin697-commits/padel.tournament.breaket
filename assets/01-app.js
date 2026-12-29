@@ -1712,7 +1712,7 @@
       for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("padel") && k !== "padelDeviceId" && !k.startsWith("padelLive") && !PREF_KEYS.includes(k)) remove.push(k); }
       remove.forEach(k => localStorage.removeItem(k));
       Object.entries(snap).filter(([k]) => !deviceKey(k)).forEach(([k, v]) => localStorage.setItem(k, padelSafe(v)));
-      location.reload();
+      reloadPage();
     } catch (err) {
       alert(lang === "en" ? "This backup file is invalid or unsupported." : "File cadangan tidak valid atau formatnya tidak didukung.");
     } finally { e.target.value = ""; }
@@ -1804,7 +1804,7 @@
       }
       keep.forEach(k => localStorage.removeItem(k));
       Object.entries(entry.snap).filter(([k]) => !deviceKey(k)).forEach(([k, v]) => localStorage.setItem(k, v));
-      location.reload();
+      reloadPage();
     }
   });
   // Bagikan: simpan salinan turnamen ke Supabase dan beri tautan bersama (hanya baca).
@@ -2101,14 +2101,14 @@
     if (!document.body.classList.contains("viewmode") && e.key && e.key === storeKey()){
       if (document.querySelector(".scrim:not([hidden])")) return;
       clearTimeout(mainSyncT);
-      mainSyncT = setTimeout(() => location.reload(), 300);
+      mainSyncT = setTimeout(() => reloadPage(), 300);
       return;
     }
     if (!document.body.classList.contains("viewmode") || !e.key || !e.key.startsWith("padel")) return;
     if (e.key === "padelLiveDlg"){ paintLiveDlg(); return; }
     if (e.key === "padelLiveTimer"){ applyLiveTimer(); return; }
     clearTimeout(viewSyncT);
-    viewSyncT = setTimeout(() => location.reload(), 150);
+    viewSyncT = setTimeout(() => reloadPage(), 150);
   });
   // Angka skor yang berubah diberi sedikit denyut.
   let lastScores = {};
@@ -2452,7 +2452,7 @@
       localStorage.setItem("padelTimers", "{}"); // timer yang sudah habis akan langsung mengunci laga lagi
     } catch (e) {}
     hist = { past: [], future: [] }; lastSnap = null;
-    location.reload();
+    reloadPage();
   });
   const pdfBtn = document.getElementById("pdfBtn");
   let downloads = null;
@@ -2784,6 +2784,7 @@
   }
   function switchPage(i){
     if (i === curPage) return;
+    const dir = i > curPage ? "slide-in-l" : "slide-in-r";
     saveState();
     curPage = i;
     try { localStorage.setItem("padelPage", String(i)); } catch (err) {}
@@ -2797,6 +2798,7 @@
     applyTitle();
     render();
     renderRoster();
+    slideIn(document.getElementById("exportArea"), dir);
   }
 
   // Daftar pemain: tiap tim berisi 2 pemain (ganda) atau 1 pemain (solo), dengan gender dan rank.
@@ -3477,7 +3479,7 @@
     clearTimeout(cloudT);
     const changed = cloudApplyRow(row);
     if (nextId !== currentId) cloudAttach(nextId);
-    if (changed) setTimeout(() => location.reload(), 100);
+    if (changed) setTimeout(() => reloadPage(), 100);
   }
   async function cloudPoll(){
     if (!sbc || !authUser) return;
@@ -3531,7 +3533,7 @@
     if (!row){ cloudSchedule(); return; }
     const changed = cloudApplyRow(row);
     cloudAttach(row.id); cloudList();
-    if (changed) setTimeout(() => location.reload(), 100);
+    if (changed) setTimeout(() => reloadPage(), 100);
   }
   async function cloudHistorySave(entry, user){
     if (!sbc || !user) return { ok:false, error:new Error("Login diperlukan") };
@@ -3612,7 +3614,7 @@
     if (cloudDirty) await cloudPush(); // simpan dulu turnamen yang sedang dibuka
     const { data: row, error } = await sbc.from("tournaments").update({ updated_at:new Date().toISOString() }).eq("id", id).select("id,name,data,updated_at").single();
     if (error || !row){ authMsg(error ? error.message : "Not found", true); return; }
-    cloudApplyRow(row); cloudAttach(row.id); location.reload();
+    cloudApplyRow(row); cloudAttach(row.id); reloadPage();
   }
   async function cloudNew(){
     if (cloudDirty) await cloudPush(); // simpan dulu turnamen yang sedang dibuka
@@ -3621,7 +3623,7 @@
     localStorage.removeItem(CLOUD_KEY); localStorage.removeItem(CLOUD_UPDATED_KEY);
     cloudClean();
     localStorage.setItem("padelCloudStartNew", "1");
-    cloudSuppress = false; location.reload();
+    cloudSuppress = false; reloadPage();
   }
   document.getElementById("cloudList").addEventListener("click", e => { const b = e.target.closest("[data-cid]"); if (b) cloudOpen(b.dataset.cid); });
   document.getElementById("profileTournamentList").addEventListener("click", e => { const b = e.target.closest("[data-cid]"); if (b) cloudOpen(b.dataset.cid); });
@@ -3633,6 +3635,7 @@
   // Setiap perubahan data turnamen di localStorage ikut dikirim ke akun (ditunda 0,8 detik).
   const nativeSetItem = Storage.prototype.setItem;
   Storage.prototype.setItem = function (k, v){
+    if (window.padelLeaving && this === localStorage && /^padel/.test(String(k))) return;
     const watched = this === localStorage && cloudSyncKey(String(k));
     const before = watched ? this.getItem(k) : null;
     nativeSetItem.call(this, k, v);
@@ -3715,6 +3718,15 @@
     const el = document.getElementById("pageLoad");
     if (el) el.hidden = true;
     next();
+  }
+  // Muat ulang. Sejak ini halaman lama tidak boleh menulis data lagi, supaya tidak menimpa data yang baru disiapkan.
+  function reloadPage(){ window.padelLeaving = true; location.reload(); }
+  // Pindah halaman. Browser baru memakai transisi bawaan (lihat 00-theme.js); yang lain memudar sebentar dulu.
+  function goPage(id){
+    const url = { home: "index.html", rules: "rules.html", bracket: "bracket.html" }[id], root = document.documentElement;
+    if (!root.classList.contains("no-vt")){ location.href = url; return; }
+    root.classList.add("pg-out");
+    setTimeout(() => { location.href = url; }, 170);
   }
   function gateShow(id){
     document.getElementById("gateWelcome").hidden = id !== "gateWelcome";
@@ -3982,13 +3994,13 @@
     setup.startedType = setup.type;
     saveSetup();
     try { localStorage.setItem("padelEntered", "1"); } catch (e) {}
-    gateHide();
-    slideIn(document.querySelector("main.wrap"), "slide-in-l");
+    // Halaman aturan tetap tampil sampai halaman bagan siap, supaya tidak berkedip.
+    if (ENTRY_PAGE === "bracket") gateHide();
     setTypeNote();
     document.getElementById("footerText").textContent = footerText();
     render();
     paintTimers();
-    if (ENTRY_PAGE !== "bracket") location.assign("bracket.html");
+    if (ENTRY_PAGE !== "bracket") goPage("bracket");
   }
   function matchFormatText(){
     const en = lang === "en";
@@ -4121,13 +4133,13 @@
     if (sp) stopMatchTimer(sp.dataset.stop);
   });
 
-  document.getElementById("gateStart").addEventListener("click", () => { location.href = "rules.html"; });
+  document.getElementById("gateStart").addEventListener("click", () => { goPage("rules"); });
   document.getElementById("gateLogin").addEventListener("click", () => authSubmit("masuk", "gate"));
   document.getElementById("gateSignup").addEventListener("click", () => authSubmit("daftar", "gate"));
   document.getElementById("gateGoogleBtn").addEventListener("click", () => authGoogleSignIn("gate"));
   document.getElementById("gatePass").addEventListener("keydown", e => { if (e.key === "Enter") authSubmit("masuk", "gate"); });
-  document.getElementById("rulesBack").addEventListener("click", () => { location.href = "index.html"; });
-  document.getElementById("homeBtn").addEventListener("click", () => { location.href = "rules.html"; });
+  document.getElementById("rulesBack").addEventListener("click", () => { goPage("home"); });
+  document.getElementById("homeBtn").addEventListener("click", () => { goPage("rules"); });
   document.getElementById("sportPadel").addEventListener("click", () => setSport("padel"));
   document.getElementById("sportPickle").addEventListener("click", () => setSport("pickleball"));
   document.getElementById("rulesRoster").addEventListener("click", () => openRoster());
@@ -4159,6 +4171,7 @@
     setTypeNote();
     if (timerOn()) startTick();
   }
+  delete document.documentElement.dataset.entry;
 
   function openHelp(){
     document.getElementById("helpScrim").hidden = false;
