@@ -127,3 +127,5 @@
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   apply();
 })();
+// Script terakhir: halaman lengkap, isinya boleh masuk.
+window.padelPage && padelPage.arrive();

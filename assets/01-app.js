@@ -2123,6 +2123,8 @@
     });
   }
   function render(){
+    // Mengubah skor atau pilihan saat animasi pembuka masih jalan: jangan ulangi animasinya di semua laga.
+    if (playIntro.at && performance.now() - playIntro.at > 400) document.body.classList.remove("intro");
     if (setup.type === "tim" && !open) settleTim();
     renderSponsor();
     const t = tr();
@@ -3721,12 +3723,13 @@
   }
   // Muat ulang. Sejak ini halaman lama tidak boleh menulis data lagi, supaya tidak menimpa data yang baru disiapkan.
   function reloadPage(){ window.padelLeaving = true; location.reload(); }
-  // Pindah halaman. Browser baru memakai transisi bawaan (lihat 00-theme.js); yang lain memudar sebentar dulu.
+  // Pindah halaman: isi lama memudar dulu (lihat 00-theme.js), baru halaman berikutnya dibuka.
   function goPage(id){
-    const url = { home: "index.html", rules: "rules.html", bracket: "bracket.html" }[id], root = document.documentElement;
-    if (!root.classList.contains("no-vt")){ location.href = url; return; }
-    root.classList.add("pg-out");
-    setTimeout(() => { location.href = url; }, 170);
+    if (goPage.busy) return;
+    goPage.busy = true;
+    setTimeout(() => { goPage.busy = false; }, 1500);
+    const url = { home: "index.html", rules: "rules.html", bracket: "bracket.html" }[id], O = padelPage.ORDER;
+    padelPage.leave(O[id] < O[ENTRY_PAGE] ? -1 : 1).then(() => { location.href = url; });
   }
   function gateShow(id){
     document.getElementById("gateWelcome").hidden = id !== "gateWelcome";
@@ -4404,6 +4407,7 @@
     document.body.classList.remove("intro");
     void document.body.offsetWidth;
     document.body.classList.add("intro");
+    playIntro.at = performance.now();
     clearTimeout(playIntro.t);
     playIntro.t = setTimeout(() => document.body.classList.remove("intro"), 1600);
   }

@@ -446,36 +446,47 @@
 @media (prefers-reduced-motion:no-preference){:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .art-bg .ln{will-change:translate}}
 
 
-/* ===== Perpindahan antar halaman ===== */
+/* ===== Perpindahan antar halaman (gerakannya di 00-theme.js) ===== */
 html[data-entry="home"] #gateWelcome[hidden],html[data-entry="rules"] #gateRules[hidden]{display:flex !important}
+:is(#_t#_t#_t#_t,html) body .pg-part:not(#_a#_b#_c#_d){opacity:calc(var(--do)*var(--bo,1)) !important;transition:none !important}
+html.pg-wait body :is(.gate-card,.site-head,.hero,main.wrap){visibility:hidden}
+html.pg-move body{overflow-x:clip}
+html.pg-move .gate{overflow-x:hidden}
 @media (prefers-reduced-motion:no-preference){
+  /* Hanya latar yang dilebur antar halaman; isinya sudah kosong saat ini terjadi. */
   @view-transition{navigation:auto}
-  /* Nama hanya dipasang selama perpindahan (html.vt), jadi tidak memengaruhi tampilan biasa. */
-  html.vt #gateWelcome .gate-card{view-transition-name:pg-home}
-  html.vt #gateRules .gate-card{view-transition-name:pg-rules}
-  html.vt:not([data-entry]) body:not(:has(.gate:not([hidden]))) .site-head{view-transition-name:pg-head}
-  html.vt:not([data-entry]) body:not(:has(.gate:not([hidden]))) main.wrap{view-transition-name:pg-main}
-  /* Tanpa buram kaca selama bergerak: lebih ringan, dan halaman lama tidak terlihat buram di balik yang baru. */
-  :is(#_t#_t#_t#_t,html).vt body:not(.vw-skor) :is(.gate-card,.site-head,main.wrap,.hero,.board):not(#_a#_b#_c){-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
-  ::view-transition-group(*){backdrop-filter:none !important}
   ::view-transition{pointer-events:none}
-  ::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
-  ::view-transition-old(pg-home),::view-transition-old(pg-rules),::view-transition-old(pg-main){animation:pgOut .18s cubic-bezier(.4,0,1,1) both}
-  ::view-transition-new(pg-home),::view-transition-new(pg-rules),::view-transition-new(pg-main){animation:pgIn .46s cubic-bezier(.16,.84,.3,1) .13s both}
-  ::view-transition-old(pg-head){animation:pgHead .18s ease-in reverse both}
-  ::view-transition-new(pg-head){animation:pgHead .4s cubic-bezier(.16,.84,.3,1) .12s both}
-  html{--pg:1}
-  html[data-nav="back"]{--pg:-1}
-  /* Browser tanpa transisi antar halaman */
-  html.no-vt .gate-card,html.no-vt main.wrap{animation:pgSoft .32s ease-out}
-  html.no-vt.pg-out :is(.gate-card,main.wrap,.site-head){opacity:0 !important;transition:opacity .16s ease-in !important}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
   /* Pindah halaman bagan 1 sampai 5 */
   #exportArea.slide-in-l{--pg:1;animation:pgPage .42s cubic-bezier(.16,.84,.3,1)}
   #exportArea.slide-in-r{--pg:-1;animation:pgPage .42s cubic-bezier(.16,.84,.3,1)}
 }
 @media (prefers-reduced-motion:reduce){#exportArea:is(.slide-in-l,.slide-in-r){animation:none}}
-@keyframes pgOut{to{opacity:0;transform:translateX(calc(var(--pg,1) * -36px))}}
-@keyframes pgIn{from{opacity:0;transform:translateX(calc(var(--pg,1) * 48px))}}
-@keyframes pgHead{from{opacity:0;transform:translateY(-24px)}}
-@keyframes pgSoft{from{opacity:0}}
 @keyframes pgPage{from{opacity:0;transform:translateX(calc(var(--pg,1) * 32px))}}
+
+/* ===== Membuka dan menutup dialog, chat, dan pemberitahuan =====
+   Warna gelap di belakang dan kotaknya memudar sendiri-sendiri. Kalau dipudarkan bersama, kaca kehilangan buramnya
+   dan tulisan di belakang bertumpuk dengan isi dialog. */
+@property --sc{syntax:"<percentage>";inherits:false;initial-value:100%}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor):not(.vw-spin) .scrim:not(#_a#_b){background:color-mix(in srgb,var(--t-scrim) var(--sc),transparent) !important}
+@property --do{syntax:"<number>";inherits:false;initial-value:1}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) :is(.scrim>.dialog,#chatScrim>.chat-box):not(#_a#_b){opacity:var(--do) !important}
+:is(#_t#_t#_t#_t,html) body:not(.vw-skor) .scrim[hidden]:not(#_a#_b){-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+@keyframes scrimIn{from{--sc:0%}}
+@keyframes scrimOut{to{--sc:0%}}
+@keyframes toastIn{from{opacity:0;translate:0 -14px}}
+@keyframes popOut{to{opacity:0}}
+@keyframes popIn{from{--do:0;translate:0 16px;scale:.97}}
+@keyframes popDrop{to{--do:0;translate:0 12px;scale:.98}}
+html body .scrim:not([hidden]){animation:scrimIn .22s ease-out}
+html body .scrim:not([hidden])>.dialog,html body.lay-wide #chatScrim:not([hidden])>.chat-box{animation:popIn .32s cubic-bezier(.16,.84,.3,1)}
+.remind-toast{animation:toastIn .32s cubic-bezier(.16,.84,.3,1)}
+@media (prefers-reduced-motion:no-preference){
+  /* display ikut ditunda, jadi isi masih terlihat selama memudar. Browser lama langsung menutup seperti biasa. */
+  .scrim,#chatScrim,.remind-toast{transition:display .2s allow-discrete}
+  .scrim[hidden],#chatScrim[hidden],.remind-toast[hidden]{pointer-events:none}
+  .scrim[hidden]{animation:scrimOut .2s ease-in both !important}
+  .remind-toast[hidden]{animation:popOut .2s ease-in both !important}
+  .scrim[hidden]>.dialog,#chatScrim[hidden]>.chat-box{animation:popDrop .2s ease-in both !important}
+}
+@media (prefers-reduced-motion:reduce){.scrim:not([hidden]),.scrim:not([hidden])>.dialog,#chatScrim>.chat-box,.remind-toast{animation:none !important}}
